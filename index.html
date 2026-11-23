@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f5ff" />
+    <title>直传 · WebRTC 加密文件传输</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <p class="brand">直传 <span> / </span> WebRTC</p>
+        <h1>点对点加密文件传输</h1>
+        <p class="intro">在两个浏览器中使用同一个房间码。文件经 WebRTC 直连传输。</p>
+      </header>
+      <noscript>请启用 JavaScript 使用文件传输。</noscript>
+      <p id="unsupported" role="alert" hidden></p>
+      <div class="workbench">
+        <form id="send-form" class="card">
+          <h2>发送文件</h2>
+          <label for="send-file">选择要发送的文件</label>
+          <input id="send-file" type="file" required />
+          <button type="submit">创建房间</button>
+        </form>
+        <form id="receive-form" class="card">
+          <h2>接收文件</h2>
+          <label for="join-code">输入房间码</label>
+          <input id="join-code" class="code-input" autocomplete="off" autocapitalize="characters"
+            spellcheck="false" placeholder="6 位字母或数字" maxlength="6" required />
+          <label class="choice">
+            <input id="memory-download" type="checkbox" />
+            使用浏览器下载（最多 128 MiB）
+          </label>
+          <button type="submit">加入房间</button>
+        </form>
+      </div>
+      <label class="choice transport-option">
+        <input id="adaptive" type="checkbox" />
+        自适应发送窗口
+      </label>
+      <section id="transfer" class="card transfer" aria-labelledby="transfer-title" hidden>
+        <div class="transfer-head">
+          <h2 id="transfer-title">传输状态</h2>
+          <button id="cancel" type="button" class="secondary">取消传输</button>
+        </div>
+        <p id="status" role="status"></p>
+        <div id="room-panel" class="room-panel" hidden>
+          <span>房间码</span>
+          <output id="room-code" aria-label="房间码"></output>
+          <button id="copy-code" type="button" class="secondary">复制</button>
+        </div>
+        <dl id="metadata" hidden>
+          <dt>文件</dt><dd id="file-info"></dd>
+          <dt>类型</dt><dd id="file-mime"></dd>
+        </dl>
+        <button id="pick-location" type="button" hidden>选择保存位置</button>
+        <p id="storage-error" role="alert" hidden></p>
+        <div id="metrics" hidden>
+          <progress id="progress" max="1" value="0" aria-label="传输进度"></progress>
+          <div class="metrics">
+            <span id="bytes"></span><span id="speed"></span><span id="eta"></span>
+          </div>
+        </div>
+        <p id="buffer-row" class="buffer" hidden>发送缓冲峰值 <output id="buffer-peak"></output></p>
+        <p id="window-row" class="buffer" hidden>发送窗口 <output id="window-size"></output></p>
+        <p id="hash-row" hidden>SHA-256 <output id="verified-hash"></output></p>
+        <a id="download" hidden>再次下载</a>
+      </section>
+    </main>
+    <script type="module" src="/src/client/main.ts"></script>
+  </body>
+</html>
