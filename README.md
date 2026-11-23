@@ -31,6 +31,31 @@ npm run dev
 
 ## 测试
 
+### Sites Worker 与 D1
+
+`npm run dev` 使用 Node.js WebSocket 信令。`npm run build:sites` 使用 Sites 模式构建 Vite 页面，并将页面、资源和同源 HTTPS 信令 API 打包到 `dist/server/index.js`。站点清单启用 D1 的 `DB` 绑定，构建产物的 `dist/.openai/drizzle/` 包含房间和信令表迁移。
+
+Sites 版本继续使用六位房间码。创建和加入分别返回独立成员令牌，数据库保存令牌摘要。接收席位通过一次带条件的 SQL 更新占用。配对后，成员发送经过校验的 `offer`、`answer` 和 ICE 候选，并约每 700 ms 按递增序号拉取对端消息。DataChannel 打开便停止轮询，文件继续走原加密传输通道。房间十分钟后失效，在后续创建房间时分批清理。
+
+使用 Node.js 22.12 或更新版本，可以用本地 Wrangler 和 D1 验证 Worker。下面的测试命令会构建、迁移本地 D1、启动 Worker，并验证并发加入、成员权限、信令路由和两页浏览器的实际传输。
+
+```sh
+npx playwright install chromium
+npm run test:sites
+```
+
+如果需要手动预览 Worker，执行以下命令，在两页打开 Wrangler 显示的地址。
+
+```sh
+npm run build:sites
+npx --yes --package=wrangler@4.166.0 -- wrangler d1 migrations apply DB --local --config wrangler.sites.jsonc
+npx --yes --package=wrangler@4.166.0 -- wrangler dev --local --config wrangler.sites.jsonc
+```
+
+托管时由 Sites 注册站点并在 `.openai/hosting.json` 写入返回的 `project_id`，再构建发布版本。`wrangler.sites.jsonc` 配置本地验证数据库，托管数据库由 Sites 绑定。发布后的两端仍须具备可达的 WebRTC 路径，网络限制直连时可单独配置 TURN。
+
+### 本地 WebSocket 版
+
 ```sh
 npm run typecheck
 npm run test:unit
@@ -99,6 +124,7 @@ Remove-Item Env:PLAYWRIGHT_BROWSER_CHANNEL
 | TypeScript strict、Vite 构建和预览信令 | 通过 |
 | Vitest | 24 项通过，另外用 Node.js 20 运行了单元套件 |
 | Playwright Chromium | 11 项通过，覆盖信令、密文、哈希失败、取消和扩展协商 |
+| Sites Worker 与本地 D1 | 2 项通过，覆盖并发配对、成员权限、信令顺序和 1 MiB 加密传输的 SHA-256 |
 | 1 MiB 随机文件 | 下载文件的独立 SHA-256 与源文件一致，信令帧全为 JSON |
 | 100 MiB 固定窗口、500 MiB 自适应窗口 | 均完成流式写入和逐段核对，发送缓冲峰值均为 524,416 B |
 | 高 RTT 模拟 | 固定窗口 524,416 B，自适应窗口 131,104 B，峰值下降 75%，两组各发送 16 块 |

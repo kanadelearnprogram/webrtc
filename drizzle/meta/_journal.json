@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1795392000000,
+      "tag": "0000_web_rtc_rooms",
+      "breakpoints": true
+    }
+  ]
+}

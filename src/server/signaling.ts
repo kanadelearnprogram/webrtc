@@ -3,7 +3,7 @@ import type { IncomingMessage, Server } from 'node:http'
 import type { Http2SecureServer } from 'node:http2'
 import { isIPv4 } from 'node:net'
 import { WebSocket, WebSocketServer } from 'ws'
-import { isRecord, ROOM_CODE, type SignalRequest, type SignalResponse } from '../shared/protocol'
+import { readSignalRequest, type SignalRequest, type SignalResponse } from '../shared/protocol'
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
 type Peer = {
@@ -36,36 +36,6 @@ function directLanCandidate(candidate: RTCIceCandidateInit, address: string): RT
     || fields[6] !== 'typ' || fields[7] !== 'host') return
   fields[4] = address
   return { ...candidate, candidate: fields.join(' ') }
-}
-
-function parseRequest(text: string): SignalRequest | undefined {
-  const value: unknown = JSON.parse(text)
-  if (!isRecord(value)) return
-  switch (value.type) {
-    case 'create':
-      return { type: 'create' }
-    case 'join':
-      if (typeof value.code === 'string' && ROOM_CODE.test(value.code)) return { type: 'join', code: value.code }
-      break
-    case 'offer':
-    case 'answer':
-      if (typeof value.sdp === 'string' && value.sdp.length > 0 && value.sdp.length <= 64 * 1024) {
-        return { type: value.type, sdp: value.sdp }
-      }
-      break
-    case 'ice-candidate': {
-      if (!isRecord(value.candidate)) break
-      const { candidate, sdpMid, sdpMLineIndex, usernameFragment } = value.candidate
-      if (typeof candidate === 'string' && candidate.length <= 4096
-        && (sdpMid == null || (typeof sdpMid === 'string' && sdpMid.length <= 256))
-        && (sdpMLineIndex == null || (typeof sdpMLineIndex === 'number'
-          && Number.isInteger(sdpMLineIndex) && sdpMLineIndex >= 0 && sdpMLineIndex <= 65535))
-        && (usernameFragment == null || (typeof usernameFragment === 'string' && usernameFragment.length <= 256))) {
-        return { type: 'ice-candidate', candidate: { candidate, sdpMid, sdpMLineIndex, usernameFragment } }
-      }
-      break
-    }
-  }
 }
 
 function send(socket: WebSocket | undefined, message: SignalResponse) {
@@ -106,7 +76,7 @@ export function attachSignaling(server: Server | Http2SecureServer) {
       if (isBinary) return invalid()
       let request: SignalRequest | undefined
       try {
-        request = parseRequest(data.toString())
+        request = readSignalRequest(JSON.parse(data.toString()))
       } catch {
         return invalid()
       }

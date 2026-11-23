@@ -7,9 +7,11 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
+    "build:sites": "node scripts/build-sites.mjs",
     "typecheck": "tsc --noEmit",
     "test:unit": "vitest run tests/unit",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:sites": "playwright test --config playwright.sites.config.ts"
   },
   "dependencies": {
     "@noble/hashes": "^1.8.0",

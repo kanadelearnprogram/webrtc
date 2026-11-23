@@ -6,6 +6,8 @@ export const LOW_WATERMARK = 256 * 1024
 export const HIGH_WATERMARK = WINDOW_BLOCKS * (BLOCK_BYTES + TAG_BYTES)
 export const MAX_CONTROL_CHARS = 4096
 export const ROOM_CODE = /^[A-Z0-9]{6}$/
+export const ROOM_API = '/api/webrtc/rooms'
+export const ROOM_TOKEN_HEADER = 'x-webrtc-room-token'
 
 export type Relay =
   | { type: 'offer' | 'answer'; sdp: string }
@@ -18,6 +20,13 @@ export type SignalResponse =
   | { type: 'created'; code: string }
   | { type: 'paired' | 'peer-disconnected' }
   | { type: 'error'; code: SignalError }
+
+export type RoomMembership = { code: string; token: string }
+export type SignalInbox = {
+  paired: boolean
+  closed: boolean
+  messages: { seq: number; signal: Relay }[]
+}
 
 export type FileMeta = {
   type: 'meta'
@@ -43,6 +52,35 @@ export type Control =
 
 export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+export function readSignalRequest(value: unknown): SignalRequest | undefined {
+  if (!isRecord(value)) return
+  switch (value.type) {
+    case 'create':
+      return { type: 'create' }
+    case 'join':
+      if (typeof value.code === 'string' && ROOM_CODE.test(value.code)) return { type: 'join', code: value.code }
+      break
+    case 'offer':
+    case 'answer':
+      if (typeof value.sdp === 'string' && value.sdp.length > 0 && value.sdp.length <= 64 * 1024) {
+        return { type: value.type, sdp: value.sdp }
+      }
+      break
+    case 'ice-candidate': {
+      if (!isRecord(value.candidate)) break
+      const { candidate, sdpMid, sdpMLineIndex, usernameFragment } = value.candidate
+      if (typeof candidate === 'string' && candidate.length <= 4096
+        && (sdpMid == null || (typeof sdpMid === 'string' && sdpMid.length <= 256))
+        && (sdpMLineIndex == null || (typeof sdpMLineIndex === 'number'
+          && Number.isInteger(sdpMLineIndex) && sdpMLineIndex >= 0 && sdpMLineIndex <= 65535))
+        && (usernameFragment == null || (typeof usernameFragment === 'string' && usernameFragment.length <= 256))) {
+        return { type: 'ice-candidate', candidate: { candidate, sdpMid, sdpMLineIndex, usernameFragment } }
+      }
+      break
+    }
+  }
 }
 
 export function isHex(value: unknown, length: number): value is string {

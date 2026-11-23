@@ -1,4 +1,7 @@
-import { ROOM_CODE, type SignalRequest, type SignalResponse } from '../shared/protocol'
+import { ROOM_CODE, type SignalResponse } from '../shared/protocol'
+import { describeError, openHttpSignaling, openWebSocketSignaling, SIGNAL_ERRORS } from './signaling'
+
+export { describeError } from './signaling'
 
 type LinkEvents = {
   room(code: string): void
@@ -7,32 +10,30 @@ type LinkEvents = {
   failed(message: string): void
 }
 
-const SIGNAL_ERRORS = {
-  'room-full': '房间已满',
-  'room-not-found': '房间不存在或已失效',
-  'invalid-message': '信令服务器拒绝了无效消息',
-}
-
-export function describeError(error: unknown): string {
-  return error instanceof Error ? error.message : String(error)
-}
-
 export function openLink(code: string | undefined, signal: AbortSignal, events: LinkEvents) {
   const stun = import.meta.env.VITE_STUN_URL ?? 'stun:stun.l.google.com:19302'
   const peer = new RTCPeerConnection({ iceServers: stun ? [{ urls: stun }] : [] })
-  const url = new URL('/signal', location.href)
-  url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:'
-  const socket = new WebSocket(url)
   const options = { signal }
   const pendingIce: RTCIceCandidateInit[] = []
   let paired = false
   let incoming = Promise.resolve()
   let disconnected: ReturnType<typeof setTimeout> | undefined
 
-  function send(message: SignalRequest) {
-    signal.throwIfAborted()
-    if (socket.readyState !== WebSocket.OPEN) throw new Error('信令连接不可用')
-    socket.send(JSON.stringify(message))
+  const connectSignaling = import.meta.env.MODE === 'sites' ? openHttpSignaling : openWebSocketSignaling
+  const signaling = connectSignaling(code, signal, {
+    message(message) {
+      incoming = incoming.then(() => onSignal(message)).catch((error: unknown) => {
+        if (!signal.aborted) events.failed('协商失败 · ' + describeError(error))
+      })
+      return incoming
+    },
+    failed: events.failed,
+  })
+
+  function onChannel(channel: RTCDataChannel) {
+    if (channel.readyState === 'open') signaling.stopPolling()
+    else channel.addEventListener('open', signaling.stopPolling, { signal, once: true })
+    events.channel(channel)
   }
 
   async function setRemote(description: RTCSessionDescriptionInit) {
@@ -52,10 +53,10 @@ export function openLink(code: string | undefined, signal: AbortSignal, events: 
         paired = true
         events.paired()
         if (!code) {
-          events.channel(peer.createDataChannel('encrypted-file-v1', { ordered: true }))
+          onChannel(peer.createDataChannel('encrypted-file-v1', { ordered: true }))
           const offer = await peer.createOffer()
           await peer.setLocalDescription(offer)
-          send({ type: 'offer', sdp: offer.sdp! })
+          signaling.send({ type: 'offer', sdp: offer.sdp! })
         }
         break
       case 'offer': {
@@ -63,7 +64,7 @@ export function openLink(code: string | undefined, signal: AbortSignal, events: 
         await setRemote({ type: 'offer', sdp: message.sdp })
         const answer = await peer.createAnswer()
         await peer.setLocalDescription(answer)
-        send({ type: 'answer', sdp: answer.sdp! })
+        signaling.send({ type: 'answer', sdp: answer.sdp! })
         break
       }
       case 'answer':
@@ -86,20 +87,16 @@ export function openLink(code: string | undefined, signal: AbortSignal, events: 
     }
   }
 
-  socket.addEventListener('open', () => {
-    send(code ? { type: 'join', code } : { type: 'create' })
-  }, options)
-  socket.addEventListener('message', (event) => {
-    incoming = incoming.then(() => onSignal(JSON.parse(event.data) as SignalResponse)).catch((error: unknown) => {
-      if (!signal.aborted) events.failed('协商失败 · ' + describeError(error))
-    })
-  }, options)
-  socket.addEventListener('error', () => events.failed('无法连接信令服务器'), options)
-  socket.addEventListener('close', () => events.failed('信令连接已断开'), options)
   peer.addEventListener('icecandidate', ({ candidate }) => {
-    if (candidate && socket.readyState === WebSocket.OPEN) send({ type: 'ice-candidate', candidate: candidate.toJSON() })
+    if (candidate && !signal.aborted) {
+      try {
+        signaling.send({ type: 'ice-candidate', candidate: candidate.toJSON() })
+      } catch (error) {
+        events.failed(describeError(error))
+      }
+    }
   }, options)
-  peer.addEventListener('datachannel', ({ channel }) => events.channel(channel), options)
+  peer.addEventListener('datachannel', ({ channel }) => onChannel(channel), options)
   peer.addEventListener('connectionstatechange', () => {
     clearTimeout(disconnected)
     if (peer.connectionState === 'failed') {
@@ -117,7 +114,7 @@ export function openLink(code: string | undefined, signal: AbortSignal, events: 
     close() {
       clearTimeout(disconnected)
       peer.close()
-      socket.close()
+      signaling.close()
     },
   }
 }
