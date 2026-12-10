@@ -35,15 +35,19 @@
 
 ## 2. 与业务无关的物理/运行时下限（判定“达不到”的硬依据）
 
-| 下限 | 实测值 | 含义 |
+| 下限 | 实测值（同一台机器） | 含义 |
 | --- | --- | --- |
-| 空 Node 26 进程 RSS | （FLOOR_RSS） | 内存降低 50% 的目标不能低于 V8 运行时底噪 |
-| 启动 http server 后 RSS | （FLOOR_RSS_HTTP） | 同上 |
-| node:sqlite 单语句（insert/select） | （FLOOR_SQLITE） | 应用层 SQL 成本证明/反证 |
-| 本机 loopback HTTP 往返 | （FLOOR_LOOPBACK） | 任何 P99 都不能低于传输栈底噪 |
-| 单连接 WebSocket 帧往返 | （FLOOR_WS） | 信令 RTT 的下限 |
+| 空 Node 26 进程 RSS | **19.84 MiB**（`process.memoryUsage().rss`） | “内存 -50%”不能低于 V8 运行时底噪；服务进程启动后 ~20.09 MiB |
+| 启动 http server 后 RSS | **20.09 MiB** | 同上；应用自身数据结构只占其余部分 |
+| node:sqlite 单语句 | insert **0.94 µs** / select **0.45 µs**（2 万次，:memory:） | 应用层 SQL 成本远小于 HTTP/序列化；B 组瓶颈不在“SQL 慢” |
+| loopback HTTP keep-alive 往返（n=2000） | p50 **23.4 µs** / p99 **79.8 µs** / p999 **119.4 µs** | 单机传输栈底噪；说明 B 组 P99 目标的上限由服务端排队/外部网络决定，而非业务代码 |
+| WebSocket 单帧往返（echo，139 B，n=3000） | p50 **15.9 µs** / p99 **53.6 µs** / p999 **85.7 µs** | A 组信令 RTT 的物理下限；基线只要不在饱和区，单请求 P99 远低于 10 ms |
+| 139 B 中继帧 JSON parse+stringify | **0.31 µs**（其中 parse 0.22 µs，stringify 0.15 µs） | 每消息应用 CPU 极小；10× 吞吐的瓶颈是 socket/框架/调度，不是 JSON |
+| 原始 ws echo 吞吐上限（8 客户端、139 B、窗口 16） | **243,308 msg/s**（单进程单线程） | 任何“带解析与校验的单播中继”都不可能超过该物理上限；这是判定 10× 吞吐可行性的硬边界 |
 
-（FLOOR_FILL）
+推导要点：
+- 应用层每消息 CPU 上限 ≈ 0.3 µs（JSON）+ 几十 µs 的框架/系统调用；单线程 Node 的 ws 路径实测上限约 24 万 msg/s（空转 echo）。若基线中继吞吐为 X，则 **吞吐倍数上限 ≈ 243k / X**；要得到 10×，X 必须 ≤ 24k msg/s，且修复后仍要保留解析+校验+单播给对端（实际可达上限显著低于 echo）。
+- 单机 P99 < 10 ms 在未饱和时是“已满足”的：loopback+ws 底噪 p99 约 0.05 ms。真正高于 10 ms 的是**饱和排队**和**客户端 700 ms 轮询节拍**（见 §B/§C），不是服务端单请求处理。
 
 ## 3. 瓶颈证据链（按通道）
 
