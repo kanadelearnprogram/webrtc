@@ -2,7 +2,7 @@ import { createHash, randomBytes } from 'node:crypto'
 import { createReadStream } from 'node:fs'
 import { mkdir, open } from 'node:fs/promises'
 import { dirname } from 'node:path'
-import { expect, test, type Page } from '@playwright/test'
+import { devices, expect, test, type Page } from '@playwright/test'
 import { BLOCK_BYTES, HIGH_WATERMARK, TAG_BYTES } from '../../src/shared/protocol'
 
 const MIB = 1024 ** 2
@@ -33,6 +33,32 @@ function captureSignaling(page: Page, frames: Array<string | Buffer>) {
     socket.on('framereceived', ({ payload }) => frames.push(payload))
   })
 }
+
+test.describe('手机文件选择', () => {
+  const { defaultBrowserType, ...pixel } = devices['Pixel 7']
+  test.use(pixel)
+
+  test('回到网页后显示已选文件并可创建房间', async ({ page }) => {
+    await page.goto('/')
+    const input = page.getByLabel('选择要发送的文件')
+    const selection = page.locator('#file-selection')
+    const create = page.getByRole('button', { name: '创建房间' })
+
+    const [picker] = await Promise.all([
+      page.waitForEvent('filechooser'),
+      input.tap({ position: { x: 30, y: 18 } }),
+    ])
+    const name = '手机选择的文件名需要能在窄屏上完整查看.txt'
+    await picker.setFiles({ name, mimeType: 'text/plain', buffer: Buffer.from('test') })
+    await expect(selection).toHaveText('已选文件：' + name + ' · 4 B')
+    await create.tap()
+    await expect(page.locator('#room-code')).toHaveText(/^[A-Z0-9]{6}$/)
+
+    await page.reload()
+    await create.tap()
+    await expect(selection).toContainText('未收到文件')
+  })
+})
 
 test('1 MiB 随机文件经过加密 DataChannel，下载与 SHA-256 一致', async ({ page: sender, context }) => {
   const receiver = await context.newPage()

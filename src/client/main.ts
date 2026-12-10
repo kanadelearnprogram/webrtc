@@ -12,6 +12,7 @@ function element<T extends HTMLElement>(id: string): T {
 const sendForm = element<HTMLFormElement>('send-form')
 const receiveForm = element<HTMLFormElement>('receive-form')
 const files = element<HTMLInputElement>('send-file')
+const fileSelection = element<HTMLOutputElement>('file-selection')
 const roomInput = element<HTMLInputElement>('join-code')
 const memoryOption = element<HTMLInputElement>('memory-download')
 const adaptiveOption = element<HTMLInputElement>('adaptive')
@@ -57,6 +58,13 @@ function units(bytes: number): string {
   if (bytes < 1024) return bytes.toFixed(0) + ' B'
   if (bytes < 1024 ** 2) return (bytes / 1024).toFixed(1) + ' KiB'
   return (bytes / 1024 ** 2).toFixed(2) + ' MiB'
+}
+
+function reportFileSelection() {
+  const file = files.files?.[0]
+  fileSelection.value = file
+    ? '已选文件：' + file.name + ' · ' + units(file.size)
+    : '未收到文件，请重新选择。'
 }
 
 function releaseDownload() {
@@ -145,6 +153,9 @@ function start(file?: File, code?: string) {
   void session.start(code)
 }
 
+files.addEventListener('change', reportFileSelection)
+files.addEventListener('cancel', reportFileSelection)
+files.addEventListener('invalid', reportFileSelection)
 sendForm.addEventListener('submit', (event) => {
   event.preventDefault()
   const file = files.files?.[0]

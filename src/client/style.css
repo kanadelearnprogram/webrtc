@@ -41,6 +41,7 @@ button:disabled { opacity: .55; cursor: default; }
 form button { margin-top: auto; }
 .secondary { background: var(--surface); color: var(--primary); border-color: var(--line); }
 input[type="file"]::file-selector-button { background: var(--signal); color: var(--ink); margin-right: .55rem; cursor: pointer; }
+#file-selection { max-width: 100%; overflow-wrap: anywhere; color: var(--muted); }
 :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
 .transfer { margin-top: 1rem; }
 .transfer-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
