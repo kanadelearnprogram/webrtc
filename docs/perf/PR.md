@@ -24,10 +24,12 @@ poll GET = 房间鉴权 SELECT + 收件箱 SELECT；relay POST = 房间 SELECT +
 | CPU/request | 0.0361 ms | 0.0326 ms | −9.7% |
 | SQL 语句/请求 | 1.969 | ≈1.27 | **−35%** |
 | 错误 | 0 | 0 | — |
+| 模型 D1（+2ms/语句）吞吐 | 9,611 rps | 15,096 rps | **+57.1%** |
+| 模型 D1 poll p99 | 9.84 ms | 6.03 ms | **−38.8%** |
 
 - 35 步差分（old vs new）：35/35 状态码 + JSON + DB 结构状态一致，0 diff（`bench/verify/results/http-diff-final.json`）。
 - 行为回归：`npx tsc --noEmit`、`npx vitest run tests/unit`（24/24）、`npm run build`、`npm run build:sites` 全绿。
-- 模型延迟（每语句 +2 ms，真实 D1 的敏感性）：基线 poll P99 9.84 ms → 按语句数下降推算 ≈7.8 ms；生产 D1 往返越慢，本次消除一次往返的收益越大。
+- **模型 D1 实测（每语句 +2 ms 模拟网络往返，同 harness 前后各 3 轮中位数）**：吞吐 9,611 → 15,096 rps（**+57.1%**）；整体 P99 9.83 → 7.72 ms；**poll P99 9.84 → 6.03 ms（−38.8%）**；语句/请求 1.969 → 1.270。独立验证者复测：+50.4% 吞吐、poll P99 −36.8%。生产 D1 往返越慢，本次消除一次往返的收益越大。
 - WS 信令 fast-path 实验已回退（实测无收益，见 `docs/perf/PERF_REPORT.md` §3A）；数据面仅记录 CPU 上限，无代码改动。
 
 ## 兼容性 / 风险

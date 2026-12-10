@@ -9,7 +9,8 @@ machine: macOS Apple Silicon 12 cores / 16 GiB, Node v26.10.0 — shared with ot
 
 - Regression: PASS (typecheck, 24/24 unit tests, vite build, sites worker build).
 - Differential old-vs-new: **PASS, 0 differences** — HTTP Sites Worker API 35/35 steps incl. status codes, error codes, JSON shape, DB structural state, TTL cleanup. WS path unchanged (Lead reverted the WS fast-path after a measured negative result); WS differential 27/27 steps baseline-vs-baseline PASS.
-- Independent benchmark: HTTP worker core API median **rps 30,321 -> 32,888 (+8.5%)**, **P99 5.74 -> 4.87 ms (-15.2%)**, CPU/req **0.036 -> 0.0326 ms (-9.5%)**, RSS flat (+1%), errors 0.
+- Independent benchmark: HTTP worker core API median **rps 30,321 -> 32,888 (+8.5%)**, **P99 5.74 -> 4.87 ms (-15.2%)**, CPU/req **0.036 -> 0.0326 ms (-9.5%)**, RSS flat (+1%), errors 0. Under a **modeled 2 ms D1 round-trip** (realistic D1 latency), the poll path improves much more: **+50.4% throughput** (10,077 -> 15,154 ops/s) and poll **p99 9.19 -> 5.81 ms (-36.8%)**, SQL statements/request **1.97 -> 1.27**. Teammate harness re-run (median of 3): +7.7% rps, p99 -13.9%, CPU -8.5%, RSS flat.
+- Soak 60 s mixed: 1,863,925 requests, **0 errors**, p99 first->last window 4.87 -> 4.65 ms (no drift), heapUsed stable 23.5 MB; 30 s poll-only: 1,200,463 requests, 0 errors, heapUsed 36.6 MB. RSS cold-start growth plateaus at the same 143-170 MB working set seen in the 10 s bench reps (harness/DB artifact, not handler leak).
 - WS path: pristine baseline, no change (230,915 msg/s, P99 6.11 ms, CPU 4.24 us/msg).
 - Goal matrix: P99<10ms MET (already met at baseline); 10x throughput NOT MET (achieved +8.5% HTTP / +0% WS); CPU -50% NOT MET (-9.5% HTTP); memory -50% NOT MET (flat; V8 floor); 0 errors MET.
 
