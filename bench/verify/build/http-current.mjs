@@ -121,6 +121,26 @@ async function handleHttpSignal(request, db) {
   const token = request.headers.get(ROOM_TOKEN_HEADER);
   if (!token || !TOKEN.test(token)) return fail("unauthorized", 401);
   const hash = await tokenHash(token);
+  if (action === "signals" && request.method === "GET") {
+    const cursor = url.searchParams.get("after") ?? "0";
+    const after = Number(cursor);
+    const validCursor = /^\d+$/.test(cursor) && Number.isSafeInteger(after);
+    const { results } = await db.prepare(`SELECT r.receiver_hash, r.closed, s.seq, s.payload
+      FROM webrtc_rooms r
+      LEFT JOIN webrtc_signals s
+        ON s.room_id = r.id
+        AND s.recipient = CASE WHEN r.sender_hash = ? THEN 0 ELSE 1 END
+        AND s.seq > ?
+      WHERE r.code = ? AND r.expires_at > ? AND (r.sender_hash = ? OR r.receiver_hash = ?)
+      ORDER BY s.seq LIMIT 32`).bind(hash, validCursor ? after : 0, code, now, hash, hash).all();
+    if (results.length === 0) return fail("room-not-found", 404);
+    if (!validCursor) return fail("invalid-message", 400);
+    return json({
+      paired: results[0].receiver_hash !== null,
+      closed: results[0].closed === 1,
+      messages: results.filter((row) => row.seq !== null).map(({ seq, payload }) => ({ seq, signal: JSON.parse(payload) }))
+    });
+  }
   const room = await db.prepare(`SELECT id, sender_hash, receiver_hash, closed FROM webrtc_rooms
     WHERE code = ? AND expires_at > ? AND (sender_hash = ? OR receiver_hash = ?)`).bind(code, now, hash, hash).first();
   if (!room) return fail("room-not-found", 404);
@@ -129,29 +149,29 @@ async function handleHttpSignal(request, db) {
     await db.prepare("UPDATE webrtc_rooms SET closed = 1 WHERE id = ?").bind(room.id).run();
     return json({});
   }
-  if (action === "signals" && request.method === "GET") {
-    const cursor = url.searchParams.get("after") ?? "0";
-    const after = Number(cursor);
-    if (!/^\d+$/.test(cursor) || !Number.isSafeInteger(after)) return fail("invalid-message", 400);
-    const { results } = await db.prepare(`SELECT seq, payload FROM webrtc_signals
-      WHERE room_id = ? AND recipient = ? AND seq > ? ORDER BY seq LIMIT 32`).bind(room.id, side, after).all();
-    return json({
-      paired: room.receiver_hash !== null,
-      closed: room.closed === 1,
-      messages: results.map(({ seq, payload }) => ({ seq, signal: JSON.parse(payload) }))
-    });
-  }
   if (action === "signals" && post) {
-    if (room.closed) return fail("room-not-found", 404);
-    if (!room.receiver_hash) return fail("invalid-message", 400);
     const signal = await readRelay(request);
-    if (!signal || signal.type === "offer" && side !== 0 || signal.type === "answer" && side !== 1) {
+    if (signal) {
+      const inserted = await db.prepare(`INSERT INTO webrtc_signals (room_id, recipient, payload)
+        SELECT r.id, CASE WHEN r.sender_hash = ? THEN 1 ELSE 0 END, ?
+        FROM webrtc_rooms AS r
+        WHERE r.code = ? AND r.expires_at > ? AND (r.sender_hash = ? OR r.receiver_hash = ?)
+          AND r.closed = 0 AND r.receiver_hash IS NOT NULL
+          AND (CASE WHEN ? = 'offer' THEN r.sender_hash = ?
+                    WHEN ? = 'answer' THEN r.receiver_hash = ?
+                    ELSE 1 END)
+          AND (SELECT count(*) FROM webrtc_signals WHERE room_id = r.id) < ?`).bind(hash, JSON.stringify(signal), code, Date.now(), hash, hash, signal.type, hash, signal.type, hash, MAX_SIGNALS).run();
+      if (inserted.meta.changes === 1) return json({});
+    }
+    const fallback = await db.prepare(`SELECT id, sender_hash, receiver_hash, closed FROM webrtc_rooms
+      WHERE code = ? AND expires_at > ? AND (sender_hash = ? OR receiver_hash = ?)`).bind(code, Date.now(), hash, hash).first();
+    if (!fallback || fallback.closed === 1) return fail("room-not-found", 404);
+    if (!fallback.receiver_hash) return fail("invalid-message", 400);
+    const fallbackSide = fallback.sender_hash === hash ? 0 : 1;
+    if (!signal || signal.type === "offer" && fallbackSide !== 0 || signal.type === "answer" && fallbackSide !== 1) {
       return fail("invalid-message", 400);
     }
-    const inserted = await db.prepare(`INSERT INTO webrtc_signals (room_id, recipient, payload)
-      SELECT id, ?, ? FROM webrtc_rooms WHERE id = ? AND closed = 0 AND expires_at > ?
-      AND (SELECT count(*) FROM webrtc_signals WHERE room_id = ?) < ?`).bind(1 - side, JSON.stringify(signal), room.id, Date.now(), room.id, MAX_SIGNALS).run();
-    return inserted.meta.changes === 1 ? json({}) : fail("signaling-unavailable", 409);
+    return fail("signaling-unavailable", 409);
   }
   return fail("invalid-message", 405);
 }

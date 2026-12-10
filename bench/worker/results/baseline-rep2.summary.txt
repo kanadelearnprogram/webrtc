@@ -1,0 +1,5 @@
+### baseline-rep2 (2026-12-10T16:25:55.031Z)
+- ops=172304 rps=21516.5 err=0 cpuMs/req=0.0494 peakRSS=108.82MB gc=0 (0ms/s)
+- overall p50=2.803 p90=4.297 p99=6.548 p999=14.725
+- per-endpoint: create n=6697 p50=2.807 p99=6.632 | join n=8618 p50=2.8 p99=6.502 | poll n=152397 p50=2.803 p99=6.561 | relay n=48023 p50=2.806 p99=6.498 | leave n=2130 p50=2.772 p99=6.627
+- sql: 339377 execs 1.97/req, exec 0.006ms/req, rtt 1039.066ms

@@ -1,0 +1,56 @@
+{
+  "files": [
+    "CPU.20261211.002737.4666.0.001.cpuprofile"
+  ],
+  "totalMs": 3358.897,
+  "top": [
+    {
+      "key": "process @ bench/dataplane/.build/bench-entry.mjs:272",
+      "pct": 48.41
+    },
+    {
+      "key": "(idle) @ :",
+      "pct": 39.03
+    },
+    {
+      "key": "randomBytes @ bench/dataplane/.build/bench-entry.mjs:498",
+      "pct": 2.81
+    },
+    {
+      "key": "(garbage collector) @ :",
+      "pct": 2.54
+    },
+    {
+      "key": "(anon) @ node:internal/crypto/hash:275",
+      "pct": 1.39
+    },
+    {
+      "key": "readNext @ node:internal/blob:438",
+      "pct": 1.24
+    },
+    {
+      "key": "update @ bench/dataplane/.build/bench-entry.mjs:90",
+      "pct": 1.23
+    },
+    {
+      "key": "concat @ :",
+      "pct": 0.97
+    },
+    {
+      "key": "Chi @ bench/dataplane/.build/bench-entry.mjs:70",
+      "pct": 0.4
+    },
+    {
+      "key": "Maj @ bench/dataplane/.build/bench-entry.mjs:73",
+      "pct": 0.4
+    },
+    {
+      "key": "rotr @ bench/dataplane/.build/bench-entry.mjs:32",
+      "pct": 0.23
+    },
+    {
+      "key": "(anon) @ node:internal/blob:439",
+      "pct": 0.18
+    }
+  ]
+}
