@@ -4,3 +4,9 @@ test-results/
 playwright-report/
 *.local
 .wrangler/
+
+# DSH runtime artifacts
+.dsh-ops/
+
+# large profiling artifacts (summaries are committed under bench/*/results/*.md)
+*.cpuprofile
