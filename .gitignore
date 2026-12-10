@@ -10,3 +10,8 @@ playwright-report/
 
 # large profiling artifacts (summaries are committed under bench/*/results/*.md)
 *.cpuprofile
+
+# temporary perf-harness build output
+.bench-build/
+bench/*/.build/
+bench/*/build/

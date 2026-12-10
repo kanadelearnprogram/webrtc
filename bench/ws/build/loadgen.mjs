@@ -227,10 +227,10 @@ var gc = {
   markCompact: gcMatches.filter((m) => m[1] !== "Scavenge").length,
   pauseMs: gcMatches.reduce((sum, m) => sum + Number(m[2]), 0)
 };
-var benchLine = /WS_BENCH_STATS .*/.exec(stderr)?.[0];
 child.kill("SIGTERM");
 await new Promise((resolve) => child.once("exit", () => resolve()));
-await sleep(150);
+await sleep(200);
+var benchLine = /WS_BENCH_STATS .*/.exec(stderr)?.[0];
 var os = await import("node:os");
 var result = {
   label: LABEL,

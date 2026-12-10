@@ -249,10 +249,10 @@ const gc = {
   pauseMs: gcMatches.reduce((sum, m) => sum + Number(m[2]), 0),
 }
 
-const benchLine = /WS_BENCH_STATS .*/.exec(stderr)?.[0]
 child.kill('SIGTERM')
 await new Promise<void>((resolve) => child.once('exit', () => resolve()))
-await sleep(150)
+await sleep(200)
+const benchLine = /WS_BENCH_STATS .*/.exec(stderr)?.[0]
 
 const os = await import('node:os')
 const result = {

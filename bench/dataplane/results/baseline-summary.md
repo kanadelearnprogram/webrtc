@@ -40,3 +40,6 @@
 | 10 | Maj @ bench/dataplane/.build/bench-entry.mjs:73 | 0.4 |
 | 11 | rotr @ bench/dataplane/.build/bench-entry.mjs:32 | 0.23 |
 | 12 | (anon) @ node:internal/blob:439 | 0.18 |
+
+## Correction: GC count tooling gap
+`node --trace-gc` output in Node 26 goes to **stdout** (verified: 5 Scavenge lines in a 0.7s run), but the orchestrator parsed stderr and kept only the `RESULT` line from stdout, so the GC events column above is 0 by tooling omission, not because no GC occurred. GC time is still evidenced by the CPU profile (`garbage collector` 2.54% self-time). Fix: parse stdout lines matching `ms: (Scavenge|Mark-Compact|...)`, pause = first number in `X / Y ms`.

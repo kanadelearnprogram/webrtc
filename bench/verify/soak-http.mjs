@@ -13,6 +13,7 @@ const durationMs = Number(get('duration', '60000'))
 const warmupMs = Number(get('warmup', '2000'))
 const concurrency = Number(get('concurrency', '64'))
 const outFile = get('out', 'bench/verify/results/soak.json')
+const mix = get('mix', 'mixed')
 
 const gcFile = 'bench/verify/results/' + label + '-gc.log'
 const out = openSync(gcFile, 'w')
@@ -47,7 +48,7 @@ let warmed = false
 const warmEnd = started + warmupMs
 function once() {
   return new Promise((resolve) => {
-    const isCreate = createCount++ % 4 === 0
+    const isCreate = mix === 'mixed' && createCount++ % 4 === 0
     const opts = { host: '127.0.0.1', port, agent, method: isCreate ? 'POST' : 'GET', path: isCreate ? '/api/webrtc/rooms' : meta.inboxPath,
       headers: isCreate ? { 'content-type': 'application/json', 'content-length': 2 } : { 'x-webrtc-room-token': meta.token } }
     const t0 = process.hrtime.bigint()

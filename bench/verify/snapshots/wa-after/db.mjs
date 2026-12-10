@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { performance } from 'node:perf_hooks'
 import { setTimeout as sleep } from 'node:timers/promises'
 
-const MIGRATION = new URL('../../drizzle/0000_web_rtc_rooms.sql', import.meta.url)
+const MIGRATION = new URL('../../../../drizzle/0000_web_rtc_rooms.sql', import.meta.url)
 const norm = (sql) => sql.replace(/\s+/g, ' ').trim().slice(0, 100)
 
 export function createDb({ modelLatencyMs = 0 } = {}) {
