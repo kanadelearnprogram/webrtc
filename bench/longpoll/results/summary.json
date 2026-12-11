@@ -1,0 +1,956 @@
+{
+  "generatedAt": "2026-12-11T02:49:37.165Z",
+  "node": "v26.10.0",
+  "conditions": {
+    "concurrency": 32,
+    "warmupSec": 2,
+    "measureSec": 8,
+    "reps": 3,
+    "joinDelayMs": [
+      100,
+      400
+    ],
+    "tailMs": 1000,
+    "modelLatencyMs": 2
+  },
+  "baseline": {
+    "count": 3,
+    "labels": [
+      "baseline-rep1",
+      "baseline-rep2",
+      "baseline-rep3"
+    ],
+    "handshake.p50": 1136.99,
+    "handshake.p90": 1273.48,
+    "handshake.p99": 1302.69,
+    "handshake.p999": 1302.69,
+    "handshake.mean": 1149.33,
+    "handshake.perSec": 12.01,
+    "client.pollsMedian": 5,
+    "client.requestsMedian": 7,
+    "server.requestsPerHandshake": 13.4,
+    "server.statementsPerHandshake": 16.73,
+    "server.waitsPerHandshake": 0,
+    "server.pollsPerHandshake": 8.81,
+    "server.heldPeak": 0,
+    "server.heldAvg": 0,
+    "server.cpuMsPerRequest": 0.27,
+    "server.cpuMsPerHandshake": 3.58,
+    "server.cpuPctOfOneCore": 4.31,
+    "server.peakRssMb": 54.6,
+    "server.abortedRequests": 0,
+    "gc.perSec": 3.3,
+    "errors": 0,
+    "handshakesTotal": 288,
+    "loadavg": [
+      4.03,
+      6.2,
+      4.33
+    ],
+    "perRep": [
+      {
+        "label": "baseline-rep1",
+        "p50": 1136.99,
+        "p90": 1270.46,
+        "p99": 1294.46,
+        "p999": 1294.46,
+        "n": 96,
+        "reqPerHs": 13.45,
+        "stmtPerHs": 16.78,
+        "cpuMsPerHs": 3.5842,
+        "err": 0
+      },
+      {
+        "label": "baseline-rep2",
+        "p50": 1136.29,
+        "p90": 1285.25,
+        "p99": 1315.79,
+        "p999": 1315.79,
+        "n": 96,
+        "reqPerHs": 13.4,
+        "stmtPerHs": 16.73,
+        "cpuMsPerHs": 6.6313,
+        "err": 0
+      },
+      {
+        "label": "baseline-rep3",
+        "p50": 1165.65,
+        "p90": 1273.48,
+        "p99": 1302.69,
+        "p999": 1302.69,
+        "n": 96,
+        "reqPerHs": 13.38,
+        "stmtPerHs": 16.71,
+        "cpuMsPerHs": 1.6408,
+        "err": 0
+      }
+    ]
+  },
+  "after": {
+    "count": 3,
+    "labels": [
+      "after-rep1",
+      "after-rep2",
+      "after-rep3"
+    ],
+    "handshake.p50": 41.43,
+    "handshake.p90": 51.34,
+    "handshake.p99": 55.76,
+    "handshake.p999": 57.14,
+    "handshake.mean": 41.24,
+    "handshake.perSec": 24,
+    "client.pollsMedian": 5,
+    "client.requestsMedian": 7,
+    "server.requestsPerHandshake": 10.03,
+    "server.statementsPerHandshake": 92.33,
+    "server.waitsPerHandshake": 6.01,
+    "server.pollsPerHandshake": 6.02,
+    "server.heldPeak": 64,
+    "server.heldAvg": 57.75,
+    "server.cpuMsPerRequest": 0.4,
+    "server.cpuMsPerHandshake": 3.96,
+    "server.cpuPctOfOneCore": 9.5,
+    "server.peakRssMb": 88.28,
+    "server.abortedRequests": 388,
+    "gc.perSec": 4.6,
+    "errors": 0,
+    "handshakesTotal": 576,
+    "loadavg": [
+      5.31,
+      5.81,
+      4.46
+    ],
+    "perRep": [
+      {
+        "label": "after-rep1",
+        "p50": 41.43,
+        "p90": 52.71,
+        "p99": 58.63,
+        "p999": 63.37,
+        "n": 192,
+        "reqPerHs": 10.03,
+        "stmtPerHs": 91.97,
+        "cpuMsPerHs": 6.8536,
+        "err": 0
+      },
+      {
+        "label": "after-rep2",
+        "p50": 40.09,
+        "p90": 50.17,
+        "p99": 53.11,
+        "p999": 54.75,
+        "n": 192,
+        "reqPerHs": 10.03,
+        "stmtPerHs": 92.33,
+        "cpuMsPerHs": 2.9352,
+        "err": 0
+      },
+      {
+        "label": "after-rep3",
+        "p50": 41.82,
+        "p90": 51.34,
+        "p99": 55.76,
+        "p999": 57.14,
+        "n": 192,
+        "reqPerHs": 10,
+        "stmtPerHs": 92.33,
+        "cpuMsPerHs": 3.964,
+        "err": 0
+      }
+    ]
+  },
+  "delta": {
+    "p50": -96.4,
+    "p90": -96,
+    "p99": -95.7,
+    "p999": -95.6,
+    "reqPerHs": -25.1,
+    "stmtPerHs": 451.9,
+    "cpuMsPerHs": 10.6,
+    "cpuPct": 120.4,
+    "peakRss": 61.7,
+    "perSec": 99.8
+  },
+  "tuned100ms": {
+    "label": "tuned100",
+    "conditions": {
+      "node": "v26.10.0",
+      "cpus": 12,
+      "totalMemGB": 16,
+      "loadavg": [
+        4.97,
+        5.73,
+        4.56
+      ],
+      "concurrency": 32,
+      "warmupSec": 2,
+      "measureSec": 8,
+      "joinDelayMin": 100,
+      "joinDelayMax": 400,
+      "tailMs": 1000,
+      "modelLatencyMs": 0,
+      "clientBundle": "/Users/kanade/proj/webrtc/bench/longpoll/.build/client-after.mjs",
+      "serverBundle": "/Users/kanade/proj/webrtc/bench/longpoll/.build/http-after-tuned100.mjs"
+    },
+    "measure": {
+      "wallSec": 7.99,
+      "actualSec": 7.99,
+      "startedAt": "2026-12-11T02:42:48.727Z",
+      "wallFromStartSec": 1796956980.1
+    },
+    "handshake": {
+      "count": 170,
+      "mean": 160.11,
+      "p50": 161.12,
+      "p90": 195.84,
+      "p99": 208.81,
+      "p999": 209.46,
+      "min": 103.53,
+      "max": 209.46,
+      "perSec": 21.27
+    },
+    "client": {
+      "pollsMedian": 5,
+      "pollsP99": 5,
+      "postsMedian": 2,
+      "requestsMedian": 7
+    },
+    "server": {
+      "id": 2,
+      "requests": 1726,
+      "byAction": {
+        "poll": 1038,
+        "create": 182,
+        "join": 170,
+        "relay": 336
+      },
+      "handlerErrors": 0,
+      "waitRequests": 1030,
+      "abortedRequests": 364,
+      "heldPeak": 64,
+      "heldAvg": 58.42,
+      "sql": {
+        "executes": 6634,
+        "roundTrips": 6634,
+        "execMs": 101.865,
+        "roundTripMs": 103.05,
+        "bySql": [
+          {
+            "sql": "SELECT r.receiver_hash, r.closed, s.seq, s.payload FROM webrtc_rooms r LEFT JOIN webrtc_signals s ON",
+            "count": 5428,
+            "execMs": 70.7,
+            "rtMs": 71.656
+          },
+          {
+            "sql": "SELECT id, sender_hash, receiver_hash, closed FROM webrtc_rooms WHERE code = ? AND expires_at > ? AN",
+            "count": 336,
+            "execMs": 3.933,
+            "rtMs": 3.999
+          },
+          {
+            "sql": "INSERT INTO webrtc_signals (room_id, recipient, payload) SELECT r.id, CASE WHEN r.sender_hash = ? TH",
+            "count": 336,
+            "execMs": 14.598,
+            "rtMs": 14.644
+          },
+          {
+            "sql": "DELETE FROM webrtc_rooms WHERE id IN ( SELECT id FROM webrtc_rooms WHERE expires_at <= ? LIMIT 50 )",
+            "count": 182,
+            "execMs": 3.938,
+            "rtMs": 3.969
+          },
+          {
+            "sql": "INSERT INTO webrtc_rooms (id, code, sender_hash, expires_at) VALUES (?, ?, ?, ?) ON CONFLICT(code) D",
+            "count": 182,
+            "execMs": 4.344,
+            "rtMs": 4.378
+          },
+          {
+            "sql": "UPDATE webrtc_rooms SET receiver_hash = ? WHERE code = ? AND receiver_hash IS NULL AND closed = 0 AN",
+            "count": 170,
+            "execMs": 4.352,
+            "rtMs": 4.403
+          }
+        ]
+      },
+      "cpuMs": 1354.251,
+      "peakRssMb": 74.41,
+      "endRssMb": 75.49,
+      "cpuMsPerRequest": 0.7846,
+      "cpuMsPerHandshake": 7.9662,
+      "requestsPerHandshake": 10.15,
+      "statementsPerHandshake": 39.02,
+      "pollsPerHandshake": 6.11,
+      "waitsPerHandshake": 6.06,
+      "statementsPerRequest": 3.844
+    },
+    "gc": {
+      "events": 27,
+      "scavenge": 27,
+      "markCompact": 0,
+      "totalPauseMs": 48.9,
+      "maxPauseMs": 5.21,
+      "perSec": 3.4
+    },
+    "errors": {
+      "count": 0,
+      "samples": []
+    },
+    "stderrTail": [
+      ""
+    ],
+    "samples": [
+      {
+        "ms": 124.9,
+        "polls": 5,
+        "posts": 2
+      },
+      {
+        "ms": 163,
+        "polls": 5,
+        "posts": 2
+      },
+      {
+        "ms": 172.3,
+        "polls": 5,
+        "posts": 2
+      },
+      {
+        "ms": 157.9,
+        "polls": 5,
+        "posts": 2
+      },
+      {
+        "ms": 184.4,
+        "polls": 5,
+        "posts": 2
+      }
+    ]
+  },
+  "fallbackOldServer": {
+    "label": "fallback-oldserver",
+    "conditions": {
+      "node": "v26.10.0",
+      "cpus": 12,
+      "totalMemGB": 16,
+      "loadavg": [
+        6.96,
+        6.26,
+        4.86
+      ],
+      "concurrency": 32,
+      "warmupSec": 2,
+      "measureSec": 8,
+      "joinDelayMin": 100,
+      "joinDelayMax": 400,
+      "tailMs": 1000,
+      "modelLatencyMs": 0,
+      "clientBundle": "/Users/kanade/proj/webrtc/bench/longpoll/.build/client-after.mjs",
+      "serverBundle": "/Users/kanade/proj/webrtc/bench/longpoll/.build/http-baseline.mjs"
+    },
+    "measure": {
+      "wallSec": 8.01,
+      "actualSec": 8.01,
+      "startedAt": "2026-12-11T02:44:05.524Z",
+      "wallFromStartSec": 1796957057.5
+    },
+    "handshake": {
+      "count": 96,
+      "mean": 1158.65,
+      "p50": 1161.68,
+      "p90": 1277.07,
+      "p99": 1302.11,
+      "p999": 1302.11,
+      "min": 1005.86,
+      "max": 1302.11,
+      "perSec": 11.98
+    },
+    "client": {
+      "pollsMedian": 6,
+      "pollsP99": 6,
+      "postsMedian": 2,
+      "requestsMedian": 8
+    },
+    "server": {
+      "id": 2,
+      "requests": 1413,
+      "byAction": {
+        "poll": 970,
+        "create": 128,
+        "join": 123,
+        "relay": 192
+      },
+      "handlerErrors": 0,
+      "waitRequests": 373,
+      "abortedRequests": 0,
+      "heldPeak": 3,
+      "heldAvg": 0.03,
+      "sql": {
+        "executes": 1733,
+        "roundTrips": 1733,
+        "execMs": 30.627,
+        "roundTripMs": 30.986,
+        "bySql": [
+          {
+            "sql": "SELECT r.receiver_hash, r.closed, s.seq, s.payload FROM webrtc_rooms r LEFT JOIN webrtc_signals s ON",
+            "count": 970,
+            "execMs": 16.367,
+            "rtMs": 16.59
+          },
+          {
+            "sql": "SELECT id, sender_hash, receiver_hash, closed FROM webrtc_rooms WHERE code = ? AND expires_at > ? AN",
+            "count": 192,
+            "execMs": 2.178,
+            "rtMs": 2.22
+          },
+          {
+            "sql": "INSERT INTO webrtc_signals (room_id, recipient, payload) SELECT r.id, CASE WHEN r.sender_hash = ? TH",
+            "count": 192,
+            "execMs": 6.121,
+            "rtMs": 6.149
+          },
+          {
+            "sql": "DELETE FROM webrtc_rooms WHERE id IN ( SELECT id FROM webrtc_rooms WHERE expires_at <= ? LIMIT 50 )",
+            "count": 128,
+            "execMs": 1.42,
+            "rtMs": 1.442
+          },
+          {
+            "sql": "INSERT INTO webrtc_rooms (id, code, sender_hash, expires_at) VALUES (?, ?, ?, ?) ON CONFLICT(code) D",
+            "count": 128,
+            "execMs": 1.558,
+            "rtMs": 1.573
+          },
+          {
+            "sql": "UPDATE webrtc_rooms SET receiver_hash = ? WHERE code = ? AND receiver_hash IS NULL AND closed = 0 AN",
+            "count": 123,
+            "execMs": 2.982,
+            "rtMs": 3.011
+          }
+        ]
+      },
+      "cpuMs": 655.312,
+      "peakRssMb": 55.02,
+      "endRssMb": 55.04,
+      "cpuMsPerRequest": 0.4638,
+      "cpuMsPerHandshake": 6.8262,
+      "requestsPerHandshake": 14.72,
+      "statementsPerHandshake": 18.05,
+      "pollsPerHandshake": 10.1,
+      "waitsPerHandshake": 3.89,
+      "statementsPerRequest": 1.226
+    },
+    "gc": {
+      "events": 28,
+      "scavenge": 28,
+      "markCompact": 0,
+      "totalPauseMs": 19,
+      "maxPauseMs": 1.34,
+      "perSec": 3.5
+    },
+    "errors": {
+      "count": 0,
+      "samples": []
+    },
+    "stderrTail": [
+      ""
+    ],
+    "samples": [
+      {
+        "ms": 1075.7,
+        "polls": 6,
+        "posts": 2
+      },
+      {
+        "ms": 1270.4,
+        "polls": 6,
+        "posts": 2
+      },
+      {
+        "ms": 1005.9,
+        "polls": 6,
+        "posts": 2
+      },
+      {
+        "ms": 1260.6,
+        "polls": 6,
+        "posts": 2
+      },
+      {
+        "ms": 1285.5,
+        "polls": 6,
+        "posts": 2
+      }
+    ]
+  },
+  "compatOldClient": {
+    "label": "compat-oldclient",
+    "conditions": {
+      "node": "v26.10.0",
+      "cpus": 12,
+      "totalMemGB": 16,
+      "loadavg": [
+        3.56,
+        5.35,
+        4.63
+      ],
+      "concurrency": 32,
+      "warmupSec": 2,
+      "measureSec": 8,
+      "joinDelayMin": 100,
+      "joinDelayMax": 400,
+      "tailMs": 1000,
+      "modelLatencyMs": 0,
+      "clientBundle": "/Users/kanade/proj/webrtc/bench/longpoll/.build/client-baseline.mjs",
+      "serverBundle": "/Users/kanade/proj/webrtc/bench/longpoll/.build/http-after.mjs"
+    },
+    "measure": {
+      "wallSec": 8.01,
+      "actualSec": 8.01,
+      "startedAt": "2026-12-11T02:45:22.846Z",
+      "wallFromStartSec": 1796957134.9
+    },
+    "handshake": {
+      "count": 96,
+      "mean": 1162.18,
+      "p50": 1173.04,
+      "p90": 1275.83,
+      "p99": 1306.88,
+      "p999": 1306.88,
+      "min": 1009.07,
+      "max": 1306.88,
+      "perSec": 11.99
+    },
+    "client": {
+      "pollsMedian": 5,
+      "pollsP99": 5,
+      "postsMedian": 2,
+      "requestsMedian": 7
+    },
+    "server": {
+      "id": 2,
+      "requests": 1285,
+      "byAction": {
+        "poll": 847,
+        "create": 128,
+        "join": 118,
+        "relay": 192
+      },
+      "handlerErrors": 0,
+      "waitRequests": 0,
+      "abortedRequests": 0,
+      "heldPeak": 0,
+      "heldAvg": 0,
+      "sql": {
+        "executes": 1605,
+        "roundTrips": 1605,
+        "execMs": 30.016,
+        "roundTripMs": 30.379,
+        "bySql": [
+          {
+            "sql": "SELECT r.receiver_hash, r.closed, s.seq, s.payload FROM webrtc_rooms r LEFT JOIN webrtc_signals s ON",
+            "count": 847,
+            "execMs": 15.476,
+            "rtMs": 15.696
+          },
+          {
+            "sql": "SELECT id, sender_hash, receiver_hash, closed FROM webrtc_rooms WHERE code = ? AND expires_at > ? AN",
+            "count": 192,
+            "execMs": 2.023,
+            "rtMs": 2.061
+          },
+          {
+            "sql": "INSERT INTO webrtc_signals (room_id, recipient, payload) SELECT r.id, CASE WHEN r.sender_hash = ? TH",
+            "count": 192,
+            "execMs": 5.729,
+            "rtMs": 5.754
+          },
+          {
+            "sql": "DELETE FROM webrtc_rooms WHERE id IN ( SELECT id FROM webrtc_rooms WHERE expires_at <= ? LIMIT 50 )",
+            "count": 128,
+            "execMs": 1.301,
+            "rtMs": 1.32
+          },
+          {
+            "sql": "INSERT INTO webrtc_rooms (id, code, sender_hash, expires_at) VALUES (?, ?, ?, ?) ON CONFLICT(code) D",
+            "count": 128,
+            "execMs": 1.664,
+            "rtMs": 1.683
+          },
+          {
+            "sql": "UPDATE webrtc_rooms SET receiver_hash = ? WHERE code = ? AND receiver_hash IS NULL AND closed = 0 AN",
+            "count": 118,
+            "execMs": 3.823,
+            "rtMs": 3.865
+          }
+        ]
+      },
+      "cpuMs": 667.588,
+      "peakRssMb": 54.13,
+      "endRssMb": 54.13,
+      "cpuMsPerRequest": 0.5195,
+      "cpuMsPerHandshake": 6.954,
+      "requestsPerHandshake": 13.39,
+      "statementsPerHandshake": 16.72,
+      "pollsPerHandshake": 8.82,
+      "waitsPerHandshake": 0,
+      "statementsPerRequest": 1.249
+    },
+    "gc": {
+      "events": 27,
+      "scavenge": 27,
+      "markCompact": 0,
+      "totalPauseMs": 20.7,
+      "maxPauseMs": 1.67,
+      "perSec": 3.4
+    },
+    "errors": {
+      "count": 0,
+      "samples": []
+    },
+    "stderrTail": [
+      ""
+    ],
+    "samples": [
+      {
+        "ms": 1054.3,
+        "polls": 5,
+        "posts": 2
+      },
+      {
+        "ms": 1191.3,
+        "polls": 5,
+        "posts": 2
+      },
+      {
+        "ms": 1011.3,
+        "polls": 5,
+        "posts": 2
+      },
+      {
+        "ms": 1066.7,
+        "polls": 5,
+        "posts": 2
+      },
+      {
+        "ms": 1284.1,
+        "polls": 5,
+        "posts": 2
+      }
+    ]
+  },
+  "model2ms": {
+    "baseline": {
+      "label": "model2ms-baseline",
+      "conditions": {
+        "node": "v26.10.0",
+        "cpus": 12,
+        "totalMemGB": 16,
+        "loadavg": [
+          8.58,
+          5.93,
+          4.88
+        ],
+        "concurrency": 32,
+        "warmupSec": 2,
+        "measureSec": 8,
+        "joinDelayMin": 100,
+        "joinDelayMax": 400,
+        "tailMs": 1000,
+        "modelLatencyMs": 2,
+        "clientBundle": "/Users/kanade/proj/webrtc/bench/longpoll/.build/client-baseline.mjs",
+        "serverBundle": "/Users/kanade/proj/webrtc/bench/longpoll/.build/http-baseline.mjs"
+      },
+      "measure": {
+        "wallSec": 8,
+        "actualSec": 8,
+        "startedAt": "2026-12-11T02:46:40.227Z",
+        "wallFromStartSec": 1796957212.2
+      },
+      "handshake": {
+        "count": 96,
+        "mean": 1169.01,
+        "p50": 1161.22,
+        "p90": 1298.95,
+        "p99": 1326.81,
+        "p999": 1326.81,
+        "min": 1017.73,
+        "max": 1326.81,
+        "perSec": 12
+      },
+      "client": {
+        "pollsMedian": 5,
+        "pollsP99": 5,
+        "postsMedian": 2,
+        "requestsMedian": 7
+      },
+      "server": {
+        "id": 2,
+        "requests": 1262,
+        "byAction": {
+          "poll": 833,
+          "create": 128,
+          "join": 109,
+          "relay": 192
+        },
+        "handlerErrors": 0,
+        "waitRequests": 0,
+        "abortedRequests": 0,
+        "heldPeak": 0,
+        "heldAvg": 0,
+        "sql": {
+          "executes": 1582,
+          "roundTrips": 1582,
+          "execMs": 26.634,
+          "roundTripMs": 3749.536,
+          "bySql": [
+            {
+              "sql": "SELECT r.receiver_hash, r.closed, s.seq, s.payload FROM webrtc_rooms r LEFT JOIN webrtc_signals s ON",
+              "count": 833,
+              "execMs": 14.607,
+              "rtMs": 1997.768
+            },
+            {
+              "sql": "SELECT id, sender_hash, receiver_hash, closed FROM webrtc_rooms WHERE code = ? AND expires_at > ? AN",
+              "count": 192,
+              "execMs": 2.215,
+              "rtMs": 461.291
+            },
+            {
+              "sql": "INSERT INTO webrtc_signals (room_id, recipient, payload) SELECT r.id, CASE WHEN r.sender_hash = ? TH",
+              "count": 192,
+              "execMs": 5.203,
+              "rtMs": 453.356
+            },
+            {
+              "sql": "DELETE FROM webrtc_rooms WHERE id IN ( SELECT id FROM webrtc_rooms WHERE expires_at <= ? LIMIT 50 )",
+              "count": 128,
+              "execMs": 0.816,
+              "rtMs": 281.4
+            },
+            {
+              "sql": "INSERT INTO webrtc_rooms (id, code, sender_hash, expires_at) VALUES (?, ?, ?, ?) ON CONFLICT(code) D",
+              "count": 128,
+              "execMs": 1.22,
+              "rtMs": 299.127
+            },
+            {
+              "sql": "UPDATE webrtc_rooms SET receiver_hash = ? WHERE code = ? AND receiver_hash IS NULL AND closed = 0 AN",
+              "count": 109,
+              "execMs": 2.574,
+              "rtMs": 256.595
+            }
+          ]
+        },
+        "cpuMs": 487.84,
+        "peakRssMb": 51.38,
+        "endRssMb": 51.4,
+        "cpuMsPerRequest": 0.3866,
+        "cpuMsPerHandshake": 5.0817,
+        "requestsPerHandshake": 13.15,
+        "statementsPerHandshake": 16.48,
+        "pollsPerHandshake": 8.68,
+        "waitsPerHandshake": 0,
+        "statementsPerRequest": 1.254
+      },
+      "gc": {
+        "events": 26,
+        "scavenge": 26,
+        "markCompact": 0,
+        "totalPauseMs": 15.7,
+        "maxPauseMs": 1.4,
+        "perSec": 3.2
+      },
+      "errors": {
+        "count": 0,
+        "samples": []
+      },
+      "stderrTail": [
+        ""
+      ],
+      "samples": [
+        {
+          "ms": 1023.3,
+          "polls": 5,
+          "posts": 2
+        },
+        {
+          "ms": 1276.8,
+          "polls": 5,
+          "posts": 2
+        },
+        {
+          "ms": 1021.7,
+          "polls": 5,
+          "posts": 2
+        },
+        {
+          "ms": 1171.1,
+          "polls": 5,
+          "posts": 2
+        },
+        {
+          "ms": 1039.9,
+          "polls": 5,
+          "posts": 2
+        }
+      ]
+    },
+    "after": {
+      "label": "model2ms-after",
+      "conditions": {
+        "node": "v26.10.0",
+        "cpus": 12,
+        "totalMemGB": 16,
+        "loadavg": [
+          3.74,
+          5.01,
+          4.62
+        ],
+        "concurrency": 32,
+        "warmupSec": 2,
+        "measureSec": 8,
+        "joinDelayMin": 100,
+        "joinDelayMax": 400,
+        "tailMs": 1000,
+        "modelLatencyMs": 2,
+        "clientBundle": "/Users/kanade/proj/webrtc/bench/longpoll/.build/client-after.mjs",
+        "serverBundle": "/Users/kanade/proj/webrtc/bench/longpoll/.build/http-after.mjs"
+      },
+      "measure": {
+        "wallSec": 8.02,
+        "actualSec": 8.02,
+        "startedAt": "2026-12-11T02:47:57.609Z",
+        "wallFromStartSec": 1796957288.5
+      },
+      "handshake": {
+        "count": 192,
+        "mean": 57.68,
+        "p50": 56.57,
+        "p90": 71.69,
+        "p99": 79.71,
+        "p999": 82.54,
+        "min": 37.31,
+        "max": 82.54,
+        "perSec": 23.95
+      },
+      "client": {
+        "pollsMedian": 5,
+        "pollsP99": 5,
+        "postsMedian": 2,
+        "requestsMedian": 7
+      },
+      "server": {
+        "id": 2,
+        "requests": 1920,
+        "byAction": {
+          "create": 192,
+          "poll": 1152,
+          "join": 192,
+          "relay": 384
+        },
+        "handlerErrors": 0,
+        "waitRequests": 1152,
+        "abortedRequests": 384,
+        "heldPeak": 64,
+        "heldAvg": 57.63,
+        "sql": {
+          "executes": 16395,
+          "roundTrips": 16395,
+          "execMs": 199.382,
+          "roundTripMs": 38660.705,
+          "bySql": [
+            {
+              "sql": "SELECT r.receiver_hash, r.closed, s.seq, s.payload FROM webrtc_rooms r LEFT JOIN webrtc_signals s ON",
+              "count": 15051,
+              "execMs": 163.345,
+              "rtMs": 35599.85
+            },
+            {
+              "sql": "SELECT id, sender_hash, receiver_hash, closed FROM webrtc_rooms WHERE code = ? AND expires_at > ? AN",
+              "count": 384,
+              "execMs": 4.436,
+              "rtMs": 849.104
+            },
+            {
+              "sql": "INSERT INTO webrtc_signals (room_id, recipient, payload) SELECT r.id, CASE WHEN r.sender_hash = ? TH",
+              "count": 384,
+              "execMs": 17.662,
+              "rtMs": 886.684
+            },
+            {
+              "sql": "DELETE FROM webrtc_rooms WHERE id IN ( SELECT id FROM webrtc_rooms WHERE expires_at <= ? LIMIT 50 )",
+              "count": 192,
+              "execMs": 4.833,
+              "rtMs": 426.823
+            },
+            {
+              "sql": "INSERT INTO webrtc_rooms (id, code, sender_hash, expires_at) VALUES (?, ?, ?, ?) ON CONFLICT(code) D",
+              "count": 192,
+              "execMs": 5.64,
+              "rtMs": 449.345
+            },
+            {
+              "sql": "UPDATE webrtc_rooms SET receiver_hash = ? WHERE code = ? AND receiver_hash IS NULL AND closed = 0 AN",
+              "count": 192,
+              "execMs": 3.465,
+              "rtMs": 448.9
+            }
+          ]
+        },
+        "cpuMs": 2142.028,
+        "peakRssMb": 109.01,
+        "endRssMb": 109.39,
+        "cpuMsPerRequest": 1.1156,
+        "cpuMsPerHandshake": 11.1564,
+        "requestsPerHandshake": 10,
+        "statementsPerHandshake": 85.39,
+        "pollsPerHandshake": 6,
+        "waitsPerHandshake": 6,
+        "statementsPerRequest": 8.539
+      },
+      "gc": {
+        "events": 37,
+        "scavenge": 37,
+        "markCompact": 0,
+        "totalPauseMs": 97.9,
+        "maxPauseMs": 10.54,
+        "perSec": 4.6
+      },
+      "errors": {
+        "count": 0,
+        "samples": []
+      },
+      "stderrTail": [
+        ""
+      ],
+      "samples": [
+        {
+          "ms": 65,
+          "polls": 5,
+          "posts": 2
+        },
+        {
+          "ms": 71,
+          "polls": 5,
+          "posts": 2
+        },
+        {
+          "ms": 67.2,
+          "polls": 5,
+          "posts": 2
+        },
+        {
+          "ms": 46.8,
+          "polls": 5,
+          "posts": 2
+        },
+        {
+          "ms": 60.7,
+          "polls": 5,
+          "posts": 2
+        }
+      ]
+    }
+  }
+}

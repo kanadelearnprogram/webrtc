@@ -18,7 +18,8 @@ Round 2 executes the shortest-path items from `PERF_REPORT.md` §7.1 that are im
 | 握手 P90 | 1273.5 ms | 51.3 ms | −96.0% |
 | 握手 P99 | 1302.7 ms | **55.8 ms** | **−95.7%（23.4×）** |
 | 每握手 DB 语句 / 峰值 RSS | 16.73 / 54.6 MB | 92.33 / 88.3 MB | 读放大 5.5× / +62% |
-| 模型 D1（+2ms/语句）P99（独立验证） | 796.4 ms | 82.3 ms | −89.7% |
+| tuned100 变体 P99（延迟/D1 成本折中） | 1302.7 ms | **208.8 ms** | −84.0%（DB 读放大 2.3× vs 默认 5.5×） |
+| 模型 D1（+2ms/语句）P99（实测） | 1326.8 ms | **79.7 ms** | **−94.0%** |
 
 独立验证：v1 35 步 HTTP 差分 0 差异；长轮询语义差分 PASS（wait 缺省不变、非法 wait 忽略、超时/wake/closed/abort/并发 held 请求）。
 
