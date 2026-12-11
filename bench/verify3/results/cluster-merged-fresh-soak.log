@@ -1,0 +1,48 @@
+{
+ "label": "merged-fresh-soak",
+ "pass": false,
+ "tests": {
+  "boot-distributor-multi-router": true,
+  "cross-router-pairing": true,
+  "no-cross-room-leakage": true,
+  "multi-router-serving": true,
+  "soak-churn": false
+ },
+ "failures": [
+  {
+   "name": "soak-churn",
+   "detail": {
+    "durationMs": 25000,
+    "lanes": 6,
+    "handshakes": 5658,
+    "unexpectedErrors": 0,
+    "errorSamples": [],
+    "samples": [
+     {
+      "at": 10001,
+      "totalRssMb": 312.8,
+      "rooms": 12,
+      "piped": 20,
+      "workerRestarts": 0
+     },
+     {
+      "at": 20001,
+      "totalRssMb": 361.6,
+      "rooms": 6,
+      "piped": 12,
+      "workerRestarts": 0
+     }
+    ],
+    "workerRestartsAtStart": 0,
+    "workerRestartsAtEnd": 0,
+    "finalRooms": 6,
+    "finalRssMb": 397.6,
+    "newWorkerRestarts": 0,
+    "roomsPlateau": false,
+    "rssPlateau": true,
+    "pass": false
+   }
+  }
+ ],
+ "out": "bench/verify3/results/cluster-merged-fresh-soak.json"
+}

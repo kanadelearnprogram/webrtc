@@ -1,0 +1,34 @@
+{
+ "label": "r3-base-prefix",
+ "pass": false,
+ "tests": {
+  "main-path-digest": true,
+  "worker-path-digest": true,
+  "verify-releases-worker-no-dispose": false,
+  "worker-failure-rejects-backpressure": false,
+  "repeat-worker-lifecycle": true,
+  "abort-midflight-settles": true,
+  "spawn-failure-fallback": true
+ },
+ "failures": [
+  {
+   "name": "verify-releases-worker-no-dispose",
+   "detail": {
+    "rounds": 6,
+    "created": 6,
+    "terminated": 0,
+    "leaked": 6,
+    "settled": 6,
+    "spawnCrashed": null,
+    "liveWorkersAfter": 0
+   }
+  },
+  {
+   "name": "worker-failure-rejects-backpressure",
+   "detail": {
+    "outcome": "timeout"
+   }
+  }
+ ],
+ "out": "bench/verify3/results/worker-lifecycle-r3-base-prefix.json"
+}

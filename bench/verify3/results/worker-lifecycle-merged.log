@@ -1,0 +1,15 @@
+{
+ "label": "merged",
+ "pass": true,
+ "tests": {
+  "main-path-digest": true,
+  "worker-path-digest": true,
+  "verify-releases-worker-no-dispose": true,
+  "worker-failure-rejects-backpressure": true,
+  "repeat-worker-lifecycle": true,
+  "abort-midflight-settles": true,
+  "spawn-failure-fallback": true
+ },
+ "failures": [],
+ "out": "bench/verify3/results/worker-lifecycle-merged.json"
+}

@@ -1,0 +1,155 @@
+{
+  "label": "merged",
+  "root": "/Users/kanade/proj/webrtc-r3-verify-merged",
+  "node": "v26.10.0",
+  "workers": 4,
+  "routers": 2,
+  "load": [
+    1.9521484375,
+    4.2822265625,
+    4.9501953125
+  ],
+  "tests": {
+    "boot-distributor-multi-router": {
+      "pass": true,
+      "transport": "distributor",
+      "publicPort": 59155,
+      "workers": 4,
+      "routers": 2
+    },
+    "cross-router-pairing": {
+      "pass": true,
+      "rooms": 6
+    },
+    "no-cross-room-leakage": {
+      "pass": true,
+      "counts": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "multi-router-serving": {
+      "pass": true,
+      "routers": [
+        {
+          "index": 0,
+          "connections": 6,
+          "toRoom": 0,
+          "piped": 6
+        },
+        {
+          "index": 1,
+          "connections": 6,
+          "toRoom": 6,
+          "piped": 6
+        }
+      ]
+    },
+    "worker-failover": {
+      "pass": true,
+      "killedShard": 0,
+      "oldPid": 15976,
+      "clientClosed": true,
+      "respawned": {
+        "pid": 15982,
+        "restarts": 1
+      },
+      "oldRoomGone": true,
+      "newRoomOnShardOk": true,
+      "otherShardStillRelays": true,
+      "recoveryMs": 652
+    },
+    "router-failover": {
+      "pass": true,
+      "oldPid": 15980,
+      "respawned": {
+        "pid": 15983,
+        "restarts": 1
+      },
+      "serviceOk": true,
+      "workersAlive": true
+    },
+    "soak-churn": {
+      "pass": true,
+      "durationMs": 25000,
+      "lanes": 6,
+      "handshakes": 5544,
+      "unexpectedErrors": 0,
+      "errorSamples": [],
+      "samples": [
+        {
+          "at": 10004,
+          "totalRssMb": 294.3,
+          "rooms": 0,
+          "piped": 4,
+          "workerRestarts": 1
+        },
+        {
+          "at": 20005,
+          "totalRssMb": 361.9,
+          "rooms": 0,
+          "piped": 4,
+          "workerRestarts": 1
+        }
+      ],
+      "workerRestartsAtStart": 1,
+      "workerRestartsAtEnd": 1,
+      "finalRooms": 0,
+      "finalRssMb": 376.7,
+      "newWorkerRestarts": 0,
+      "roomsPlateau": true,
+      "rssPlateau": true
+    }
+  },
+  "pass": true,
+  "failures": [],
+  "ready": {
+    "pid": 15975,
+    "transport": "distributor",
+    "publicPort": 59155,
+    "routerPort": 59155,
+    "routers": [
+      {
+        "index": 0,
+        "pid": 15980
+      },
+      {
+        "index": 1,
+        "pid": 15981
+      }
+    ],
+    "workers": [
+      {
+        "shard": 0,
+        "port": 59152,
+        "pid": 15976
+      },
+      {
+        "shard": 1,
+        "port": 59154,
+        "pid": 15977
+      },
+      {
+        "shard": 2,
+        "port": 59151,
+        "pid": 15978
+      },
+      {
+        "shard": 3,
+        "port": 59153,
+        "pid": 15979
+      }
+    ],
+    "reusePort": false
+  },
+  "loadAfter": [
+    2.2607421875,
+    4.1279296875,
+    4.8701171875
+  ],
+  "stderrTail": "[cluster] transport=distributor workers=4 routers=2\n[cluster] worker 2 ready pid=15978 port=59151 restarts=0\n[cluster] worker 0 ready pid=15976 port=59152 restarts=0\n[cluster] worker 3 ready pid=15979 port=59153 restarts=0\n[cluster] worker 1 ready pid=15977 port=59154 restarts=0\n[cluster] worker 0 exited code=null roomsDropped=2 restarts=0\n[cluster] worker 0 ready pid=15982 port=59180 restarts=1\n[cluster] router 0 exited code=null restarts=0\n[cluster] router 1 exited code=0 restarts=0\n[cluster] router 0 exited code=0 restarts=1\n[cluster] worker 0 exited code=0 roomsDropped=0 restarts=1\n[cluster] worker 1 exited code=0 roomsDropped=0 restarts=0\n[cluster] worker 2 exited code=0 roomsDropped=0 restarts=0\n[cluster] worker 3 exited code=0 roomsDropped=0 restarts=0\n"
+}
