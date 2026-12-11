@@ -1,0 +1,44 @@
+{
+ "label": "tuned100",
+ "handshake": {
+  "count": 170,
+  "mean": 160.11,
+  "p50": 161.12,
+  "p90": 195.84,
+  "p99": 208.81,
+  "p999": 209.46,
+  "min": 103.53,
+  "max": 209.46,
+  "perSec": 21.27
+ },
+ "client": {
+  "pollsMedian": 5,
+  "pollsP99": 5,
+  "postsMedian": 2,
+  "requestsMedian": 7
+ },
+ "server": {
+  "requestsPerHandshake": 10.15,
+  "statementsPerHandshake": 39.02,
+  "pollsPerHandshake": 6.11,
+  "waitsPerHandshake": 6.06,
+  "heldPeak": 64,
+  "heldAvg": 58.42,
+  "cpuMsPerRequest": 0.7846,
+  "cpuMsPerHandshake": 7.9662,
+  "cpuPct": 16.9,
+  "peakRssMb": 74.41,
+  "waitRequests": 1030,
+  "abortedRequests": 364
+ },
+ "errors": 0,
+ "gc": {
+  "events": 27,
+  "scavenge": 27,
+  "markCompact": 0,
+  "totalPauseMs": 48.9,
+  "maxPauseMs": 5.21,
+  "perSec": 3.4
+ }
+}
+WROTE bench/longpoll/results/raw/tuned100.json

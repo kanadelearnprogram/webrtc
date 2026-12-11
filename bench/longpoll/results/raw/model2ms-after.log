@@ -1,0 +1,44 @@
+{
+ "label": "model2ms-after",
+ "handshake": {
+  "count": 192,
+  "mean": 57.68,
+  "p50": 56.57,
+  "p90": 71.69,
+  "p99": 79.71,
+  "p999": 82.54,
+  "min": 37.31,
+  "max": 82.54,
+  "perSec": 23.95
+ },
+ "client": {
+  "pollsMedian": 5,
+  "pollsP99": 5,
+  "postsMedian": 2,
+  "requestsMedian": 7
+ },
+ "server": {
+  "requestsPerHandshake": 10,
+  "statementsPerHandshake": 85.39,
+  "pollsPerHandshake": 6,
+  "waitsPerHandshake": 6,
+  "heldPeak": 64,
+  "heldAvg": 57.63,
+  "cpuMsPerRequest": 1.1156,
+  "cpuMsPerHandshake": 11.1564,
+  "cpuPct": 26.7,
+  "peakRssMb": 109.01,
+  "waitRequests": 1152,
+  "abortedRequests": 384
+ },
+ "errors": 0,
+ "gc": {
+  "events": 37,
+  "scavenge": 37,
+  "markCompact": 0,
+  "totalPauseMs": 97.9,
+  "maxPauseMs": 10.54,
+  "perSec": 4.6
+ }
+}
+WROTE bench/longpoll/results/raw/model2ms-after.json
