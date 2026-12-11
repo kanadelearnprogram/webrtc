@@ -4,7 +4,10 @@ import {
 } from '../shared/protocol'
 import { AdaptiveChunkController } from '../shared/math/adaptive'
 import { estimateEta, instantaneousSpeed } from '../shared/math/model'
-import { createReceivedHash, decryptChunk, encryptChunk, fromHex, hashFile, importKey, toHex } from './crypto'
+import {
+  createReceivedHashFast, decryptChunk, encryptChunk, fromHex, hashFile, importKey, toHex,
+  type HashWorkerHandle, type ReceivedHash,
+} from './crypto'
 import { SendWindow } from './flow'
 import { describeError, openLink } from './link'
 import { canSaveToDisk, openDiskSink, openMemorySink, type Output, type Sink } from './storage'
@@ -28,6 +31,17 @@ const INBOX_FRAMES = 256
 const PROBE_INTERVAL_MS = 250
 const PROBE_TIMEOUT_MS = 2000
 
+// Feature-detected hashing worker; null keeps everything on the main thread (Node tests, old
+// browsers). Worker startup is lazy: it is only spawned for transfers over 8 MiB.
+function spawnHashWorker(): HashWorkerHandle | null {
+  if (typeof Worker === 'undefined') return null
+  try {
+    return new Worker(new URL('./hash-worker.ts', import.meta.url), { type: 'module', name: 'sha256' }) as unknown as HashWorkerHandle
+  } catch {
+    return null
+  }
+}
+
 export class TransferSession {
   private readonly abort = new AbortController()
   private readonly flow = new SendWindow()
@@ -49,7 +63,8 @@ export class TransferSession {
   private key?: CryptoKey
   private nonce?: Uint8Array
   private sink?: Sink
-  private hasher?: ReturnType<typeof createReceivedHash>
+  private hasher?: ReceivedHash
+  private preparing = false
   private received = 0
   private ready = false
   private doneSent = false
@@ -75,7 +90,7 @@ export class TransferSession {
         const blocks = blockCount(size)
         if (blocks > MAX_BLOCKS) throw new Error('文件超出 IV 索引容量')
         this.events.state('preparing', '正在计算文件 SHA-256')
-        const sha256 = await hashFile(this.file, signal, (bytes) => this.events.progress(bytes, size, 0, Infinity))
+        const sha256 = await hashFile(this.file, signal, (bytes) => this.events.progress(bytes, size, 0, Infinity), spawnHashWorker)
         this.nonce = crypto.getRandomValues(new Uint8Array(8))
         this.meta = {
           type: 'meta', version: 1, name: name.slice(0, 255) || 'received.bin',
@@ -123,7 +138,7 @@ export class TransferSession {
       this.selectingStorage = false
     }
     try {
-      this.readyIfPossible()
+      await this.readyIfPossible()
     } catch (error) {
       this.fail(describeError(error))
     }
@@ -251,7 +266,7 @@ export class TransferSession {
         } finally {
           raw.fill(0)
         }
-        this.readyIfPossible()
+        await this.readyIfPossible()
         return
       }
       if (control.type === 'ping' && this.ready && this.adaptiveNegotiated) {
@@ -265,9 +280,24 @@ export class TransferSession {
     throw new Error('收到非预期的 ' + control.type + ' 消息')
   }
 
-  private readyIfPossible() {
-    if (this.terminal || this.ready || !this.meta || !this.key || !this.sink) return
-    this.hasher = createReceivedHash(this.meta.size)
+  private async readyIfPossible() {
+    if (this.terminal || this.ready || this.preparing || !this.meta || !this.key || !this.sink) return
+    if (this.meta.size <= 8 * 1024 * 1024) {
+      // Small files keep the original synchronous path: buffered locally and digested natively.
+      this.hasher = await createReceivedHashFast(this.meta.size)
+    } else {
+      this.preparing = true
+      try {
+        this.hasher = await createReceivedHashFast(this.meta.size, spawnHashWorker)
+      } finally {
+        this.preparing = false
+      }
+      if (this.terminal || this.ready) {
+        this.hasher?.dispose()
+        this.hasher = undefined
+        return
+      }
+    }
     this.adaptiveNegotiated = this.allowAdaptive && this.meta.adaptive === true
     this.begin()
     this.send({ type: 'ready', adaptive: this.adaptiveNegotiated || undefined })
@@ -347,7 +377,9 @@ export class TransferSession {
     }
     const plaintext = await decryptChunk(key, nonce, index, ciphertext)
     this.abort.signal.throwIfAborted()
-    hasher.update(plaintext, index * BLOCK_BYTES)
+    // Worker-backed hashing returns a promise once the in-flight cap is reached, which applies
+    // backpressure to the receive loop without changing the digest or the wire protocol.
+    await hasher.update(plaintext, index * BLOCK_BYTES)
     await sink.write(plaintext)
     this.abort.signal.throwIfAborted()
     this.received++
