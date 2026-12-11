@@ -1,0 +1,582 @@
+{
+  "generatedAt": "2026-12-11T02:38:27.773Z",
+  "label": "same-host scale-out (uses existing 12 cores)",
+  "host": {
+    "cpus": 12,
+    "memGB": 16,
+    "node": "v26.10.0",
+    "platform": "darwin/arm64"
+  },
+  "reference": {
+    "singleWorkerThroughput": 206010.61718319802,
+    "v1BaselineMsgPerSec": 230915,
+    "v1CpuPerMsgUs": 4.24,
+    "measuredSingleWorkerCpuPerMsgUs": 5.329174453052458
+  },
+  "capacityModel": {
+    "cores": 12,
+    "perCoreCeilingMsgPerSec": 187646,
+    "allCoreCeilingMsgPerSec": 2251756,
+    "maxTheoreticalMultiple": 10.93,
+    "maxTheoreticalMultipleVsV1": 9.75,
+    "routerCpuPerMsgUs": 4.13,
+    "routerSingleProcessCeilingMsgPerSec": 241923
+  },
+  "bestOverall": {
+    "name": "direct-4",
+    "throughput": 424468.57927437965,
+    "speedupVsSingle": 2.06,
+    "loadavg": 6.07
+  },
+  "bestDirect": {
+    "name": "direct-4",
+    "throughput": 424468.57927437965,
+    "speedupVsSingle": 2.06
+  },
+  "bestRouter": {
+    "name": "router-4",
+    "throughput": 388769.57995761716,
+    "speedupVsSingle": 1.89
+  },
+  "chart": [
+    {
+      "name": "single-pristine",
+      "mode": "direct",
+      "workers": 1,
+      "bundle": "baseline",
+      "throughput": 206010.61718319802,
+      "perWorkerThroughput": 206010.61718319802,
+      "speedupVsSingle": 1,
+      "efficiency": 1,
+      "idealLinear": 206011,
+      "cpuPerMsgUs": 5.177421423241932,
+      "workerCpuPerMsgUs": 5.177421423241932,
+      "routerCpuPerMsgUs": 0,
+      "loadCpuPerMsgUs": 3.9738329572968563,
+      "serverCpuPct": 105.5,
+      "loadCpuPct": 81.9,
+      "p50": 4.9,
+      "p90": 6.3,
+      "p99": 7.2,
+      "p999": 7.7,
+      "peakRssMb": 83.9,
+      "gcEvents": 0,
+      "gcPauseMs": 0,
+      "errors": 0,
+      "medianLoadavg": 3.17,
+      "reps": [
+        {
+          "tp": 203351,
+          "p99": 7.2,
+          "load": 2.88,
+          "cpuUs": 5.19,
+          "routerUs": 0
+        },
+        {
+          "tp": 206011,
+          "p99": 7.2,
+          "load": 3.21,
+          "cpuUs": 5.11,
+          "routerUs": 0
+        },
+        {
+          "tp": 214442,
+          "p99": 6.9,
+          "load": 3.17,
+          "cpuUs": 5.18,
+          "routerUs": 0
+        }
+      ]
+    },
+    {
+      "name": "single-current",
+      "mode": "direct",
+      "workers": 1,
+      "bundle": "current",
+      "throughput": 214824.25311494558,
+      "perWorkerThroughput": 214824.25311494558,
+      "speedupVsSingle": 1.04,
+      "efficiency": 1.043,
+      "idealLinear": 206011,
+      "cpuPerMsgUs": 5.329174453052458,
+      "workerCpuPerMsgUs": 5.329174453052458,
+      "routerCpuPerMsgUs": 0,
+      "loadCpuPerMsgUs": 4.085647648756596,
+      "serverCpuPct": 114.6,
+      "loadCpuPct": 87.6,
+      "p50": 4.7,
+      "p90": 5.8,
+      "p99": 6.9,
+      "p999": 7.4,
+      "peakRssMb": 88.3,
+      "gcEvents": 0,
+      "gcPauseMs": 0,
+      "errors": 0,
+      "medianLoadavg": 3.66,
+      "reps": [
+        {
+          "tp": 214388,
+          "p99": 6.9,
+          "load": 3.66,
+          "cpuUs": 5.34,
+          "routerUs": 0
+        },
+        {
+          "tp": 214824,
+          "p99": 6.8,
+          "load": 3.64,
+          "cpuUs": 5.33,
+          "routerUs": 0
+        },
+        {
+          "tp": 229073,
+          "p99": 6.9,
+          "load": 3.69,
+          "cpuUs": 5.3,
+          "routerUs": 0
+        }
+      ]
+    },
+    {
+      "name": "direct-2",
+      "mode": "direct",
+      "workers": 2,
+      "bundle": "current",
+      "throughput": 353958.78510874056,
+      "perWorkerThroughput": 176979.39255437028,
+      "speedupVsSingle": 1.72,
+      "efficiency": 0.859,
+      "idealLinear": 412021,
+      "cpuPerMsgUs": 6.99226266948144,
+      "workerCpuPerMsgUs": 6.99226266948144,
+      "routerCpuPerMsgUs": 0,
+      "loadCpuPerMsgUs": 5.565148605479485,
+      "serverCpuPct": 246.7,
+      "loadCpuPct": 195.9,
+      "p50": 5.6,
+      "p90": 7.1,
+      "p99": 8.4,
+      "p999": 9.4,
+      "peakRssMb": 173.8,
+      "gcEvents": 0,
+      "gcPauseMs": 0,
+      "errors": 0,
+      "medianLoadavg": 4.56,
+      "reps": [
+        {
+          "tp": 353959,
+          "p99": 8.4,
+          "load": 3.9,
+          "cpuUs": 6.99,
+          "routerUs": 0
+        },
+        {
+          "tp": 315761,
+          "p99": 12.4,
+          "load": 4.56,
+          "cpuUs": 7.67,
+          "routerUs": 0
+        },
+        {
+          "tp": 394069,
+          "p99": 7.6,
+          "load": 5.24,
+          "cpuUs": 6.26,
+          "routerUs": 0
+        }
+      ]
+    },
+    {
+      "name": "direct-4",
+      "mode": "direct",
+      "workers": 4,
+      "bundle": "current",
+      "throughput": 424468.57927437965,
+      "perWorkerThroughput": 106117.14481859491,
+      "speedupVsSingle": 2.06,
+      "efficiency": 0.515,
+      "idealLinear": 824042,
+      "cpuPerMsgUs": 11.524121932686196,
+      "workerCpuPerMsgUs": 11.524121932686196,
+      "routerCpuPerMsgUs": 0,
+      "loadCpuPerMsgUs": 9.210028764678428,
+      "serverCpuPct": 488.4,
+      "loadCpuPct": 388.4,
+      "p50": 9.6,
+      "p90": 11.2,
+      "p99": 12.7,
+      "p999": 15.3,
+      "peakRssMb": 341.1,
+      "gcEvents": 0,
+      "gcPauseMs": 0,
+      "errors": 0,
+      "medianLoadavg": 6.07,
+      "reps": [
+        {
+          "tp": 424469,
+          "p99": 12.7,
+          "load": 5.68,
+          "cpuUs": 11.51,
+          "routerUs": 0
+        },
+        {
+          "tp": 426224,
+          "p99": 12.3,
+          "load": 6.07,
+          "cpuUs": 11.52,
+          "routerUs": 0
+        },
+        {
+          "tp": 419139,
+          "p99": 13.1,
+          "load": 7.39,
+          "cpuUs": 11.59,
+          "routerUs": 0
+        }
+      ]
+    },
+    {
+      "name": "direct-8",
+      "mode": "direct",
+      "workers": 8,
+      "bundle": "current",
+      "throughput": 367517.5740371201,
+      "perWorkerThroughput": 45939.69675464001,
+      "speedupVsSingle": 1.78,
+      "efficiency": 0.223,
+      "idealLinear": 1648085,
+      "cpuPerMsgUs": 14.288806987822772,
+      "workerCpuPerMsgUs": 14.288806987822772,
+      "routerCpuPerMsgUs": 0,
+      "loadCpuPerMsgUs": 11.053081454258187,
+      "serverCpuPct": 525.6,
+      "loadCpuPct": 405.4,
+      "p50": 17.8,
+      "p90": 30.2,
+      "p99": 153.6,
+      "p999": 200,
+      "peakRssMb": 688.5,
+      "gcEvents": 0,
+      "gcPauseMs": 0,
+      "errors": 0,
+      "medianLoadavg": 10.61,
+      "reps": [
+        {
+          "tp": 363570,
+          "p99": 154.8,
+          "load": 8.31,
+          "cpuUs": 14.14,
+          "routerUs": 0
+        },
+        {
+          "tp": 367518,
+          "p99": 153.6,
+          "load": 10.64,
+          "cpuUs": 14.3,
+          "routerUs": 0
+        },
+        {
+          "tp": 377918,
+          "p99": 151.7,
+          "load": 10.61,
+          "cpuUs": 14.29,
+          "routerUs": 0
+        }
+      ]
+    },
+    {
+      "name": "direct-12",
+      "mode": "direct",
+      "workers": 12,
+      "bundle": "current",
+      "throughput": 288167.7738171556,
+      "perWorkerThroughput": 24013.981151429634,
+      "speedupVsSingle": 1.4,
+      "efficiency": 0.117,
+      "idealLinear": 2472127,
+      "cpuPerMsgUs": 16.63533186129533,
+      "workerCpuPerMsgUs": 16.63533186129533,
+      "routerCpuPerMsgUs": 0,
+      "loadCpuPerMsgUs": 12.05008529059305,
+      "serverCpuPct": 473.4,
+      "loadCpuPct": 347.2,
+      "p50": 20,
+      "p90": 156.8,
+      "p99": 200,
+      "p999": 200,
+      "peakRssMb": 729.2,
+      "gcEvents": 0,
+      "gcPauseMs": 0,
+      "errors": 0,
+      "medianLoadavg": 12.34,
+      "reps": [
+        {
+          "tp": 162944,
+          "p99": 200,
+          "load": 11.63,
+          "cpuUs": 18.52,
+          "routerUs": 0
+        },
+        {
+          "tp": 288168,
+          "p99": 200,
+          "load": 12.34,
+          "cpuUs": 16.64,
+          "routerUs": 0
+        },
+        {
+          "tp": 299224,
+          "p99": 200,
+          "load": 13.65,
+          "cpuUs": 15.82,
+          "routerUs": 0
+        }
+      ]
+    },
+    {
+      "name": "router-1",
+      "mode": "router",
+      "workers": 1,
+      "bundle": "current",
+      "throughput": 214527.20812496322,
+      "perWorkerThroughput": 214527.20812496322,
+      "speedupVsSingle": 1.04,
+      "efficiency": 1.041,
+      "idealLinear": 206011,
+      "cpuPerMsgUs": 11.17844702509629,
+      "workerCpuPerMsgUs": 5.803859712502694,
+      "routerCpuPerMsgUs": 5.374587312593595,
+      "loadCpuPerMsgUs": 4.594249471212395,
+      "serverCpuPct": 238,
+      "loadCpuPct": 98.2,
+      "p50": 4.7,
+      "p90": 5.3,
+      "p99": 6.2,
+      "p999": 6.9,
+      "peakRssMb": 149.6,
+      "gcEvents": 0,
+      "gcPauseMs": 0,
+      "errors": 0,
+      "medianLoadavg": 12.11,
+      "reps": [
+        {
+          "tp": 214527,
+          "p99": 6,
+          "load": 13.32,
+          "cpuUs": 11.18,
+          "routerUs": 5.37
+        },
+        {
+          "tp": 206137,
+          "p99": 6.8,
+          "load": 12.11,
+          "cpuUs": 11.49,
+          "routerUs": 5.47
+        },
+        {
+          "tp": 215714,
+          "p99": 6.2,
+          "load": 10.61,
+          "cpuUs": 11.03,
+          "routerUs": 5.29
+        }
+      ]
+    },
+    {
+      "name": "router-2",
+      "mode": "router",
+      "workers": 2,
+      "bundle": "current",
+      "throughput": 336227.21957386547,
+      "perWorkerThroughput": 168113.60978693274,
+      "speedupVsSingle": 1.63,
+      "efficiency": 0.816,
+      "idealLinear": 412021,
+      "cpuPerMsgUs": 11.029456508969453,
+      "workerCpuPerMsgUs": 7.3377940185798485,
+      "routerCpuPerMsgUs": 3.691662490389606,
+      "loadCpuPerMsgUs": 5.875767158550314,
+      "serverCpuPct": 374.6,
+      "loadCpuPct": 197.7,
+      "p50": 6,
+      "p90": 7.5,
+      "p99": 9.2,
+      "p999": 10.3,
+      "peakRssMb": 260,
+      "gcEvents": 0,
+      "gcPauseMs": 0,
+      "errors": 0,
+      "medianLoadavg": 9.38,
+      "reps": [
+        {
+          "tp": 329951,
+          "p99": 9.6,
+          "load": 10.29,
+          "cpuUs": 11.35,
+          "routerUs": 3.8
+        },
+        {
+          "tp": 336227,
+          "p99": 9.2,
+          "load": 9.38,
+          "cpuUs": 11.03,
+          "routerUs": 3.69
+        },
+        {
+          "tp": 380325,
+          "p99": 7.4,
+          "load": 9.16,
+          "cpuUs": 9.86,
+          "routerUs": 3.31
+        }
+      ]
+    },
+    {
+      "name": "router-4",
+      "mode": "router",
+      "workers": 4,
+      "bundle": "current",
+      "throughput": 388769.57995761716,
+      "perWorkerThroughput": 97192.39498940429,
+      "speedupVsSingle": 1.89,
+      "efficiency": 0.472,
+      "idealLinear": 824042,
+      "cpuPerMsgUs": 14.74243684562666,
+      "workerCpuPerMsgUs": 11.297334780822872,
+      "routerCpuPerMsgUs": 3.420399276754552,
+      "loadCpuPerMsgUs": 9.045321125683596,
+      "serverCpuPct": 570.7,
+      "loadCpuPct": 350.5,
+      "p50": 10.4,
+      "p90": 11.3,
+      "p99": 12.5,
+      "p999": 13.8,
+      "peakRssMb": 487.3,
+      "gcEvents": 0,
+      "gcPauseMs": 0,
+      "errors": 0,
+      "medianLoadavg": 9.35,
+      "reps": [
+        {
+          "tp": 390299,
+          "p99": 12.5,
+          "load": 9.35,
+          "cpuUs": 14.78,
+          "routerUs": 3.41
+        },
+        {
+          "tp": 388770,
+          "p99": 12.5,
+          "load": 9.26,
+          "cpuUs": 14.66,
+          "routerUs": 3.42
+        },
+        {
+          "tp": 387098,
+          "p99": 12.6,
+          "load": 9.96,
+          "cpuUs": 14.74,
+          "routerUs": 3.45
+        }
+      ]
+    },
+    {
+      "name": "router-8",
+      "mode": "router",
+      "workers": 8,
+      "bundle": "current",
+      "throughput": 335921.7835773274,
+      "perWorkerThroughput": 41990.22294716592,
+      "speedupVsSingle": 1.63,
+      "efficiency": 0.204,
+      "idealLinear": 1648085,
+      "cpuPerMsgUs": 15.292769858945807,
+      "workerCpuPerMsgUs": 11.369449517446178,
+      "routerCpuPerMsgUs": 3.931554467382083,
+      "loadCpuPerMsgUs": 8.66077924300832,
+      "serverCpuPct": 514.4,
+      "loadCpuPct": 290.9,
+      "p50": 24,
+      "p90": 25.8,
+      "p99": 29.4,
+      "p999": 32.4,
+      "peakRssMb": 644.9,
+      "gcEvents": 0,
+      "gcPauseMs": 0,
+      "errors": 0,
+      "medianLoadavg": 9.67,
+      "reps": [
+        {
+          "tp": 336727,
+          "p99": 27.2,
+          "load": 9.48,
+          "cpuUs": 15.29,
+          "routerUs": 3.92
+        },
+        {
+          "tp": 335922,
+          "p99": 29.4,
+          "load": 9.71,
+          "cpuUs": 15.31,
+          "routerUs": 3.93
+        },
+        {
+          "tp": 335791,
+          "p99": 29.9,
+          "load": 9.67,
+          "cpuUs": 15.23,
+          "routerUs": 3.93
+        }
+      ]
+    },
+    {
+      "name": "router-12",
+      "mode": "router",
+      "workers": 12,
+      "bundle": "current",
+      "throughput": 311311.91009232856,
+      "perWorkerThroughput": 25942.659174360713,
+      "speedupVsSingle": 1.51,
+      "efficiency": 0.126,
+      "idealLinear": 2472127,
+      "cpuPerMsgUs": 16.51057321859066,
+      "workerCpuPerMsgUs": 12.240839316763498,
+      "routerCpuPerMsgUs": 4.249539980732177,
+      "loadCpuPerMsgUs": 8.722064095830575,
+      "serverCpuPct": 509,
+      "loadCpuPct": 275.8,
+      "p50": 39,
+      "p90": 42.1,
+      "p99": 46.3,
+      "p999": 48.6,
+      "peakRssMb": 812.2,
+      "gcEvents": 0,
+      "gcPauseMs": 0,
+      "errors": 0,
+      "medianLoadavg": 8.54,
+      "reps": [
+        {
+          "tp": 311312,
+          "p99": 46.3,
+          "load": 8.44,
+          "cpuUs": 16.63,
+          "routerUs": 4.25
+        },
+        {
+          "tp": 323501,
+          "p99": 46.2,
+          "load": 8.54,
+          "cpuUs": 15.74,
+          "routerUs": 4.1
+        },
+        {
+          "tp": 306505,
+          "p99": 48.2,
+          "load": 8.57,
+          "cpuUs": 16.51,
+          "routerUs": 4.27
+        }
+      ]
+    }
+  ]
+}
