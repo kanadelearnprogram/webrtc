@@ -54,10 +54,11 @@ export function openWebSocketSignaling(code: string | undefined, signal: AbortSi
   }
 }
 
-export function openHttpSignaling(code: string | undefined, signal: AbortSignal, events: SignalEvents): Signaling {
+// Long-poll / polling loop over the Sites HTTP signalling API. Also used as the fallback path
+// for the push (Durable Object WebSocket) client when the socket cannot be established.
+function startHttpPolling(member: RoomMembership, signal: AbortSignal, events: SignalEvents): Signaling {
   const pollAbort = new AbortController()
   const pollSignal = AbortSignal.any([signal, pollAbort.signal])
-  let member: RoomMembership | undefined
   let timer: ReturnType<typeof setTimeout> | undefined
   let paired = false
   let cursor = 0
@@ -139,12 +140,7 @@ export function openHttpSignaling(code: string | undefined, signal: AbortSignal,
     clearTimeout(timer)
   }
 
-  void (async () => {
-    member = await request<RoomMembership>(code ? ROOM_API + '/' + code + '/join' : ROOM_API, 'POST', signal)
-    if (signal.aborted) return
-    if (!code) await events.message({ type: 'created', code: member.code })
-    await poll()
-  })().catch(failed)
+  void poll()
 
   return {
     send(message) {
@@ -158,8 +154,178 @@ export function openHttpSignaling(code: string | undefined, signal: AbortSignal,
     stopPolling,
     close() {
       stopPolling()
+      void fetch(roomPath() + '/leave', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', [ROOM_TOKEN_HEADER]: member.token },
+        keepalive: true,
+      }).catch(() => {})
+    },
+  }
+}
+
+export function openHttpSignaling(code: string | undefined, signal: AbortSignal, events: SignalEvents, existing?: RoomMembership): Signaling {
+  // `existing` skips create/join: the push client already owns a membership and only falls back
+  // to polling for the rest of the negotiation window.
+  if (existing) {
+    if (!code) throw new Error('还未加入房间')
+    return startHttpPolling(existing, signal, events)
+  }
+  const pollAbort = new AbortController()
+  const pollSignal = AbortSignal.any([signal, pollAbort.signal])
+  let inner: Signaling | undefined
+  let member: RoomMembership | undefined
+
+  async function request<T>(path: string, method: 'POST' | 'GET', operation: AbortSignal): Promise<T> {
+    const headers = new Headers()
+    if (method === 'POST') headers.set('Content-Type', 'application/json')
+    const response = await fetch(path, {
+      method, headers, signal: AbortSignal.any([operation, AbortSignal.timeout(8000)]), cache: 'no-store',
+    })
+    if (!response.ok) {
+      const problem = await response.json().catch(() => null) as { code?: string } | null
+      throw new Error((problem?.code && SIGNAL_ERRORS[problem.code]) || '无法连接信令服务器')
+    }
+    return await response.json() as T
+  }
+
+  function failed(error: unknown) {
+    if (!signal.aborted) events.failed(describeError(error))
+  }
+
+  void (async () => {
+    member = await request<RoomMembership>(code ? ROOM_API + '/' + code + '/join' : ROOM_API, 'POST', pollSignal)
+    if (pollSignal.aborted) return
+    if (!code) await events.message({ type: 'created', code: member.code })
+    inner = startHttpPolling(member, pollSignal, events)
+  })().catch(failed)
+
+  return {
+    send(message) {
+      if (inner) inner.send(message)
+    },
+    stopPolling() {
+      inner?.stopPolling()
+      pollAbort.abort()
+    },
+    close() {
+      inner?.stopPolling()
+      pollAbort.abort()
       if (member) {
-        void fetch(roomPath() + '/leave', {
+        void fetch(ROOM_API + '/' + member.code + '/leave', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', [ROOM_TOKEN_HEADER]: member.token },
+          keepalive: true,
+        }).catch(() => {})
+      }
+    },
+  }
+}
+
+// Sites push signalling: create/join still use HTTP+D1 for membership/tokens, then both members
+// upgrade to the room Durable Object WebSocket. Relay and paired/disconnected events are pushed
+// immediately, so negotiation is no longer quantized by any polling interval. If the socket fails
+// before pairing (older deployment, DO unavailable, blocked upgrade) the client transparently
+// continues on the round-2 HTTP long-poll path with the membership it already holds.
+export function openSitesSignaling(code: string | undefined, signal: AbortSignal, events: SignalEvents): Signaling {
+  const WS_CONNECT_TIMEOUT_MS = 1500
+  let member: RoomMembership | undefined
+  let socket: WebSocket | undefined
+  let fallback: Signaling | undefined
+  let fallbackStarted = false
+  let opened = false
+  let paired = false
+  let timed: ReturnType<typeof setTimeout> | undefined
+
+  function failed(error: unknown) {
+    if (!signal.aborted) events.failed(describeError(error))
+  }
+
+  function startFallback() {
+    if (fallbackStarted || !member || signal.aborted || paired) return
+    fallbackStarted = true
+    clearTimeout(timed)
+    try { socket?.close() } catch { /* already closed */ }
+    fallback = startHttpPolling(member, signal, events)
+  }
+
+  async function request<T>(path: string, method: 'POST' | 'GET'): Promise<T> {
+    const headers = new Headers()
+    if (method === 'POST') headers.set('Content-Type', 'application/json')
+    const response = await fetch(path, {
+      method, headers, signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]), cache: 'no-store',
+    })
+    if (!response.ok) {
+      const problem = await response.json().catch(() => null) as { code?: string } | null
+      throw new Error((problem?.code && SIGNAL_ERRORS[problem.code]) || '无法连接信令服务器')
+    }
+    return await response.json() as T
+  }
+
+  function connectSocket() {
+    if (!member || signal.aborted) return
+    const url = new URL(ROOM_API + '/' + member.code + '/ws?token=' + encodeURIComponent(member.token), location.href)
+    url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:'
+    try {
+      socket = new WebSocket(url)
+    } catch {
+      startFallback()
+      return
+    }
+    // If the upgrade is not answered quickly (older deployment may not have the DO route),
+    // continue on long-poll rather than stalling the handshake.
+    timed = setTimeout(startFallback, WS_CONNECT_TIMEOUT_MS)
+    socket.addEventListener('open', () => {
+      opened = true
+      clearTimeout(timed)
+    }, { signal })
+    socket.addEventListener('message', (event) => {
+      try {
+        const message = JSON.parse(String(event.data)) as SignalResponse
+        if (message.type === 'paired') paired = true
+        void events.message(message)
+      } catch {
+        events.failed('信令服务器返回了无效消息')
+      }
+    }, { signal })
+    socket.addEventListener('error', () => {
+      if (!paired) startFallback()
+      else failed('无法连接信令服务器')
+    }, { signal })
+    socket.addEventListener('close', () => {
+      if (fallbackStarted || signal.aborted) return
+      if (!paired) startFallback()
+      else failed('信令连接已断开')
+    }, { signal })
+  }
+
+  void (async () => {
+    member = await request<RoomMembership>(code ? ROOM_API + '/' + code + '/join' : ROOM_API, 'POST')
+    if (signal.aborted) return
+    if (!code) await events.message({ type: 'created', code: member.code })
+    connectSocket()
+  })().catch(failed)
+
+  signal.addEventListener('abort', () => {
+    clearTimeout(timed)
+    try { socket?.close() } catch { /* already closed */ }
+  }, { once: true })
+
+  return {
+    send(message) {
+      if (fallback) { fallback.send(message); return }
+      if (!socket || socket.readyState !== WebSocket.OPEN) throw new Error('信令连接不可用')
+      socket.send(JSON.stringify(message))
+    },
+    stopPolling() {
+      // Push sockets stay open (they also carry peer-disconnected); nothing to poll here.
+      fallback?.stopPolling()
+    },
+    close() {
+      clearTimeout(timed)
+      try { socket?.close() } catch { /* already closed */ }
+      if (fallback) { fallback.close(); return }
+      if (member) {
+        void fetch(ROOM_API + '/' + member.code + '/leave', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', [ROOM_TOKEN_HEADER]: member.token },
           keepalive: true,

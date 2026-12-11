@@ -1,0 +1,97 @@
+{
+  "generatedAt": "2026-12-11T03:13:30.590Z",
+  "node": "v26.10.0",
+  "loadavg": [
+    11.87,
+    6.64,
+    4.43
+  ],
+  "conditions": {
+    "concurrency": 16,
+    "warmupSec": 2,
+    "measureSec": 8,
+    "reps": 3,
+    "endpoint": "http://127.0.0.1:43179",
+    "wrangler": "wrangler 4.166.0 dev --local (workerd, local D1)"
+  },
+  "push": {
+    "reps": 3,
+    "p50": 54.8,
+    "p90": 86.74,
+    "p99": 152.6,
+    "p999": 213.36,
+    "samples": 2786,
+    "errors": 0,
+    "requestsPerHandshake": 4,
+    "socketsPerHandshake": 2,
+    "breakdown": {
+      "joinP50": 21.53,
+      "joinP99": 78.08,
+      "socketP50": 17.85,
+      "socketP99": 59.41,
+      "relayP50": 12.85,
+      "relayP99": 57.37
+    },
+    "perRep": [
+      {
+        "label": "push-rep1",
+        "p50": 58.28,
+        "p99": 361.25,
+        "n": 839,
+        "err": 0
+      },
+      {
+        "label": "push-rep2",
+        "p50": 50.06,
+        "p99": 118.25,
+        "n": 1031,
+        "err": 0
+      },
+      {
+        "label": "push-rep3",
+        "p50": 54.8,
+        "p99": 152.6,
+        "n": 916,
+        "err": 0
+      }
+    ]
+  },
+  "longpoll": {
+    "reps": 3,
+    "p50": 89.51,
+    "p90": 123.8,
+    "p99": 157.95,
+    "p999": 165.59,
+    "samples": 3115,
+    "errors": 0,
+    "requestsPerHandshake": 8,
+    "perRep": [
+      {
+        "label": "longpoll-rep1",
+        "p50": 93.4,
+        "p99": 172.46,
+        "n": 943,
+        "err": 0
+      },
+      {
+        "label": "longpoll-rep2",
+        "p50": 89.51,
+        "p99": 157.95,
+        "n": 989,
+        "err": 0
+      },
+      {
+        "label": "longpoll-rep3",
+        "p50": 75.73,
+        "p99": 139.78,
+        "n": 1183,
+        "err": 0
+      }
+    ]
+  },
+  "delta": {
+    "p50": -38.8,
+    "p99": -3.4,
+    "requests": -50
+  }
+}
