@@ -1,0 +1,2 @@
+node bench/verify/bench-run.mjs --label baseline-http-clean --bundle bench/verify/build/http-baseline.mjs --reps 3 --warmup 2000 --measure 8000 --out bench/verify/results/baseline-http-clean.json 2>&1 | tee bench/verify/results/baseline-http-clean.log
+node bench/verify/bench-run.mjs --label baseline-http-prof --bundle bench/verify/build/http-baseline.mjs --reps 1 --warmup 2000 --measure 8000 --profile --out bench/verify/results/baseline-http-prof.json 2>&1 | tee bench/verify/results/baseline-http-prof.log

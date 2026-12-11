@@ -1,0 +1,2 @@
+current-final-prof rep0 rps=32472 p50=1.87 p90=2.78 p99=4.91 cpu/req=0.033ms rss=150384KB err=0 gc=911/289.3ms
+MEDIAN {"rps":32471.984097403405,"p50":1.873417,"p90":2.779709,"p99":4.907333,"p999":6.245125,"cpuMsPerReq":0.03308105843507406,"rssPeakKb":150384,"gcEvents":911,"gcPauseMs":289.3400000000009}

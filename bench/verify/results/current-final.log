@@ -1,0 +1,4 @@
+current-final rep0 rps=32888 p50=1.85 p90=2.72 p99=4.86 cpu/req=0.033ms rss=145744KB err=0 gc=878/290.3ms
+current-final rep1 rps=33504 p50=1.83 p90=2.65 p99=4.87 cpu/req=0.032ms rss=156080KB err=0 gc=952/279.1ms
+current-final rep2 rps=32783 p50=1.84 p90=2.76 p99=5.15 cpu/req=0.033ms rss=154016KB err=0 gc=947/287.0ms
+MEDIAN {"rps":32888.170974155066,"p50":1.841292,"p90":2.718875,"p99":4.867542,"p999":6.383833,"cpuMsPerReq":0.03258909042664088,"rssPeakKb":154016,"gcEvents":947,"gcPauseMs":287.04000000000104}
