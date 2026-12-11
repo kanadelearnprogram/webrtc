@@ -1,0 +1,59 @@
+{
+  "label": "base-head",
+  "root": "/Users/kanade/proj/webrtc-r3-verify",
+  "node": "v26.10.0",
+  "workers": 4,
+  "routers": 2,
+  "load": [
+    1.40771484375,
+    5.25634765625,
+    5.34765625
+  ],
+  "tests": {
+    "harness-exception": {
+      "pass": false,
+      "message": "state ipc-timeout",
+      "stack": "Error: state ipc-timeout\n    at state (file:///Users/kanade/proj/webrtc-r3-verify/bench/verify3/cluster-harden.mjs:116:83)\n    at async file:///Users/kanade/proj/webrtc-r3-verify/bench/verify3/cluster-harden.mjs:122:21",
+      "stderrTail": ""
+    }
+  },
+  "pass": false,
+  "failures": [
+    {
+      "name": "harness-exception",
+      "detail": {
+        "message": "state ipc-timeout",
+        "stack": "Error: state ipc-timeout\n    at state (file:///Users/kanade/proj/webrtc-r3-verify/bench/verify3/cluster-harden.mjs:116:83)\n    at async file:///Users/kanade/proj/webrtc-r3-verify/bench/verify3/cluster-harden.mjs:122:21",
+        "stderrTail": ""
+      }
+    }
+  ],
+  "ready": {
+    "pid": 15681,
+    "workers": [
+      {
+        "shard": 0,
+        "port": 59035
+      },
+      {
+        "shard": 1,
+        "port": 59036
+      },
+      {
+        "shard": 2,
+        "port": 59038
+      },
+      {
+        "shard": 3,
+        "port": 59037
+      }
+    ],
+    "routerPort": 59039
+  },
+  "loadAfter": [
+    1.41845703125,
+    5.13232421875,
+    5.30224609375
+  ],
+  "stderrTail": ""
+}

@@ -1,0 +1,15 @@
+{
+ "label": "merged",
+ "pass": true,
+ "tests": {
+  "boot-distributor-multi-router": true,
+  "cross-router-pairing": true,
+  "no-cross-room-leakage": true,
+  "multi-router-serving": true,
+  "worker-failover": true,
+  "router-failover": true,
+  "soak-churn": true
+ },
+ "failures": [],
+ "out": "bench/verify3/results/cluster-merged.json"
+}

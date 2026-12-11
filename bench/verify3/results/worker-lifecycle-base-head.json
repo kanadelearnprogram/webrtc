@@ -1,0 +1,100 @@
+{
+  "label": "base-head",
+  "root": "/Users/kanade/proj/webrtc-r3-verify",
+  "node": "v26.10.0",
+  "load": [
+    2.74755859375,
+    6.94775390625,
+    5.88818359375
+  ],
+  "tests": {
+    "main-path-digest": {
+      "pass": false,
+      "fileDigestEqual": false,
+      "streamDigestEqual": true,
+      "ms": 39.9
+    },
+    "worker-path-digest": {
+      "pass": false,
+      "fileDigestEqual": false,
+      "streamDigestEqual": true,
+      "ms": 369,
+      "liveWorkersAfter": 0
+    },
+    "verify-releases-worker-no-dispose": {
+      "pass": true,
+      "rounds": 6,
+      "created": 0,
+      "settled": 6,
+      "liveWorkersAfter": 0,
+      "spawnCrashed": null
+    },
+    "worker-failure-rejects-backpressure": {
+      "pass": false,
+      "outcome": "timeout"
+    },
+    "repeat-worker-lifecycle": {
+      "pass": true,
+      "rounds": 6,
+      "digestOk": 6,
+      "liveWorkersAfter": 0,
+      "totalMs": 697,
+      "iter": {
+        "count": 6,
+        "p50": 32.359,
+        "p90": 33.301,
+        "p99": 33.301,
+        "p999": 33.301,
+        "mean": 32.563,
+        "max": 33.301
+      }
+    },
+    "abort-midflight-settles": {
+      "pass": true,
+      "timedOut": false,
+      "rejected": true,
+      "liveWorkersAfter": 0
+    },
+    "spawn-failure-fallback": {
+      "pass": false,
+      "equal": false
+    }
+  },
+  "pass": false,
+  "failures": [
+    {
+      "name": "main-path-digest",
+      "detail": {
+        "fileDigestEqual": false,
+        "streamDigestEqual": true,
+        "ms": 39.9
+      }
+    },
+    {
+      "name": "worker-path-digest",
+      "detail": {
+        "fileDigestEqual": false,
+        "streamDigestEqual": true,
+        "ms": 369,
+        "liveWorkersAfter": 0
+      }
+    },
+    {
+      "name": "worker-failure-rejects-backpressure",
+      "detail": {
+        "outcome": "timeout"
+      }
+    },
+    {
+      "name": "spawn-failure-fallback",
+      "detail": {
+        "equal": false
+      }
+    }
+  ],
+  "loadAfter": [
+    2.607421875,
+    6.8486328125,
+    5.859375
+  ]
+}

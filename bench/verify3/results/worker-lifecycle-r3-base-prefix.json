@@ -1,0 +1,93 @@
+{
+  "label": "r3-base-prefix",
+  "root": "/Users/kanade/proj/webrtc-r3-verify",
+  "node": "v26.10.0",
+  "load": [
+    1.861328125,
+    4.30419921875,
+    4.9619140625
+  ],
+  "tests": {
+    "main-path-digest": {
+      "pass": true,
+      "fileDigestEqual": true,
+      "streamDigestEqual": true,
+      "ms": 39.5
+    },
+    "worker-path-digest": {
+      "pass": true,
+      "fileDigestEqual": true,
+      "streamDigestEqual": true,
+      "ms": 369.9,
+      "liveWorkersAfter": 0
+    },
+    "verify-releases-worker-no-dispose": {
+      "pass": false,
+      "rounds": 6,
+      "created": 6,
+      "terminated": 0,
+      "leaked": 6,
+      "settled": 6,
+      "spawnCrashed": null,
+      "liveWorkersAfter": 0
+    },
+    "worker-failure-rejects-backpressure": {
+      "pass": false,
+      "outcome": "timeout"
+    },
+    "repeat-worker-lifecycle": {
+      "pass": true,
+      "rounds": 6,
+      "digestOk": 6,
+      "liveWorkersAfter": 0,
+      "totalMs": 738.7,
+      "iter": {
+        "count": 6,
+        "p50": 32.2,
+        "p90": 72.992,
+        "p99": 72.992,
+        "p999": 72.992,
+        "mean": 39.523,
+        "max": 72.992
+      }
+    },
+    "abort-midflight-settles": {
+      "pass": true,
+      "timedOut": false,
+      "rejected": true,
+      "created": 1,
+      "terminated": 1,
+      "leaked": 0
+    },
+    "spawn-failure-fallback": {
+      "pass": true,
+      "equal": true
+    }
+  },
+  "pass": false,
+  "failures": [
+    {
+      "name": "verify-releases-worker-no-dispose",
+      "detail": {
+        "rounds": 6,
+        "created": 6,
+        "terminated": 0,
+        "leaked": 6,
+        "settled": 6,
+        "spawnCrashed": null,
+        "liveWorkersAfter": 0
+      }
+    },
+    {
+      "name": "worker-failure-rejects-backpressure",
+      "detail": {
+        "outcome": "timeout"
+      }
+    }
+  ],
+  "loadAfter": [
+    1.9521484375,
+    4.2822265625,
+    4.9501953125
+  ]
+}
