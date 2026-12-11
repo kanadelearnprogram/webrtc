@@ -1,0 +1,5 @@
+### verifier-baseline-model2ms +2ms-modeled-D1-RTT (2026-12-10T16:30:46.678Z)
+- ops=80804 rps=10077 err=0 cpuMs/req=0.058 peakRSS=125.03MB gc=0 (0ms/s)
+- overall p50=6.253 p90=7.698 p99=9.181 p999=9.968
+- per-endpoint: create n=3124 p50=6.592 p99=9.319 | join n=4024 p50=3.976 p99=8.144 | poll n=70615 p50=6.277 p99=9.189 | relay n=22239 p50=6.284 p99=9.255 | leave n=1007 p50=6.268 p99=9.065
+- sql: 159100 execs 1.969/req, exec 0.0075ms/req, rtt 421335.974ms

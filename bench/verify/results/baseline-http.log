@@ -1,0 +1,4 @@
+baseline-http rep0 rps=32167 p50=1.87 p90=2.85 p99=5.20 cpu/req=0.042ms rss=157984KB err=0 gc=0/0.0ms
+baseline-http rep1 rps=32430 p50=1.87 p90=2.81 p99=4.93 cpu/req=0.042ms rss=160656KB err=0 gc=0/0.0ms
+baseline-http rep2 rps=28260 p50=2.07 p90=3.45 p99=5.54 cpu/req=0.046ms rss=158368KB err=0 gc=0/0.0ms
+MEDIAN {"rps":32167.453416149066,"p50":1.873791,"p90":2.845042,"p99":5.199334,"p999":6.804166,"cpuMsPerReq":0.04198140167137804,"rssPeakKb":158368,"gcEvents":0,"gcPauseMs":0}

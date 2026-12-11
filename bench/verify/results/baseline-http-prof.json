@@ -1,0 +1,42 @@
+{
+  "label": "baseline-http-prof",
+  "bundle": "bench/verify/build/http-baseline.mjs",
+  "reps": [
+    {
+      "rep": 0,
+      "n": 186446,
+      "errors": 0,
+      "statuses": {
+        "200": 139834,
+        "201": 46612
+      },
+      "rps": 23195.571037571535,
+      "p50": 2.500375,
+      "p90": 4.206917,
+      "p99": 7.4065,
+      "p999": 9.614792,
+      "mean": 2.742204915294513,
+      "max": 13.393958,
+      "cpuMs": 8293.275000000001,
+      "cpuMsPerReq": 0.044480841637793256,
+      "rssPeakKb": 145488,
+      "heapUsed": 15761984,
+      "gcEvents": 767,
+      "gcPauseMs": 3266001,
+      "warmCount": 43525,
+      "cpuMeasuredDuringWindow": true,
+      "rssAtEndKb": 107209
+    }
+  ],
+  "median": {
+    "rps": 23195.571037571535,
+    "p50": 2.500375,
+    "p90": 4.206917,
+    "p99": 7.4065,
+    "p999": 9.614792,
+    "cpuMsPerReq": 0.044480841637793256,
+    "rssPeakKb": 145488,
+    "gcEvents": 767,
+    "gcPauseMs": 3266001
+  }
+}

@@ -1,0 +1,387 @@
+{
+  "condition": "baseline",
+  "startedAt": "2026-12-10T16:25:03.162Z",
+  "node": "v26.10.0",
+  "platform": "darwin arm64",
+  "cpus": 12,
+  "warmupMs": 2000,
+  "repMs": 8000,
+  "repeats": 3,
+  "loadBefore": [
+    4.7099609375,
+    2.9482421875,
+    2.21240234375
+  ],
+  "scenarios": {
+    "hash-native-1m": {
+      "scenario": "hash-native-1m",
+      "reps": [
+        {
+          "mbps": 2221.613601133371,
+          "cpuMsPerMiB": 0.5935686881188119,
+          "opsPerSec": 2221.613601133371,
+          "wallMs": 8001.391417000443,
+          "bytes": 18639486976,
+          "ops": 17776
+        },
+        {
+          "mbps": 2569.8619502286197,
+          "cpuMsPerMiB": 0.5348467412451362,
+          "opsPerSec": 2569.8619502286197,
+          "wallMs": 8000.429749999195,
+          "bytes": 21558722560,
+          "ops": 20560
+        },
+        {
+          "mbps": 2425.620175775066,
+          "cpuMsPerMiB": 0.5583983924154988,
+          "opsPerSec": 2425.620175775066,
+          "wallMs": 8001.252708000131,
+          "bytes": 20350763008,
+          "ops": 19408
+        }
+      ],
+      "median": {
+        "mbps": 2425.620175775066,
+        "cpuMsPerMiB": 0.5583983924154988,
+        "opsPerSec": 2425.620175775066
+      },
+      "explain": {
+        "bytes": 3498049536,
+        "phases": {
+          "read.arrayBuffer": 134.36541700176895,
+          "subtle.digest": 1353.1511540515348,
+          "toHex": 10.341707995161414
+        }
+      },
+      "peak": {
+        "rss": 152570880,
+        "heap": 8515592
+      },
+      "gc": {
+        "events": 0,
+        "pauseMs": 0
+      },
+      "stderrTail": ""
+    },
+    "aes-enc": {
+      "scenario": "aes-enc",
+      "reps": [
+        {
+          "mbps": 1637.3559552471543,
+          "cpuMsPerMiB": 0.6014258778625954,
+          "opsPerSec": 26197.69528395447,
+          "wallMs": 8000.703792000189,
+          "bytes": 13736345600,
+          "ops": 209600
+        },
+        {
+          "mbps": 2546.8349068392818,
+          "cpuMsPerMiB": 0.460008588535532,
+          "opsPerSec": 40749.35850942851,
+          "wallMs": 8000.518582999706,
+          "bytes": 21365784576,
+          "ops": 326016
+        },
+        {
+          "mbps": 2177.8410290385605,
+          "cpuMsPerMiB": 0.4997685376492195,
+          "opsPerSec": 34845.45646461697,
+          "wallMs": 8000.583957999945,
+          "bytes": 18270388224,
+          "ops": 278784
+        }
+      ],
+      "median": {
+        "mbps": 2177.8410290385605,
+        "cpuMsPerMiB": 0.4997685376492195,
+        "opsPerSec": 34845.45646461697
+      },
+      "explain": {
+        "bytes": 2629828608,
+        "phases": {
+          "deriveIv": 28.344970973208547,
+          "subtle.encrypt": 1457.728081870824
+        }
+      },
+      "peak": {
+        "rss": 167514648,
+        "heap": 11926576
+      },
+      "gc": {
+        "events": 0,
+        "pauseMs": 0
+      },
+      "stderrTail": ""
+    },
+    "aes-dec": {
+      "scenario": "aes-dec",
+      "reps": [
+        {
+          "mbps": 2595.0496711845085,
+          "cpuMsPerMiB": 0.44616255778120184,
+          "opsPerSec": 41520.794738952136,
+          "wallMs": 3001.0986250005662,
+          "bytes": 8166309888,
+          "ops": 124608
+        },
+        {
+          "mbps": 2467.209396729588,
+          "cpuMsPerMiB": 0.46935372771474876,
+          "opsPerSec": 39475.35034767341,
+          "wallMs": 3000.961333000101,
+          "bytes": 7763656704,
+          "ops": 118464
+        },
+        {
+          "mbps": 1937.008157667944,
+          "cpuMsPerMiB": 0.5253163686382393,
+          "opsPerSec": 30992.130522687105,
+          "wallMs": 3002.568665999919,
+          "bytes": 6098518016,
+          "ops": 93056
+        }
+      ],
+      "median": {
+        "mbps": 2467.209396729588,
+        "cpuMsPerMiB": 0.46935372771474876,
+        "opsPerSec": 39475.35034767341
+      },
+      "explain": {
+        "bytes": 1593835520,
+        "phases": {
+          "deriveIv": 31.61078996770084,
+          "subtle.decrypt": 1449.2269830647856
+        }
+      },
+      "peak": {
+        "rss": 127029856,
+        "heap": 12535248
+      },
+      "gc": {
+        "events": 0,
+        "pauseMs": 0,
+        "note": "trace-gc produced 0 bytes stderr"
+      }
+    },
+    "recv-pipeline": {
+      "scenario": "recv-pipeline",
+      "reps": [
+        {
+          "mbps": 243.05262383435408,
+          "cpuMsPerMiB": 4.244971354166666,
+          "opsPerSec": 3.7976972474117825,
+          "wallMs": 3159.8095420002937,
+          "bytes": 805306368,
+          "ops": 12
+        },
+        {
+          "mbps": 233.83117812427622,
+          "cpuMsPerMiB": 4.375357954545454,
+          "opsPerSec": 3.653612158191816,
+          "wallMs": 3010.7191249998286,
+          "bytes": 738197504,
+          "ops": 11
+        },
+        {
+          "mbps": 211.80984982673013,
+          "cpuMsPerMiB": 4.653915625,
+          "opsPerSec": 3.3095289035426583,
+          "wallMs": 3021.578083000146,
+          "bytes": 671088640,
+          "ops": 10
+        }
+      ],
+      "median": {
+        "mbps": 233.83117812427622,
+        "cpuMsPerMiB": 4.375357954545454,
+        "opsPerSec": 3.653612158191816
+      },
+      "explain": {
+        "bytes": 335544320,
+        "phases": {
+          "decryptChunk": 248.54924698825926,
+          "hash.update": 1573.6602630205452,
+          "sink.write": 1.376299967058003,
+          "ack.send": 1.3506679981946945,
+          "verify": 0.14291700068861246
+        }
+      },
+      "peak": {
+        "rss": 565401024,
+        "heap": 13440144
+      },
+      "gc": {
+        "events": 0,
+        "pauseMs": 0,
+        "note": "trace-gc produced 0 bytes stderr"
+      }
+    },
+    "hash-noble-64m": {
+      "scenario": "hash-noble-64m",
+      "reps": [
+        {
+          "mbps": 260.1742461061009,
+          "cpuMsPerMiB": 3.882111268939394,
+          "opsPerSec": 4.0652225954078265,
+          "wallMs": 8117.63666700013,
+          "bytes": 2214592512,
+          "ops": 33
+        },
+        {
+          "mbps": 286.3809987201773,
+          "cpuMsPerMiB": 3.5472222222222225,
+          "opsPerSec": 4.47470310500277,
+          "wallMs": 8045.226499999873,
+          "bytes": 2415919104,
+          "ops": 36
+        },
+        {
+          "mbps": 264.77317344002546,
+          "cpuMsPerMiB": 3.8118409926470593,
+          "opsPerSec": 4.137080835000398,
+          "wallMs": 8218.355250000022,
+          "bytes": 2281701376,
+          "ops": 34
+        }
+      ],
+      "median": {
+        "mbps": 264.77317344002546,
+        "cpuMsPerMiB": 3.8118409926470593,
+        "opsPerSec": 4.137080835000398
+      },
+      "explain": {
+        "bytes": 402653184,
+        "phases": {
+          "slice.arrayBuffer": 24.4481540042907,
+          "noble.update": 1564.9342559836805,
+          "digest+toHex": 0.12616599909961224
+        }
+      },
+      "peak": {
+        "rss": 303582232,
+        "heap": 7252304
+      },
+      "gc": {
+        "events": 0,
+        "pauseMs": 0
+      },
+      "stderrTail": ""
+    },
+    "recv-partial": {
+      "scenario": "recv-partial",
+      "reps": [
+        {
+          "mbps": 237.34076663104221,
+          "cpuMsPerMiB": 4.395424479166667,
+          "opsPerSec": 3.7084494786100346,
+          "wallMs": 3235.853709000163,
+          "bytes": 805306368,
+          "ops": 12
+        },
+        {
+          "mbps": 228.962976373175,
+          "cpuMsPerMiB": 4.565409090909091,
+          "opsPerSec": 3.5775465058308593,
+          "wallMs": 3074.732916000299,
+          "bytes": 738197504,
+          "ops": 11
+        },
+        {
+          "mbps": 203.9894303412361,
+          "cpuMsPerMiB": 4.909621875,
+          "opsPerSec": 3.187334849081814,
+          "wallMs": 3137.4174579996616,
+          "bytes": 671088640,
+          "ops": 10
+        }
+      ],
+      "median": {
+        "mbps": 228.962976373175,
+        "cpuMsPerMiB": 4.565409090909091,
+        "opsPerSec": 3.5775465058308593
+      },
+      "explain": {
+        "bytes": 268435456,
+        "phases": {
+          "fragment.slice": 23.834321012720466,
+          "partial.alloc": 9.945416007190943,
+          "partial.copy": 5.7698059575632215,
+          "decryptChunk": 200.8718860130757,
+          "hash.update": 1304.1747040059417,
+          "sink.write": 1.3814580319449306,
+          "ack.send": 1.027708019129932,
+          "verify": 0.10037499852478504
+        }
+      },
+      "peak": {
+        "rss": 380407504,
+        "heap": 9336496
+      },
+      "gc": {
+        "events": 0,
+        "pauseMs": 0,
+        "note": "trace-gc produced 0 bytes stderr"
+      }
+    },
+    "send-pipeline": {
+      "scenario": "send-pipeline",
+      "reps": [
+        {
+          "mbps": 1545.7027746295585,
+          "cpuMsPerMiB": 0.7248501127577319,
+          "opsPerSec": 24.15160585358685,
+          "wallMs": 8032.592167000286,
+          "bytes": 13019119616,
+          "ops": 194
+        },
+        {
+          "mbps": 1309.5491092850366,
+          "cpuMsPerMiB": 0.824580018939394,
+          "opsPerSec": 20.461704832578697,
+          "wallMs": 8063.844208000228,
+          "bytes": 11072962560,
+          "ops": 165
+        },
+        {
+          "mbps": 1368.6931814932977,
+          "cpuMsPerMiB": 0.8099387718023257,
+          "opsPerSec": 21.385830960832777,
+          "wallMs": 8042.708291999996,
+          "bytes": 11542724608,
+          "ops": 172
+        }
+      ],
+      "median": {
+        "mbps": 1368.6931814932977,
+        "cpuMsPerMiB": 0.8099387718023257,
+        "opsPerSec": 21.385830960832777
+      },
+      "explain": {
+        "bytes": 2415919104,
+        "phases": {
+          "slice+arrayBuffer": 234.97669403906912,
+          "encryptChunk": 1247.4033249476925,
+          "flow.send": 12.526698065921664,
+          "drain+ack": 3.0308538964018226
+        }
+      },
+      "peak": {
+        "rss": 269340680,
+        "heap": 9961568
+      },
+      "gc": {
+        "events": 0,
+        "pauseMs": 0
+      },
+      "stderrTail": ""
+    }
+  },
+  "loadAfter": [
+    6.55810546875,
+    3.7666015625,
+    2.56591796875
+  ],
+  "finishedAt": "2026-12-10T16:25:58.722Z",
+  "note": "aes-dec/recv-pipeline/recv-partial measured with warmup 1000ms x 3x3000ms reps due to time freeze; other scenarios 2000ms + 3x8000ms"
+}

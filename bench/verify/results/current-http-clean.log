@@ -1,0 +1,4 @@
+current-http-clean rep0 rps=28509 p50=2.10 p90=3.22 p99=5.81 cpu/req=0.038ms rss=147088KB err=0 gc=791/3551117.0ms
+current-http-clean rep1 rps=30111 p50=1.99 p90=3.03 p99=5.61 cpu/req=0.036ms rss=154112KB err=0 gc=841/3542124.0ms
+current-http-clean rep2 rps=25674 p50=2.34 p90=3.65 p99=6.51 cpu/req=0.042ms rss=151632KB err=0 gc=725/3211556.0ms
+MEDIAN {"rps":28508.75885203131,"p50":2.102375,"p90":3.222291,"p99":5.806958,"p999":8.048708,"cpuMsPerReq":0.03762876143410599,"rssPeakKb":151632,"gcEvents":791,"gcPauseMs":3542124}

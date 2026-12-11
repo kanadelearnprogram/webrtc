@@ -1,0 +1,5 @@
+### baseline-model2ms +2ms-modeled-D1-RTT (2026-12-10T16:28:08.214Z)
+- ops=77167 rps=9610.7 err=0 cpuMs/req=0.0806 peakRSS=120.08MB gc=192 (28.43ms/s)
+- overall p50=6.631 p90=8.19 p99=9.834 p999=11.268
+- per-endpoint: create n=2750 p50=6.69 p99=9.662 | join n=3448 p50=4.188 p99=8.887 | poll n=60708 p50=6.673 p99=9.842 | relay n=19126 p50=6.686 p99=9.879 | leave n=860 p50=6.665 p99=9.677
+- sql: 151917 execs 1.969/req, exec 0.0085ms/req, rtt 399585.084ms
