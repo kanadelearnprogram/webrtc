@@ -1,0 +1,5 @@
+### http-n12-rep1-i11 (2026-12-11T02:44:08.329Z)
+- ops=57430 rps=7176.1 err=0 cpuMs/req=0.0784 peakRSS=73.16MB gc=499 (82.79ms/s)
+- overall p50=2.417 p90=11.553 p99=26.889 p999=52.281
+- per-endpoint: create n=2072 p50=2.441 p99=30.022 | join n=2653 p50=2.413 p99=26.601 | poll n=48336 p50=2.422 p99=26.979 | relay n=15221 p50=2.408 p99=26.551 | leave n=668 p50=2.256 p99=28.75
+- sql: 72887 execs 1.269/req, exec 0.0139ms/req, rtt 807.08ms

@@ -1,0 +1,178 @@
+{
+  "scenario": {
+    "name": "single-current",
+    "workers": 1,
+    "mode": "direct",
+    "bundle": "current",
+    "loadgens": 1,
+    "pairs": 64,
+    "window": 8,
+    "warmupMs": 2000,
+    "measureMs": 8000
+  },
+  "conditions": {
+    "node": "v26.10.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpus": 12,
+    "totalMemGB": 16
+  },
+  "startedAt": "2026-12-11T02:31:50.138Z",
+  "endedAt": "2026-12-11T02:32:24.178Z",
+  "measurements": {
+    "bucketMs": 0.1,
+    "percentileNote": "aggregate percentiles from merged 0.1ms client-side RTT histograms across loadgens; bucket resolution 0.1ms"
+  },
+  "reps": [
+    {
+      "throughput": 214388.1807679064,
+      "msgs": 1715050,
+      "wallMs": 7999.7413750000005,
+      "rtt": {
+        "p50": 4.7,
+        "p90": 5.9,
+        "p99": 6.9,
+        "p999": 7.4
+      },
+      "serverCpuMs": 9166.429,
+      "workerCpuMs": 9166.429,
+      "routerCpuMs": 0,
+      "cpuPerMsgUs": 5.344700737587826,
+      "workerCpuPerMsgUs": 5.344700737587826,
+      "routerCpuPerMsgUs": 0,
+      "loadCpuMs": 7007.09,
+      "loadCpuPerMsgUs": 4.085647648756596,
+      "serverCpuPct": 114.6,
+      "loadCpuPct": 87.6,
+      "peakRssMb": 84.7,
+      "gcEvents": 0,
+      "gcPauseMs": 0,
+      "errors": 0,
+      "workers": [
+        {
+          "shard": 0,
+          "cpuMs": 9166.429,
+          "peakRssMb": 84.69617462158203,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 0,
+          "gcPauseMs": 0
+        }
+      ],
+      "router": null,
+      "rep": 0,
+      "loadavgBefore": [
+        3.66,
+        2.65,
+        1.9
+      ],
+      "loadgenErrors": []
+    },
+    {
+      "throughput": 214824.25311494558,
+      "msgs": 1718812,
+      "wallMs": 8001.0146669999995,
+      "rtt": {
+        "p50": 4.7,
+        "p90": 5.8,
+        "p99": 6.8,
+        "p999": 7.4
+      },
+      "serverCpuMs": 9159.849,
+      "workerCpuMs": 9159.849,
+      "routerCpuMs": 0,
+      "cpuPerMsgUs": 5.329174453052458,
+      "workerCpuPerMsgUs": 5.329174453052458,
+      "routerCpuPerMsgUs": 0,
+      "loadCpuMs": 6977.264,
+      "loadCpuPerMsgUs": 4.059352622625394,
+      "serverCpuPct": 114.5,
+      "loadCpuPct": 87.2,
+      "peakRssMb": 88.3,
+      "gcEvents": 0,
+      "gcPauseMs": 0,
+      "errors": 0,
+      "workers": [
+        {
+          "shard": 0,
+          "cpuMs": 9159.849,
+          "peakRssMb": 88.32147216796875,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 0,
+          "gcPauseMs": 0
+        }
+      ],
+      "router": null,
+      "rep": 1,
+      "loadavgBefore": [
+        3.64,
+        2.68,
+        1.92
+      ],
+      "loadgenErrors": []
+    },
+    {
+      "throughput": 229073.28690033866,
+      "msgs": 1832908,
+      "wallMs": 8001.404375,
+      "rtt": {
+        "p50": 4.4,
+        "p90": 5.1,
+        "p99": 6.9,
+        "p999": 9.6
+      },
+      "serverCpuMs": 9722.345,
+      "workerCpuMs": 9722.345,
+      "routerCpuMs": 0,
+      "cpuPerMsgUs": 5.304327876794689,
+      "workerCpuPerMsgUs": 5.304327876794689,
+      "routerCpuPerMsgUs": 0,
+      "loadCpuMs": 7864.173,
+      "loadCpuPerMsgUs": 4.290544315372075,
+      "serverCpuPct": 121.5,
+      "loadCpuPct": 98.3,
+      "peakRssMb": 91.9,
+      "gcEvents": 0,
+      "gcPauseMs": 0,
+      "errors": 0,
+      "workers": [
+        {
+          "shard": 0,
+          "cpuMs": 9722.345,
+          "peakRssMb": 91.8532943725586,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 0,
+          "gcPauseMs": 0
+        }
+      ],
+      "router": null,
+      "rep": 2,
+      "loadavgBefore": [
+        3.69,
+        2.72,
+        1.94
+      ],
+      "loadgenErrors": []
+    }
+  ],
+  "median": {
+    "throughput": 214824.25311494558,
+    "cpuPerMsgUs": 5.329174453052458,
+    "workerCpuPerMsgUs": 5.329174453052458,
+    "routerCpuPerMsgUs": 0,
+    "loadCpuPerMsgUs": 4.085647648756596,
+    "p50": 4.7,
+    "p90": 5.8,
+    "p99": 6.9,
+    "p999": 7.4,
+    "serverCpuPct": 114.6,
+    "loadCpuPct": 87.6,
+    "peakRssMb": 88.3,
+    "gcEvents": 0,
+    "gcPauseMs": 0,
+    "errors": 0,
+    "perWorkerThroughput": 214824.25311494558
+  }
+}

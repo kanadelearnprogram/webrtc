@@ -1,0 +1,9 @@
+[http] n=1 rep=0 rps=27701 errors=0 loadavg=3.72,6.07,4.31
+[http] n=1 rep=1 rps=28028 errors=0 loadavg=3.66,5.73,4.27
+[http] n=4 rep=0 rps=73680 errors=0 loadavg=3.99,5.58,4.29
+[http] n=4 rep=1 rps=65030 errors=0 loadavg=4.91,5.74,4.43
+[http] n=8 rep=0 rps=76169 errors=0 loadavg=4.93,5.74,4.51
+[http] n=8 rep=1 rps=85662 errors=0 loadavg=4.59,5.63,4.54
+[http] n=12 rep=0 rps=79445 errors=0 loadavg=5.5,5.91,4.71
+[http] n=12 rep=1 rps=84285 errors=0 loadavg=5.44,5.96,4.79
+WROTE /Users/kanade/proj/webrtc/bench/scale/results/http/http-scale-2026-12-11T02-38-37-207Z.json

@@ -1,0 +1,643 @@
+{
+  "label": "http-multiprocess-scale",
+  "note": "N independent single-process HTTP signaling servers (node:sqlite adapter), each with its own pinned loadgen clients (C=32); aggregate rps sums servers. Same-host, loadgens co-located on the same 12 cores.",
+  "bundle": "/Users/kanade/proj/webrtc/bench/scale/build/http-signaling-head.mjs",
+  "startedAt": "2026-12-11T02:38:37.208Z",
+  "endedAt": "2026-12-11T02:44:43.421Z",
+  "config": {
+    "servers": [
+      1,
+      4,
+      8,
+      12
+    ],
+    "reps": 2,
+    "concurrencyPerServer": 32,
+    "warmupSec": 2,
+    "measureSec": 8
+  },
+  "scenarios": [
+    {
+      "servers": 1,
+      "reps": [
+        {
+          "servers": 1,
+          "rep": 0,
+          "throughputRps": 27701,
+          "ops": 222311,
+          "perServerRps": [
+            27701
+          ],
+          "serverRequests": 222311,
+          "serverCpuMs": 8401.8,
+          "cpuMsPerRequest": 0.03779300169582252,
+          "cpuPctOfOneCoreTotal": 104.7,
+          "peakRssMbTotal": 107.3,
+          "errors": 0,
+          "handlerErrors": 0,
+          "latencyMsOverall": {
+            "p50": 1.12,
+            "p90": 1.694,
+            "p99": 2.517,
+            "p999": 3.285,
+            "p99Max": 2.517
+          },
+          "perEndpoint": {
+            "create": {
+              "count": 8372,
+              "p50": 1.134,
+              "p99": 2.563
+            },
+            "join": {
+              "count": 10488,
+              "p50": 1.121,
+              "p99": 2.499
+            },
+            "poll": {
+              "count": 188334,
+              "p50": 1.116,
+              "p99": 2.509
+            },
+            "relay": {
+              "count": 59289,
+              "p50": 1.13,
+              "p99": 2.537
+            },
+            "leave": {
+              "count": 2669,
+              "p50": 1.116,
+              "p99": 2.573
+            }
+          },
+          "sqlStatementsPerRequest": 1.2693613901246452,
+          "gcEventsPerProcess": 1173,
+          "gcPauseMsPerProcess": null,
+          "conditions": {
+            "node": "v26.10.0",
+            "cpus": 12,
+            "loadavg": [
+              3.72,
+              6.07,
+              4.31
+            ],
+            "concurrencyPerServer": 32
+          },
+          "failures": []
+        },
+        {
+          "servers": 1,
+          "rep": 1,
+          "throughputRps": 28028,
+          "ops": 224252,
+          "perServerRps": [
+            28028
+          ],
+          "serverRequests": 224252,
+          "serverCpuMs": 8442.6,
+          "cpuMsPerRequest": 0.03764782476856394,
+          "cpuPctOfOneCoreTotal": 105.5,
+          "peakRssMbTotal": 106.3,
+          "errors": 0,
+          "handlerErrors": 0,
+          "latencyMsOverall": {
+            "p50": 1.11,
+            "p90": 1.549,
+            "p99": 2.048,
+            "p999": 2.522,
+            "p99Max": 2.048
+          },
+          "perEndpoint": {
+            "create": {
+              "count": 8647,
+              "p50": 1.12,
+              "p99": 2.04
+            },
+            "join": {
+              "count": 10744,
+              "p50": 1.11,
+              "p99": 2.022
+            },
+            "poll": {
+              "count": 194425,
+              "p50": 1.106,
+              "p99": 2.042
+            },
+            "relay": {
+              "count": 60867,
+              "p50": 1.122,
+              "p99": 2.068
+            },
+            "leave": {
+              "count": 2866,
+              "p50": 1.111,
+              "p99": 2.093
+            }
+          },
+          "sqlStatementsPerRequest": 1.2696029466849794,
+          "gcEventsPerProcess": 1120,
+          "gcPauseMsPerProcess": null,
+          "conditions": {
+            "node": "v26.10.0",
+            "cpus": 12,
+            "loadavg": [
+              3.66,
+              5.73,
+              4.27
+            ],
+            "concurrencyPerServer": 32
+          },
+          "failures": []
+        }
+      ],
+      "median": {
+        "throughputRps": 27864.5,
+        "perServerRps": 27864.5,
+        "cpuMsPerRequest": 0.03772041323219323,
+        "cpuPctOfOneCoreTotal": 105.1,
+        "peakRssMbTotal": 106.8,
+        "p50": 1.1150000000000002,
+        "p99": 2.2824999999999998,
+        "p999": 2.9035,
+        "errors": 0,
+        "sqlStatementsPerRequest": 1.2694821684048123
+      }
+    },
+    {
+      "servers": 4,
+      "reps": [
+        {
+          "servers": 4,
+          "rep": 0,
+          "throughputRps": 73679.9,
+          "ops": 589591,
+          "perServerRps": [
+            18487.5,
+            18335.7,
+            18364.1,
+            18492.6
+          ],
+          "serverRequests": 589591,
+          "serverCpuMs": 34976.7,
+          "cpuMsPerRequest": 0.05932366674525221,
+          "cpuPctOfOneCoreTotal": 437.1,
+          "peakRssMbTotal": 398.7,
+          "errors": 0,
+          "handlerErrors": 0,
+          "latencyMsOverall": {
+            "p50": 1.6625,
+            "p90": 2.572,
+            "p99": 4.0280000000000005,
+            "p999": 5.885999999999999,
+            "p99Max": 4.087
+          },
+          "perEndpoint": {
+            "create": {
+              "count": 21803,
+              "p50": 1.693,
+              "p99": 4.054
+            },
+            "join": {
+              "count": 27749,
+              "p50": 1.665,
+              "p99": 3.99
+            },
+            "poll": {
+              "count": 495615,
+              "p50": 1.66,
+              "p99": 4.023
+            },
+            "relay": {
+              "count": 156369,
+              "p50": 1.6680000000000001,
+              "p99": 4.0265
+            },
+            "leave": {
+              "count": 7217,
+              "p50": 1.6625,
+              "p99": 3.9545000000000003
+            }
+          },
+          "sqlStatementsPerRequest": 1.2702856726103349,
+          "gcEventsPerProcess": 873,
+          "gcPauseMsPerProcess": null,
+          "conditions": {
+            "node": "v26.10.0",
+            "cpus": 12,
+            "loadavg": [
+              3.99,
+              5.58,
+              4.29
+            ],
+            "concurrencyPerServer": 32
+          },
+          "failures": []
+        },
+        {
+          "servers": 4,
+          "rep": 1,
+          "throughputRps": 65030,
+          "ops": 520370,
+          "perServerRps": [
+            16313.1,
+            16445.7,
+            16042.5,
+            16228.7
+          ],
+          "serverRequests": 520370,
+          "serverCpuMs": 34311.9,
+          "cpuMsPerRequest": 0.06593750600534236,
+          "cpuPctOfOneCoreTotal": 428.8,
+          "peakRssMbTotal": 396.2,
+          "errors": 0,
+          "handlerErrors": 0,
+          "latencyMsOverall": {
+            "p50": 1.7835,
+            "p90": 3.1574999999999998,
+            "p99": 4.663,
+            "p999": 6.419499999999999,
+            "p99Max": 4.715
+          },
+          "perEndpoint": {
+            "create": {
+              "count": 19655,
+              "p50": 1.7945,
+              "p99": 4.679
+            },
+            "join": {
+              "count": 24868,
+              "p50": 1.7965,
+              "p99": 4.6025
+            },
+            "poll": {
+              "count": 443939,
+              "p50": 1.7799999999999998,
+              "p99": 4.656
+            },
+            "relay": {
+              "count": 139251,
+              "p50": 1.791,
+              "p99": 4.680999999999999
+            },
+            "leave": {
+              "count": 6379,
+              "p50": 1.801,
+              "p99": 4.621
+            }
+          },
+          "sqlStatementsPerRequest": 1.2692065261256413,
+          "gcEventsPerProcess": 819.5,
+          "gcPauseMsPerProcess": null,
+          "conditions": {
+            "node": "v26.10.0",
+            "cpus": 12,
+            "loadavg": [
+              4.91,
+              5.74,
+              4.43
+            ],
+            "concurrencyPerServer": 32
+          },
+          "failures": []
+        }
+      ],
+      "median": {
+        "throughputRps": 69354.95,
+        "perServerRps": 17338.7375,
+        "cpuMsPerRequest": 0.06263058637529728,
+        "cpuPctOfOneCoreTotal": 432.95000000000005,
+        "peakRssMbTotal": 397.45,
+        "p50": 1.723,
+        "p99": 4.3455,
+        "p999": 6.152749999999999,
+        "errors": 0,
+        "sqlStatementsPerRequest": 1.269746099367988
+      }
+    },
+    {
+      "servers": 8,
+      "reps": [
+        {
+          "servers": 8,
+          "rep": 0,
+          "throughputRps": 76168.6,
+          "ops": 610455,
+          "perServerRps": [
+            9673.5,
+            9576.2,
+            9381.4,
+            9386.3,
+            9291,
+            9493.3,
+            9661.6,
+            9705.3
+          ],
+          "serverRequests": 610455,
+          "serverCpuMs": 48070.799999999996,
+          "cpuMsPerRequest": 0.07874585350271518,
+          "cpuPctOfOneCoreTotal": 599.7,
+          "peakRssMbTotal": 625.7,
+          "errors": 0,
+          "handlerErrors": 0,
+          "latencyMsOverall": {
+            "p50": 2.524,
+            "p90": 7.0045,
+            "p99": 14.567499999999999,
+            "p999": 28.640500000000003,
+            "p99Max": 15.487
+          },
+          "perEndpoint": {
+            "create": {
+              "count": 22409,
+              "p50": 2.5685000000000002,
+              "p99": 15.188
+            },
+            "join": {
+              "count": 28223,
+              "p50": 2.495,
+              "p99": 14.184000000000001
+            },
+            "poll": {
+              "count": 512220,
+              "p50": 2.5215,
+              "p99": 14.552
+            },
+            "relay": {
+              "count": 160425,
+              "p50": 2.5315,
+              "p99": 14.658
+            },
+            "leave": {
+              "count": 7199,
+              "p50": 2.542,
+              "p99": 14.794
+            }
+          },
+          "sqlStatementsPerRequest": 1.2684473056982086,
+          "gcEventsPerProcess": 609,
+          "gcPauseMsPerProcess": null,
+          "conditions": {
+            "node": "v26.10.0",
+            "cpus": 12,
+            "loadavg": [
+              4.93,
+              5.74,
+              4.51
+            ],
+            "concurrencyPerServer": 32
+          },
+          "failures": []
+        },
+        {
+          "servers": 8,
+          "rep": 1,
+          "throughputRps": 85661.79999999999,
+          "ops": 686850,
+          "perServerRps": [
+            10562.9,
+            10774.1,
+            10916.1,
+            10614.8,
+            10805.4,
+            10712.4,
+            10443.7,
+            10832.4
+          ],
+          "serverRequests": 686850,
+          "serverCpuMs": 56105.9,
+          "cpuMsPerRequest": 0.08168581204047463,
+          "cpuPctOfOneCoreTotal": 699.7999999999998,
+          "peakRssMbTotal": 689.9,
+          "errors": 0,
+          "handlerErrors": 0,
+          "latencyMsOverall": {
+            "p50": 2.667,
+            "p90": 5.4125,
+            "p99": 9.738,
+            "p999": 14.956,
+            "p99Max": 11.148
+          },
+          "perEndpoint": {
+            "create": {
+              "count": 25381,
+              "p50": 2.6959999999999997,
+              "p99": 10.148499999999999
+            },
+            "join": {
+              "count": 32332,
+              "p50": 2.669,
+              "p99": 9.9605
+            },
+            "poll": {
+              "count": 574236,
+              "p50": 2.6559999999999997,
+              "p99": 9.756499999999999
+            },
+            "relay": {
+              "count": 180951,
+              "p50": 2.6950000000000003,
+              "p99": 9.625499999999999
+            },
+            "leave": {
+              "count": 8034,
+              "p50": 2.65,
+              "p99": 9.637
+            }
+          },
+          "sqlStatementsPerRequest": 1.2700909951226613,
+          "gcEventsPerProcess": 668,
+          "gcPauseMsPerProcess": null,
+          "conditions": {
+            "node": "v26.10.0",
+            "cpus": 12,
+            "loadavg": [
+              4.59,
+              5.63,
+              4.54
+            ],
+            "concurrencyPerServer": 32
+          },
+          "failures": []
+        }
+      ],
+      "median": {
+        "throughputRps": 80915.2,
+        "perServerRps": 10114.4,
+        "cpuMsPerRequest": 0.08021583277159491,
+        "cpuPctOfOneCoreTotal": 649.75,
+        "peakRssMbTotal": 657.8,
+        "p50": 2.5955,
+        "p99": 12.15275,
+        "p999": 21.798250000000003,
+        "errors": 0,
+        "sqlStatementsPerRequest": 1.269269150410435
+      }
+    },
+    {
+      "servers": 12,
+      "reps": [
+        {
+          "servers": 12,
+          "rep": 0,
+          "throughputRps": 79444.6,
+          "ops": 636758,
+          "perServerRps": [
+            6640.2,
+            6573.6,
+            6628.1,
+            6532.7,
+            6696.5,
+            6566.2,
+            6611.3,
+            6717.5,
+            6634.7,
+            6494.1,
+            6655.5,
+            6694.2
+          ],
+          "serverRequests": 636758,
+          "serverCpuMs": 55705.90000000001,
+          "cpuMsPerRequest": 0.08748362800310323,
+          "cpuPctOfOneCoreTotal": 694.9999999999999,
+          "peakRssMbTotal": 852.8,
+          "errors": 0,
+          "handlerErrors": 0,
+          "latencyMsOverall": {
+            "p50": 3.1045,
+            "p90": 11.767,
+            "p99": 24.2725,
+            "p999": 42.506,
+            "p99Max": 25.923
+          },
+          "perEndpoint": {
+            "create": {
+              "count": 23893,
+              "p50": 3.136,
+              "p99": 25.259500000000003
+            },
+            "join": {
+              "count": 30138,
+              "p50": 3.1015,
+              "p99": 24.1265
+            },
+            "poll": {
+              "count": 540499,
+              "p50": 3.096,
+              "p99": 24.16
+            },
+            "relay": {
+              "count": 169668,
+              "p50": 3.1365,
+              "p99": 24.945
+            },
+            "leave": {
+              "count": 7688,
+              "p50": 3.149,
+              "p99": 24.0375
+            }
+          },
+          "sqlStatementsPerRequest": 1.2691305016976622,
+          "gcEventsPerProcess": 458.5,
+          "gcPauseMsPerProcess": null,
+          "conditions": {
+            "node": "v26.10.0",
+            "cpus": 12,
+            "loadavg": [
+              5.5,
+              5.91,
+              4.71
+            ],
+            "concurrencyPerServer": 32
+          },
+          "failures": []
+        },
+        {
+          "servers": 12,
+          "rep": 1,
+          "throughputRps": 84285.2,
+          "ops": 675644,
+          "perServerRps": [
+            7164.1,
+            6902.1,
+            7029.9,
+            7109.1,
+            6960.4,
+            7027.2,
+            7081.1,
+            6865.4,
+            6934.2,
+            6940.8,
+            7094.8,
+            7176.1
+          ],
+          "serverRequests": 675644,
+          "serverCpuMs": 54153.9,
+          "cpuMsPerRequest": 0.08015152950370313,
+          "cpuPctOfOneCoreTotal": 675.6999999999999,
+          "peakRssMbTotal": 895,
+          "errors": 0,
+          "handlerErrors": 0,
+          "latencyMsOverall": {
+            "p50": 2.474,
+            "p90": 11.598500000000001,
+            "p99": 26.951,
+            "p999": 50.939,
+            "p99Max": 29.209
+          },
+          "perEndpoint": {
+            "create": {
+              "count": 25095,
+              "p50": 2.5595,
+              "p99": 28.232
+            },
+            "join": {
+              "count": 31508,
+              "p50": 2.4610000000000003,
+              "p99": 27.3065
+            },
+            "poll": {
+              "count": 570080,
+              "p50": 2.4705,
+              "p99": 26.9175
+            },
+            "relay": {
+              "count": 179273,
+              "p50": 2.495,
+              "p99": 27.4935
+            },
+            "leave": {
+              "count": 7961,
+              "p50": 2.521,
+              "p99": 28.05
+            }
+          },
+          "sqlStatementsPerRequest": 1.269323785899083,
+          "gcEventsPerProcess": 480,
+          "gcPauseMsPerProcess": null,
+          "conditions": {
+            "node": "v26.10.0",
+            "cpus": 12,
+            "loadavg": [
+              5.44,
+              5.96,
+              4.79
+            ],
+            "concurrencyPerServer": 32
+          },
+          "failures": []
+        }
+      ],
+      "median": {
+        "throughputRps": 81864.9,
+        "perServerRps": 6822.075000000001,
+        "cpuMsPerRequest": 0.08381757875340318,
+        "cpuPctOfOneCoreTotal": 685.3499999999999,
+        "peakRssMbTotal": 873.9,
+        "p50": 2.78925,
+        "p99": 25.61175,
+        "p999": 46.7225,
+        "errors": 0,
+        "sqlStatementsPerRequest": 1.2692271437983726
+      }
+    }
+  ]
+}

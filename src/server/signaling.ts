@@ -6,6 +6,28 @@ import { WebSocket, WebSocketServer } from 'ws'
 import { readSignalRequest, type SignalRequest, type SignalResponse } from '../shared/protocol'
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
+
+/**
+ * Optional cluster/shard mode for the signaling server. All fields default to
+ * single-process behavior: when `shard` is absent room codes are generated
+ * exactly as before and no hook is invoked.
+ *
+ * - `shard`: run this process as one shard of a clustered deployment. Room
+ *   codes get a deterministic first character derived from the shard index
+ *   (still 6 chars of the same A-Z0-9 alphabet), so a thin front router can
+ *   map a room code to its owning shard before the create announcement is
+ *   processed. Room affinity itself never changes: a room always lives on
+ *   exactly one worker for its whole lifetime.
+ * - `onRoomCreated` / `onRoomClosed`: ownership notifications for the
+ *   router's room -> shard registry (e.g. forwarded over child-process IPC).
+ */
+export type SignalingShard = { index: number; count: number }
+export type SignalingOptions = {
+  shard?: SignalingShard
+  onRoomCreated?: (code: string) => void
+  onRoomClosed?: (code: string) => void
+}
+
 type Peer = {
   socket: WebSocket
   local: boolean
@@ -42,12 +64,14 @@ function send(socket: WebSocket | undefined, message: SignalResponse) {
   if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message))
 }
 
-export function attachSignaling(server: Server | Http2SecureServer) {
+export function attachSignaling(server: Server | Http2SecureServer, options: SignalingOptions = {}) {
   const rooms = new Map<string, Room>()
   const peersAlive = new WeakSet<WebSocket>()
   const wss = new WebSocketServer({ noServer: true, maxPayload: 128 * 1024 })
   server.on('upgrade', (request, socket, head) => {
-    if (request.url !== '/signal') return
+    // Accept '/signal' with an optional query string (cluster routers and
+    // sharded clients append '?room=CODE'). Plain '/signal' is unchanged.
+    if (request.url?.split('?', 1)[0] !== '/signal') return
     wss.handleUpgrade(request, socket, head, (client) => wss.emit('connection', client, request))
   })
   const heartbeat = setInterval(() => {
@@ -85,11 +109,20 @@ export function attachSignaling(server: Server | Http2SecureServer) {
       if (request.type === 'create') {
         if (room) return invalid()
         let code: string
-        do {
-          code = Array.from({ length: 6 }, () => ALPHABET[randomInt(ALPHABET.length)]).join('')
-        } while (rooms.has(code))
+        if (options.shard) {
+          const prefix = ALPHABET[options.shard.index % ALPHABET.length]!
+          const suffixLength = 5
+          do {
+            code = prefix + Array.from({ length: suffixLength }, () => ALPHABET[randomInt(ALPHABET.length)]).join('')
+          } while (rooms.has(code))
+        } else {
+          do {
+            code = Array.from({ length: 6 }, () => ALPHABET[randomInt(ALPHABET.length)]).join('')
+          } while (rooms.has(code))
+        }
         room = { code, sender: peer }
         rooms.set(code, room)
+        options.onRoomCreated?.(code)
         return send(socket, { type: 'created', code })
       }
       if (request.type === 'join') {
@@ -118,6 +151,7 @@ export function attachSignaling(server: Server | Http2SecureServer) {
     socket.on('close', () => {
       if (!room || rooms.get(room.code) !== room) return
       rooms.delete(room.code)
+      options.onRoomClosed?.(room.code)
       send((room.sender === peer ? room.receiver : room.sender)?.socket, { type: 'peer-disconnected' })
     })
   })
