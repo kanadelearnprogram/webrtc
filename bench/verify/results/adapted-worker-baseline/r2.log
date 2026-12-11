@@ -1,0 +1,11 @@
+file:///Users/kanade/proj/webrtc/bench/verify/snapshots/wa-baseline/run.mjs:37
+  child.once('exit', (code) => reject(new Error('server exited early ' + code)))
+                                      ^
+
+Error: server exited early 1
+    at ChildProcess.<anonymous> (file:///Users/kanade/proj/webrtc/bench/verify/snapshots/wa-baseline/run.mjs:37:39)
+    at ChildProcess.wrapper (node:events:639:12)
+    at ChildProcess.emit (node:events:514:20)
+    at ChildProcess._handle.onexit (node:internal/child_process:323:12)
+
+Node.js v26.10.0

@@ -1,0 +1,2 @@
+current-http-prof rep0 rps=23033 p50=2.52 p90=4.28 p99=7.82 cpu/req=0.044ms rss=143776KB err=0 gc=724/350.1ms
+MEDIAN {"rps":23032.502170946533,"p50":2.52225,"p90":4.28025,"p99":7.817958,"p999":11.892834,"cpuMsPerReq":0.04433130638515607,"rssPeakKb":143776,"gcEvents":724,"gcPauseMs":350.05999999999983}

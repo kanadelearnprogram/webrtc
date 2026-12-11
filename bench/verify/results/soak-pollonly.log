@@ -1,0 +1,29 @@
+{
+ "label": "soak-pollonly",
+ "durationMs": 30000,
+ "totalRequests": 1200463,
+ "errors": 0,
+ "statuses": {
+  "200": 1200463
+ },
+ "p50": 1.623959,
+ "p90": 2.439166,
+ "p99": 3.684958,
+ "p999": 6.21825,
+ "windowMs": 5000,
+ "p99FirstWindow": 3.230584,
+ "p99LastWindow": 3.870334,
+ "firstWindowCount": 194221,
+ "lastWindowCount": 170204,
+ "rssStartKb": 60640,
+ "rssEndKb": 168384,
+ "rssPeakKb": 168384,
+ "rssGrowthKb": 107744,
+ "cpuUserMs": 25836,
+ "cpuSystemMs": 7399,
+ "heapUsed": 36563008,
+ "rssAtEndKb": 128110,
+ "gcEvents": 1984,
+ "gcPauseMs": 858.3700000000007,
+ "crashed": false
+}

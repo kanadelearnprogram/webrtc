@@ -1,0 +1,12 @@
+file:///Users/kanade/proj/webrtc/bench/worker/run.mjs:212
+  max: arr.length ? +Math.max(...arr).toFixed(3) : null,
+                          ^
+
+RangeError: Maximum call stack size exceeded
+    at statsFor (file:///Users/kanade/proj/webrtc/bench/worker/run.mjs:212:27)
+    at file:///Users/kanade/proj/webrtc/bench/worker/run.mjs:216:24
+    at Array.map (<anonymous>)
+    at file:///Users/kanade/proj/webrtc/bench/worker/run.mjs:214:64
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+Node.js v26.10.0
