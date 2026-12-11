@@ -1,0 +1,30 @@
+profile=CPU.20261211.002425.3455.0.001.cpuprofile samples=12922 duration=15720ms
+TOP SELF-TIME FUNCTIONS
+ 36.6%  writev  :-1
+ 29.6%  (idle)  :-1
+  7.9%  _unmask  lib/buffer-util.js:59
+  6.6%  (anonymous)  build/server.mjs:96
+  2.8%  send  build/server.mjs:66
+  2.2%  writevGeneric  node:internal/stream_base_commons:71
+  1.4%  (program)  :-1
+  1.1%  utf8Slice  :-1
+  0.8%  (garbage collector)  :-1
+  0.6%  (anonymous)  :-1
+  0.6%  FastBuffer  node:internal/buffer:961
+  0.6%  FastBuffer  node:internal/buffer:961
+  0.6%  FastBuffer  node:internal/buffer:961
+  0.5%  toString  node:buffer:970
+  0.5%  FastBuffer  node:internal/buffer:961
+GROUPED
+  36.6%  writev
+  29.6%  (idle)
+   7.9%  _unmask
+   7.9%  (anonymous)
+   3.2%  send
+   2.7%  FastBuffer
+   2.3%  writevGeneric
+   1.4%  (program)
+   1.1%  utf8Slice
+   1.0%  consume
+   0.8%  (garbage collector)
+   0.6%  emit
