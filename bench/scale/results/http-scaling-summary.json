@@ -1,0 +1,106 @@
+{
+  "generatedAt": "2026-12-11T02:45:08.631Z",
+  "label": "same-host HTTP multi-process scale-out (uses existing 12 cores)",
+  "config": {
+    "servers": [
+      1,
+      4,
+      8,
+      12
+    ],
+    "reps": 2,
+    "concurrencyPerServer": 32,
+    "warmupSec": 2,
+    "measureSec": 8
+  },
+  "results": [
+    {
+      "servers": 1,
+      "aggregateRps": 27865,
+      "speedupVs1": 1,
+      "efficiency": 1,
+      "serverCpuMsPerReq": 0.03772041323219323,
+      "p50": 1.1150000000000002,
+      "p99": 2.2824999999999998,
+      "p999": 2.9035,
+      "peakRssMb": 106.8,
+      "errors": 0,
+      "reps": [
+        {
+          "rps": 27701,
+          "loadavg": 3.72
+        },
+        {
+          "rps": 28028,
+          "loadavg": 3.66
+        }
+      ]
+    },
+    {
+      "servers": 4,
+      "aggregateRps": 69355,
+      "speedupVs1": 2.49,
+      "efficiency": 0.622,
+      "serverCpuMsPerReq": 0.06263058637529728,
+      "p50": 1.723,
+      "p99": 4.3455,
+      "p999": 6.152749999999999,
+      "peakRssMb": 397.45,
+      "errors": 0,
+      "reps": [
+        {
+          "rps": 73680,
+          "loadavg": 3.99
+        },
+        {
+          "rps": 65030,
+          "loadavg": 4.91
+        }
+      ]
+    },
+    {
+      "servers": 8,
+      "aggregateRps": 80915,
+      "speedupVs1": 2.9,
+      "efficiency": 0.363,
+      "serverCpuMsPerReq": 0.08021583277159491,
+      "p50": 2.5955,
+      "p99": 12.15275,
+      "p999": 21.798250000000003,
+      "peakRssMb": 657.8,
+      "errors": 0,
+      "reps": [
+        {
+          "rps": 76169,
+          "loadavg": 4.93
+        },
+        {
+          "rps": 85662,
+          "loadavg": 4.59
+        }
+      ]
+    },
+    {
+      "servers": 12,
+      "aggregateRps": 81865,
+      "speedupVs1": 2.94,
+      "efficiency": 0.245,
+      "serverCpuMsPerReq": 0.08381757875340318,
+      "p50": 2.78925,
+      "p99": 25.61175,
+      "p999": 46.7225,
+      "peakRssMb": 873.9,
+      "errors": 0,
+      "reps": [
+        {
+          "rps": 79445,
+          "loadavg": 5.5
+        },
+        {
+          "rps": 84285,
+          "loadavg": 5.44
+        }
+      ]
+    }
+  ]
+}

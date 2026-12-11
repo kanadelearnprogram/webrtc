@@ -15,6 +15,33 @@ export interface SignalDatabase {
 const ROOM_TTL_MS = 10 * 60_000
 const MAX_SIGNALS = 256
 const MAX_JSON_BYTES = 128 * 1024
+// Long-poll (optional GET ?wait=<ms>): the request is held while the inbox is unchanged,
+// re-running the same single-statement inbox query on a schedule. The schedule is front-loaded
+// because the handshake window is what the client is waiting on: 25 ms checks for the first
+// 750 ms of a hold, 100 ms up to 3 s, then 250 ms (bounded so one held request stays cheap).
+const WAIT_MAX_MS = 25_000
+const WAIT_FAST_MS = 25
+const WAIT_FAST_WINDOW_MS = 750
+const WAIT_MID_MS = 100
+const WAIT_MID_WINDOW_MS = 3_000
+const WAIT_SLOW_MS = 250
+
+function readWait(url: URL) {
+  const raw = url.searchParams.get('wait')
+  if (raw === null || !/^\d+$/.test(raw)) return 0
+  const ms = Number(raw)
+  return Number.isSafeInteger(ms) ? Math.min(ms, WAIT_MAX_MS) : 0
+}
+
+function checkDelay(heldMs: number) {
+  if (heldMs < WAIT_FAST_WINDOW_MS) return WAIT_FAST_MS
+  if (heldMs < WAIT_MID_WINDOW_MS) return WAIT_MID_MS
+  return WAIT_SLOW_MS
+}
+
+function sleep(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms))
+}
 const TOKEN = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/
 type RoomRow = { id: string; sender_hash: string; receiver_hash: string | null; closed: number }
 type InboxRow = { receiver_hash: string | null; closed: number; seq: number | null; payload: string | null }
@@ -113,7 +140,7 @@ export async function handleHttpSignal(request: Request, db: SignalDatabase): Pr
     // One round-trip: room authorization + inbox rows in a single statement. Recipient side is
     // derived in SQL from sender_hash, so no prior room SELECT is needed. Invalid cursors still
     // resolve the room first so the 404-vs-400 precedence of the original two-query path is kept.
-    const { results } = await db.prepare(`SELECT r.receiver_hash, r.closed, s.seq, s.payload
+    const readInbox = (queriedAt: number) => db.prepare(`SELECT r.receiver_hash, r.closed, s.seq, s.payload
       FROM webrtc_rooms r
       LEFT JOIN webrtc_signals s
         ON s.room_id = r.id
@@ -121,15 +148,41 @@ export async function handleHttpSignal(request: Request, db: SignalDatabase): Pr
         AND s.seq > ?
       WHERE r.code = ? AND r.expires_at > ? AND (r.sender_hash = ? OR r.receiver_hash = ?)
       ORDER BY s.seq LIMIT 32`)
-      .bind(hash, validCursor ? after : 0, code, now, hash, hash).all<InboxRow>()
+      .bind(hash, validCursor ? after : 0, code, queriedAt, hash, hash).all<InboxRow>()
+    const { results } = await readInbox(now)
     if (results.length === 0) return fail('room-not-found', 404)
     if (!validCursor) return fail('invalid-message', 400)
-    return json({
+    const inbox: SignalInbox = {
       paired: results[0].receiver_hash !== null,
       closed: results[0].closed === 1,
       messages: results.filter((row) => row.seq !== null)
         .map(({ seq, payload }) => ({ seq: seq as number, signal: JSON.parse(payload as string) as Relay })),
-    } satisfies SignalInbox)
+    }
+    const wait = readWait(url)
+    // Without wait (v1 clients) the response is produced exactly as before: one query, no hold.
+    if (wait === 0) return json(inbox)
+    // Long-poll: settle early on new messages, close, or (for the still-unpaired side) pairing.
+    // `paired=1` marks that this side already knows it is paired, so pairing must no longer
+    // short-circuit the hold (otherwise every immediate re-poll would return at once).
+    const pairedHint = url.searchParams.get('paired') === '1'
+    const settled = (value: SignalInbox) => value.messages.length > 0 || value.closed || (value.paired && !pairedHint)
+    const started = Date.now()
+    let current = inbox
+    while (!settled(current) && !request.signal.aborted) {
+      const held = Date.now() - started
+      if (held >= wait) break
+      await sleep(Math.min(checkDelay(held), wait - held))
+      if (request.signal.aborted) break
+      const next = await readInbox(Date.now())
+      if (next.results.length === 0) return fail('room-not-found', 404)
+      current = {
+        paired: next.results[0].receiver_hash !== null,
+        closed: next.results[0].closed === 1,
+        messages: next.results.filter((row) => row.seq !== null)
+          .map(({ seq, payload }) => ({ seq: seq as number, signal: JSON.parse(payload as string) as Relay })),
+      }
+    }
+    return json(current)
   }
 
   const room = await db.prepare(`SELECT id, sender_hash, receiver_hash, closed FROM webrtc_rooms

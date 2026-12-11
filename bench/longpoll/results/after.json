@@ -1,0 +1,111 @@
+{
+  "count": 3,
+  "labels": [
+    "after-rep1",
+    "after-rep2",
+    "after-rep3"
+  ],
+  "handshake.p50": 41.43,
+  "handshake.p90": 51.34,
+  "handshake.p99": 55.76,
+  "handshake.p999": 57.14,
+  "handshake.mean": 41.24,
+  "handshake.perSec": 24,
+  "client.pollsMedian": 5,
+  "client.requestsMedian": 7,
+  "server.requestsPerHandshake": 10.03,
+  "server.statementsPerHandshake": 92.33,
+  "server.waitsPerHandshake": 6.01,
+  "server.pollsPerHandshake": 6.02,
+  "server.heldPeak": 64,
+  "server.heldAvg": 57.75,
+  "server.cpuMsPerRequest": 0.4,
+  "server.cpuMsPerHandshake": 3.96,
+  "server.cpuPctOfOneCore": 9.5,
+  "server.peakRssMb": 88.28,
+  "server.abortedRequests": 388,
+  "gc.perSec": 4.6,
+  "errors": 0,
+  "handshakesTotal": 576,
+  "loadavg": [
+    5.31,
+    5.81,
+    4.46
+  ],
+  "perRep": [
+    {
+      "label": "after-rep1",
+      "p50": 41.43,
+      "p90": 52.71,
+      "p99": 58.63,
+      "p999": 63.37,
+      "n": 192,
+      "reqPerHs": 10.03,
+      "stmtPerHs": 91.97,
+      "cpuMsPerHs": 6.8536,
+      "err": 0
+    },
+    {
+      "label": "after-rep2",
+      "p50": 40.09,
+      "p90": 50.17,
+      "p99": 53.11,
+      "p999": 54.75,
+      "n": 192,
+      "reqPerHs": 10.03,
+      "stmtPerHs": 92.33,
+      "cpuMsPerHs": 2.9352,
+      "err": 0
+    },
+    {
+      "label": "after-rep3",
+      "p50": 41.82,
+      "p90": 51.34,
+      "p99": 55.76,
+      "p999": 57.14,
+      "n": 192,
+      "reqPerHs": 10,
+      "stmtPerHs": 92.33,
+      "cpuMsPerHs": 3.964,
+      "err": 0
+    }
+  ],
+  "rawReps": [
+    {
+      "label": "after-rep1",
+      "p50": 41.43,
+      "p90": 52.71,
+      "p99": 58.63,
+      "p999": 63.37,
+      "n": 192,
+      "reqPerHs": 10.03,
+      "stmtPerHs": 91.97,
+      "cpuMsPerHs": 6.8536,
+      "err": 0
+    },
+    {
+      "label": "after-rep2",
+      "p50": 40.09,
+      "p90": 50.17,
+      "p99": 53.11,
+      "p999": 54.75,
+      "n": 192,
+      "reqPerHs": 10.03,
+      "stmtPerHs": 92.33,
+      "cpuMsPerHs": 2.9352,
+      "err": 0
+    },
+    {
+      "label": "after-rep3",
+      "p50": 41.82,
+      "p90": 51.34,
+      "p99": 55.76,
+      "p999": 57.14,
+      "n": 192,
+      "reqPerHs": 10,
+      "stmtPerHs": 92.33,
+      "cpuMsPerHs": 3.964,
+      "err": 0
+    }
+  ]
+}

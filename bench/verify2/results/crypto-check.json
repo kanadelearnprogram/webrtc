@@ -1,0 +1,136 @@
+{
+  "startedAt": "2026-12-11T02:33:52.572Z",
+  "node": "v26.10.0",
+  "sections": {
+    "native": [
+      {
+        "scenario": "native-digest",
+        "sizeMiB": 1,
+        "mbps": 2248.034655702252,
+        "cpuMsPerMiB": 0.444833
+      },
+      {
+        "scenario": "native-digest",
+        "sizeMiB": 4,
+        "mbps": 2615.447486718431,
+        "cpuMsPerMiB": 0.38234375
+      },
+      {
+        "scenario": "native-digest",
+        "sizeMiB": 8,
+        "mbps": 1917.335057656662,
+        "cpuMsPerMiB": 0.52155725
+      }
+    ],
+    "hashFile": [
+      {
+        "scenario": "file-4MiB-native",
+        "sizeMiB": 1,
+        "mbps": 791.0090744561022,
+        "cpuMsPerMiB": 1.264208,
+        "digest": "9ed3b916b5b6b1dbe61b8844c8130657b9bc4f7ff80a07c7835989c911ad430a",
+        "peakHeapGrowth": 14936,
+        "arrayBuffersDelta": 2097152,
+        "rate": 791.0090744561022
+      },
+      {
+        "scenario": "file-8MiB-native",
+        "sizeMiB": 1,
+        "mbps": 1430.3593777936708,
+        "cpuMsPerMiB": 0.699125,
+        "digest": "9ed3b916b5b6b1dbe61b8844c8130657b9bc4f7ff80a07c7835989c911ad430a",
+        "peakHeapGrowth": 8736,
+        "arrayBuffersDelta": 2097152,
+        "rate": 1430.3593777936708
+      }
+    ],
+    "incremental": [
+      {
+        "scenario": "file-64MiB-noble-incremental",
+        "sizeMiB": 1,
+        "mbps": 1048.264179345422,
+        "cpuMsPerMiB": 0.953958,
+        "digest": "9ed3b916b5b6b1dbe61b8844c8130657b9bc4f7ff80a07c7835989c911ad430a",
+        "peakHeapGrowth": 8736,
+        "arrayBuffersDelta": 2097152,
+        "rate": 1048.264179345422
+      },
+      {
+        "note": "baseline mem before 64MiB incremental",
+        "rss": 79236168,
+        "heapUsed": 8056136,
+        "external": 30621944
+      }
+    ],
+    "receivedHash": {
+      "smallCap8MiB": {
+        "allocBytes": 8388608,
+        "ms": 5.603041,
+        "heapDelta": 21064,
+        "arrayBuffersDelta": 9437184
+      },
+      "large64MiBIncremental": {
+        "ms": 402.10125,
+        "heapDelta": -684608,
+        "arrayBuffersDelta": 10485724
+      }
+    },
+    "worker": [
+      {
+        "mode": "copy-64x1MiB",
+        "totalMiB": 64,
+        "ms": 89.216708,
+        "mbps": 717.3544219990722,
+        "peakHeapGrowth": -121840,
+        "arrayBuffersDelta": -1048576,
+        "maxRSSDelta": 78938112
+      },
+      {
+        "mode": "transfer-64x1MiB",
+        "totalMiB": 64,
+        "ms": 54.70325,
+        "mbps": 1169.948769040231,
+        "peakHeapGrowth": 91376,
+        "arrayBuffersDelta": 67108864,
+        "maxRSSDelta": 8224768
+      }
+    ],
+    "final": {
+      "rss": 214618960,
+      "heapTotal": 11681792,
+      "heapUsed": 7714480,
+      "external": 35864148,
+      "arrayBuffers": 35798867,
+      "maxRSS": 253657088
+    },
+    "current": {
+      "digestEquality": {
+        "hashFile9MiB": {
+          "equal": true,
+          "baseline": "9ed3b916b5b6b1dbe61b8844c8130657b9bc4f7ff80a07c7835989c911ad430a",
+          "current": "9ed3b916b5b6b1dbe61b8844c8130657b9bc4f7ff80a07c7835989c911ad430a",
+          "currentMBps": 869.5056541537397
+        }
+      },
+      "throughput": {
+        "hashFile64MiB": {
+          "baselineMBps": 85456.8,
+          "currentMBps": 103910.3,
+          "speedup": 1.22,
+          "digestEqual": true
+        }
+      },
+      "receive": {
+        "digestEqual": true,
+        "small8MiBEqual": {
+          "equal": true,
+          "value": "err:文件 SHA-256 校验失败，未提交文件"
+        }
+      },
+      "cpuMsPerMiB": {
+        "baseline": 0.012,
+        "current": 0.01
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+ "label": "baseline-rep1",
+ "handshake": {
+  "count": 96,
+  "mean": 1149.33,
+  "p50": 1136.99,
+  "p90": 1270.46,
+  "p99": 1294.46,
+  "p999": 1294.46,
+  "min": 1008.32,
+  "max": 1294.46,
+  "perSec": 12.02
+ },
+ "client": {
+  "pollsMedian": 5,
+  "pollsP99": 5,
+  "postsMedian": 2,
+  "requestsMedian": 7
+ },
+ "server": {
+  "requestsPerHandshake": 13.45,
+  "statementsPerHandshake": 16.78,
+  "pollsPerHandshake": 8.84,
+  "waitsPerHandshake": 0,
+  "heldPeak": 0,
+  "heldAvg": 0,
+  "cpuMsPerRequest": 0.2665,
+  "cpuMsPerHandshake": 3.5842,
+  "cpuPct": 4.3,
+  "peakRssMb": 54.6,
+  "waitRequests": 0,
+  "abortedRequests": 0
+ },
+ "errors": 0,
+ "gc": {
+  "events": 26,
+  "scavenge": 26,
+  "markCompact": 0,
+  "totalPauseMs": 12.1,
+  "maxPauseMs": 0.78,
+  "perSec": 3.3
+ }
+}
+WROTE bench/longpoll/results/raw/baseline-rep1.json

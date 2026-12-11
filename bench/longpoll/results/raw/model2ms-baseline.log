@@ -1,0 +1,44 @@
+{
+ "label": "model2ms-baseline",
+ "handshake": {
+  "count": 96,
+  "mean": 1169.01,
+  "p50": 1161.22,
+  "p90": 1298.95,
+  "p99": 1326.81,
+  "p999": 1326.81,
+  "min": 1017.73,
+  "max": 1326.81,
+  "perSec": 12
+ },
+ "client": {
+  "pollsMedian": 5,
+  "pollsP99": 5,
+  "postsMedian": 2,
+  "requestsMedian": 7
+ },
+ "server": {
+  "requestsPerHandshake": 13.15,
+  "statementsPerHandshake": 16.48,
+  "pollsPerHandshake": 8.68,
+  "waitsPerHandshake": 0,
+  "heldPeak": 0,
+  "heldAvg": 0,
+  "cpuMsPerRequest": 0.3866,
+  "cpuMsPerHandshake": 5.0817,
+  "cpuPct": 6.1,
+  "peakRssMb": 51.38,
+  "waitRequests": 0,
+  "abortedRequests": 0
+ },
+ "errors": 0,
+ "gc": {
+  "events": 26,
+  "scavenge": 26,
+  "markCompact": 0,
+  "totalPauseMs": 15.7,
+  "maxPauseMs": 1.4,
+  "perSec": 3.2
+ }
+}
+WROTE bench/longpoll/results/raw/model2ms-baseline.json

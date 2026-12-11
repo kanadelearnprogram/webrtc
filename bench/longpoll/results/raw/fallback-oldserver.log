@@ -1,0 +1,44 @@
+{
+ "label": "fallback-oldserver",
+ "handshake": {
+  "count": 96,
+  "mean": 1158.65,
+  "p50": 1161.68,
+  "p90": 1277.07,
+  "p99": 1302.11,
+  "p999": 1302.11,
+  "min": 1005.86,
+  "max": 1302.11,
+  "perSec": 11.98
+ },
+ "client": {
+  "pollsMedian": 6,
+  "pollsP99": 6,
+  "postsMedian": 2,
+  "requestsMedian": 8
+ },
+ "server": {
+  "requestsPerHandshake": 14.72,
+  "statementsPerHandshake": 18.05,
+  "pollsPerHandshake": 10.1,
+  "waitsPerHandshake": 3.89,
+  "heldPeak": 3,
+  "heldAvg": 0.03,
+  "cpuMsPerRequest": 0.4638,
+  "cpuMsPerHandshake": 6.8262,
+  "cpuPct": 8.2,
+  "peakRssMb": 55.02,
+  "waitRequests": 373,
+  "abortedRequests": 0
+ },
+ "errors": 0,
+ "gc": {
+  "events": 28,
+  "scavenge": 28,
+  "markCompact": 0,
+  "totalPauseMs": 19,
+  "maxPauseMs": 1.34,
+  "perSec": 3.5
+ }
+}
+WROTE bench/longpoll/results/raw/fallback-oldserver.json

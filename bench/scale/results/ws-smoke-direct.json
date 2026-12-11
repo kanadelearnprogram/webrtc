@@ -1,0 +1,90 @@
+{
+  "scenario": {
+    "name": "smoke-direct",
+    "workers": 1,
+    "mode": "direct",
+    "bundle": "current",
+    "loadgens": 1,
+    "pairs": 8,
+    "window": 4,
+    "warmupMs": 800,
+    "measureMs": 1500
+  },
+  "conditions": {
+    "node": "v26.10.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpus": 12,
+    "totalMemGB": 16
+  },
+  "startedAt": "2026-12-11T02:30:48.898Z",
+  "endedAt": "2026-12-11T02:30:52.445Z",
+  "measurements": {
+    "bucketMs": 0.1,
+    "percentileNote": "aggregate percentiles from merged 0.1ms client-side RTT histograms across loadgens; bucket resolution 0.1ms"
+  },
+  "reps": [
+    {
+      "throughput": 177890.11150622714,
+      "msgs": 266840,
+      "wallMs": 1500.027167,
+      "rtt": {
+        "p50": 0.3,
+        "p90": 0.4,
+        "p99": 0.6,
+        "p999": 0.8
+      },
+      "serverCpuMs": 2001.818,
+      "workerCpuMs": 2001.818,
+      "routerCpuMs": 0,
+      "cpuPerMsgUs": 7.501941238195173,
+      "workerCpuPerMsgUs": 7.501941238195173,
+      "routerCpuPerMsgUs": 0,
+      "loadCpuMs": 1228.28,
+      "loadCpuPerMsgUs": 4.603058012292011,
+      "serverCpuPct": 133.5,
+      "loadCpuPct": 81.9,
+      "peakRssMb": 39,
+      "gcEvents": 0,
+      "gcPauseMs": 0,
+      "errors": 0,
+      "workers": [
+        {
+          "shard": 0,
+          "cpuMs": 2001.818,
+          "peakRssMb": 38.972801208496094,
+          "connections": 16,
+          "rooms": 0,
+          "gcEvents": 0,
+          "gcPauseMs": 0
+        }
+      ],
+      "router": null,
+      "rep": 0,
+      "loadavgBefore": [
+        2.22,
+        2.25,
+        1.71
+      ],
+      "loadgenErrors": []
+    }
+  ],
+  "median": {
+    "throughput": 177890.11150622714,
+    "cpuPerMsgUs": 7.501941238195173,
+    "workerCpuPerMsgUs": 7.501941238195173,
+    "routerCpuPerMsgUs": 0,
+    "loadCpuPerMsgUs": 4.603058012292011,
+    "p50": 0.3,
+    "p90": 0.4,
+    "p99": 0.6,
+    "p999": 0.8,
+    "serverCpuPct": 133.5,
+    "loadCpuPct": 81.9,
+    "peakRssMb": 39,
+    "gcEvents": 0,
+    "gcPauseMs": 0,
+    "errors": 0,
+    "perWorkerThroughput": 177890.11150622714
+  }
+}

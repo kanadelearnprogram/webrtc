@@ -1,0 +1,392 @@
+{
+  "startedAt": "2026-12-11T02:30:18.704Z",
+  "node": "v26.10.0",
+  "pollMs": 700,
+  "load": [
+    2.5048828125,
+    2.29296875,
+    1.70654296875
+  ],
+  "baseline": {
+    "label": "baseline",
+    "clients": 120,
+    "waves": 4,
+    "ok": 480,
+    "errors": 0,
+    "timeouts": 0,
+    "p50": 746.0425419956446,
+    "p90": 766.9875830039382,
+    "p99": 774.3527499958873,
+    "p999": 775.890209004283,
+    "min": 719.5124170035124,
+    "max": 775.890209004283,
+    "requestsMedian": 8,
+    "requestsP99": 8,
+    "stmtsMedian": 11,
+    "stmtsPerHandshakeP99": 11,
+    "model2ms": {
+      "p50": 768.0425419956446,
+      "p99": 796.3527499958873
+    },
+    "rawSample": [
+      {
+        "wave": 0,
+        "timelineMs": 733.501665994525,
+        "requests": 8,
+        "stmts": 11,
+        "pairedAfterMs": 10.284415997564793,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 729.3163330033422,
+        "requests": 8,
+        "stmts": 11,
+        "pairedAfterMs": 9.45320799946785,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 758.3037080019712,
+        "requests": 8,
+        "stmts": 11,
+        "pairedAfterMs": 9.406833000481129,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 756.0729999989271,
+        "requests": 8,
+        "stmts": 11,
+        "pairedAfterMs": 9.37474999576807,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 720.5767080038786,
+        "requests": 8,
+        "stmts": 11,
+        "pairedAfterMs": 9.342124998569489,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 735.9237089976668,
+        "requests": 8,
+        "stmts": 11,
+        "pairedAfterMs": 9.308666996657848,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 741.034082993865,
+        "requests": 8,
+        "stmts": 11,
+        "pairedAfterMs": 9.278124995529652,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 741.0607500001788,
+        "requests": 8,
+        "stmts": 11,
+        "pairedAfterMs": 9.258334003388882,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 760.311082996428,
+        "requests": 8,
+        "stmts": 11,
+        "pairedAfterMs": 9.253124997019768,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 749.3063339963555,
+        "requests": 8,
+        "stmts": 11,
+        "pairedAfterMs": 9.214208997786045,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 749.2668329998851,
+        "requests": 8,
+        "stmts": 11,
+        "pairedAfterMs": 9.164750002324581,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 736.1121250018477,
+        "requests": 8,
+        "stmts": 11,
+        "pairedAfterMs": 9.149750001728535,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 725.6829999983311,
+        "requests": 8,
+        "stmts": 11,
+        "pairedAfterMs": 9.13816600292921,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 735.6003330051899,
+        "requests": 8,
+        "stmts": 11,
+        "pairedAfterMs": 9.139083005487919,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 739.8773749992251,
+        "requests": 8,
+        "stmts": 11,
+        "pairedAfterMs": 9.144124999642372,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 732.1323330029845,
+        "requests": 8,
+        "stmts": 11,
+        "pairedAfterMs": 9.149083003401756,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 757.4778330028057,
+        "requests": 8,
+        "stmts": 11,
+        "pairedAfterMs": 9.172749996185303,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 760.1712919995189,
+        "requests": 8,
+        "stmts": 11,
+        "pairedAfterMs": 9.176957994699478,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 731.9047079980373,
+        "requests": 8,
+        "stmts": 11,
+        "pairedAfterMs": 9.164457999169827,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 732.1683750003576,
+        "requests": 8,
+        "stmts": 11,
+        "pairedAfterMs": 9.165666997432709,
+        "answerType": "answer"
+      }
+    ]
+  },
+  "current": {
+    "label": "current",
+    "clients": 120,
+    "waves": 4,
+    "ok": 480,
+    "errors": 0,
+    "timeouts": 0,
+    "p50": 39.60266699641943,
+    "p90": 59.194582998752594,
+    "p99": 60.34737500548363,
+    "p999": 60.46487499773502,
+    "min": 35.36687500029802,
+    "max": 60.46487499773502,
+    "requestsMedian": 7,
+    "requestsP99": 7,
+    "stmtsMedian": 11,
+    "stmtsPerHandshakeP99": 11,
+    "model2ms": {
+      "p50": 61.60266699641943,
+      "p99": 82.34737500548363
+    },
+    "rawSample": [
+      {
+        "wave": 0,
+        "timelineMs": 54.358582995831966,
+        "requests": 7,
+        "stmts": 11,
+        "pairedAfterMs": 21.130750000476837,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 53.94537499547005,
+        "requests": 7,
+        "stmts": 11,
+        "pairedAfterMs": 20.89800000190735,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 53.87883299589157,
+        "requests": 7,
+        "stmts": 11,
+        "pairedAfterMs": 20.86149999499321,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 53.82045800238848,
+        "requests": 7,
+        "stmts": 11,
+        "pairedAfterMs": 20.820292003452778,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 53.78037499636412,
+        "requests": 7,
+        "stmts": 11,
+        "pairedAfterMs": 20.793624997138977,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 53.76416700333357,
+        "requests": 7,
+        "stmts": 11,
+        "pairedAfterMs": 20.791166998445988,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 53.72912500053644,
+        "requests": 7,
+        "stmts": 11,
+        "pairedAfterMs": 20.770500004291534,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 53.71583300083876,
+        "requests": 7,
+        "stmts": 11,
+        "pairedAfterMs": 20.77812499552965,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 53.710041999816895,
+        "requests": 7,
+        "stmts": 11,
+        "pairedAfterMs": 20.788333997130394,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 53.69933299720287,
+        "requests": 7,
+        "stmts": 11,
+        "pairedAfterMs": 20.79966599494219,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 53.69274999946356,
+        "requests": 7,
+        "stmts": 11,
+        "pairedAfterMs": 20.809666998684406,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 53.6875,
+        "requests": 7,
+        "stmts": 11,
+        "pairedAfterMs": 20.820417001843452,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 53.68195900321007,
+        "requests": 7,
+        "stmts": 11,
+        "pairedAfterMs": 20.83254200220108,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 53.67774999886751,
+        "requests": 7,
+        "stmts": 11,
+        "pairedAfterMs": 20.848707996308804,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 55.14870800077915,
+        "requests": 7,
+        "stmts": 11,
+        "pairedAfterMs": 20.86820799857378,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 55.14666699618101,
+        "requests": 7,
+        "stmts": 11,
+        "pairedAfterMs": 20.881834000349045,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 55.14224999397993,
+        "requests": 7,
+        "stmts": 11,
+        "pairedAfterMs": 20.89316699653864,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 55.13270800560713,
+        "requests": 7,
+        "stmts": 11,
+        "pairedAfterMs": 20.89708299934864,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 55.12858299911022,
+        "requests": 7,
+        "stmts": 11,
+        "pairedAfterMs": 20.912082999944687,
+        "answerType": "answer"
+      },
+      {
+        "wave": 0,
+        "timelineMs": 55.11937499791384,
+        "requests": 7,
+        "stmts": 11,
+        "pairedAfterMs": 20.918834000825882,
+        "answerType": "answer"
+      }
+    ]
+  },
+  "delta": {
+    "p50": -94.6916342209543,
+    "p90": -92.2821980028784,
+    "p99": -92.206733300062,
+    "requests": -12.5,
+    "stmts": 0,
+    "model2msP50": -91.97926369594657,
+    "model2msP99": -89.65943484141809
+  },
+  "loadAfter": [
+    2.54443359375,
+    2.3046875,
+    1.7138671875
+  ]
+}

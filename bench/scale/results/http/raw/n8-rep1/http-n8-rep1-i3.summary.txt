@@ -1,0 +1,5 @@
+### http-n8-rep1-i3 (2026-12-11T02:42:36.498Z)
+- ops=85143 rps=10614.8 err=0 cpuMs/req=0.0816 peakRSS=92.21MB gc=670 (56.47ms/s)
+- overall p50=2.666 p90=5.519 p99=10.238 p999=14.069
+- per-endpoint: create n=3215 p50=2.812 p99=10.7 | join n=4129 p50=2.68 p99=10.348 | poll n=71209 p50=2.654 p99=10.174 | relay n=22404 p50=2.684 p99=10.266 | leave n=1008 p50=2.62 p99=10.803
+- sql: 108273 execs 1.272/req, exec 0.0101ms/req, rtt 864.493ms

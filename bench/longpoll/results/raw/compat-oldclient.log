@@ -1,0 +1,44 @@
+{
+ "label": "compat-oldclient",
+ "handshake": {
+  "count": 96,
+  "mean": 1162.18,
+  "p50": 1173.04,
+  "p90": 1275.83,
+  "p99": 1306.88,
+  "p999": 1306.88,
+  "min": 1009.07,
+  "max": 1306.88,
+  "perSec": 11.99
+ },
+ "client": {
+  "pollsMedian": 5,
+  "pollsP99": 5,
+  "postsMedian": 2,
+  "requestsMedian": 7
+ },
+ "server": {
+  "requestsPerHandshake": 13.39,
+  "statementsPerHandshake": 16.72,
+  "pollsPerHandshake": 8.82,
+  "waitsPerHandshake": 0,
+  "heldPeak": 0,
+  "heldAvg": 0,
+  "cpuMsPerRequest": 0.5195,
+  "cpuMsPerHandshake": 6.954,
+  "cpuPct": 8.3,
+  "peakRssMb": 54.13,
+  "waitRequests": 0,
+  "abortedRequests": 0
+ },
+ "errors": 0,
+ "gc": {
+  "events": 27,
+  "scavenge": 27,
+  "markCompact": 0,
+  "totalPauseMs": 20.7,
+  "maxPauseMs": 1.67,
+  "perSec": 3.4
+ }
+}
+WROTE bench/longpoll/results/raw/compat-oldclient.json

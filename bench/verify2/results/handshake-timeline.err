@@ -1,0 +1,8 @@
+baseline wave 0 ok 120 errors 0 timeouts 0 wallMs 769
+baseline wave 1 ok 120 errors 0 timeouts 0 wallMs 775
+baseline wave 2 ok 120 errors 0 timeouts 0 wallMs 778
+baseline wave 3 ok 120 errors 0 timeouts 0 wallMs 780
+current wave 0 ok 120 errors 0 timeouts 0 wallMs 65
+current wave 1 ok 120 errors 0 timeouts 0 wallMs 47
+current wave 2 ok 120 errors 0 timeouts 0 wallMs 41
+current wave 3 ok 120 errors 0 timeouts 0 wallMs 40

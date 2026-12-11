@@ -28,6 +28,9 @@ export function describeError(error: unknown): string {
 export function openWebSocketSignaling(code: string | undefined, signal: AbortSignal, events: SignalEvents): Signaling {
   const url = new URL('/signal', location.href)
   url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:'
+  // Sharded deployments route joiners to the worker that owns the room. The parameter is
+  // harmless for single-process servers (they accept '/signal?room=...') and omitted for create.
+  if (code) url.searchParams.set('room', code)
   const socket = new WebSocket(url)
   socket.addEventListener('open', () => {
     socket.send(JSON.stringify(code ? { type: 'join', code } : { type: 'create' }))
@@ -60,12 +63,16 @@ export function openHttpSignaling(code: string | undefined, signal: AbortSignal,
   let cursor = 0
   let outgoing = Promise.resolve()
 
-  async function request<T>(path: string, method: 'POST' | 'GET', operation: AbortSignal, message?: Relay): Promise<T> {
+  const PULL_INTERVAL_MS = 700
+  const LONG_POLL_WAIT_MS = 10_000
+  let longPoll = true
+
+  async function request<T>(path: string, method: 'POST' | 'GET', operation: AbortSignal, message?: Relay, timeoutMs = 8000): Promise<T> {
     const headers = new Headers()
     if (method === 'POST') headers.set('Content-Type', 'application/json')
     if (member) headers.set(ROOM_TOKEN_HEADER, member.token)
     const response = await fetch(path, {
-      method, headers, signal: AbortSignal.any([operation, AbortSignal.timeout(8000)]),
+      method, headers, signal: AbortSignal.any([operation, AbortSignal.timeout(timeoutMs)]),
       body: message ? JSON.stringify(message) : undefined,
       cache: 'no-store',
     })
@@ -88,13 +95,30 @@ export function openHttpSignaling(code: string | undefined, signal: AbortSignal,
   async function poll() {
     if (pollSignal.aborted) return
     try {
-      const inbox = await request<SignalInbox>(roomPath() + '/signals?after=' + cursor, 'GET', pollSignal)
+      // Fast negotiation: hold the inbox request open (`wait`) and re-poll immediately, so
+      // create->paired->offer->answer is no longer quantized by the 700 ms polling cadence.
+      let path = roomPath() + '/signals?after=' + cursor
+      let wait = 0
+      if (longPoll) {
+        wait = LONG_POLL_WAIT_MS
+        path += '&wait=' + wait
+        if (paired) path += '&paired=1'
+      }
+      const requestedAt = performance.now()
+      const inbox = await request<SignalInbox>(path, 'GET', pollSignal, undefined, wait ? wait + 8000 : 8000)
+      const elapsed = performance.now() - requestedAt
       if (pollSignal.aborted) return
+      const pairing = inbox.paired && !paired
+      // A wait-aware server answers an unchanged inbox after ~wait ms. An empty unchanged inbox
+      // returned much sooner means the server ignored `wait` (older deployment): fall back to the
+      // v1 700 ms cadence, still correct, just slower.
+      if (longPoll && !inbox.closed && inbox.messages.length === 0 && !pairing
+        && elapsed < Math.min(2_000, wait / 2)) longPoll = false
       if (inbox.closed) {
         await events.message({ type: 'peer-disconnected' })
         return
       }
-      if (inbox.paired && !paired) {
+      if (pairing) {
         paired = true
         await events.message({ type: 'paired' })
       }
@@ -103,7 +127,8 @@ export function openHttpSignaling(code: string | undefined, signal: AbortSignal,
         await events.message(relay)
         cursor = seq
       }
-      if (!pollSignal.aborted) timer = setTimeout(() => void poll(), inbox.messages.length === 32 ? 0 : 700)
+      if (!pollSignal.aborted) timer = setTimeout(() => { timer = undefined; void poll() },
+        longPoll ? 0 : inbox.messages.length === 32 ? 0 : PULL_INTERVAL_MS)
     } catch (error) {
       if (!pollSignal.aborted) failed(error)
     }
