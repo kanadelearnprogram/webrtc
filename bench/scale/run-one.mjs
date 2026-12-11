@@ -13,6 +13,7 @@ const ROOT = resolve(here, '..', '..')
 const RESULTS = join(here, 'results')
 const arg = (name, fallback) => { const i = process.argv.indexOf('--' + name); return i >= 0 && process.argv[i + 1] !== undefined ? process.argv[i + 1] : fallback }
 const WORKERS = Number(arg('workers', '1'))
+const ROUTERS = Number(arg('routers', '1'))
 const MODE = arg('mode', 'direct')
 const BUNDLE = arg('bundle', 'current')
 const REPS = Number(arg('reps', '3'))
@@ -147,7 +148,7 @@ async function startInfra() {
   const routerGc = { events: 0, pauseMs: 0 }
   const routerGcAtReset = { events: 0, pauseMs: 0 }
   let readyInfo = null
-  const child = spawnChild(CLUSTER, ['--workers', String(WORKERS), '--port', '0'], {
+  const child = spawnChild(CLUSTER, ['--workers', String(WORKERS), '--routers', String(ROUTERS), '--port', '0'], {
     env: { CLUSTER_WORKER_MODULE: BUNDLES[BUNDLE] },
     execArgv: ['--trace-gc'],
     onStdout: (line) => {
@@ -162,6 +163,7 @@ async function startInfra() {
     kind: 'router',
     ports: readyInfo.workers.map((w) => w.port),
     routerPort: readyInfo.routerPort,
+    transport: readyInfo.transport || null,
     child,
     async reset() {
       await child.send({ type: 'cpu-reset' })
@@ -170,12 +172,25 @@ async function startInfra() {
     },
     async report() {
       const report = await child.send({ type: 'cpu-report' })
+      const distributorGcEvents = routerGc.events - routerGcAtReset.events
+      const distributorGcPauseMs = +(routerGc.pauseMs - routerGcAtReset.pauseMs).toFixed(2)
       return {
+        transport: report.transport || readyInfo.transport || null,
         router: {
-          ...report.router,
-          gcEvents: routerGc.events - routerGcAtReset.events,
-          gcPauseMs: +(routerGc.pauseMs - routerGcAtReset.pauseMs).toFixed(2),
+          count: report.router ? report.router.count || 0 : 0,
+          cpuMs: report.router ? report.router.cpuMs || 0 : 0,
+          peakRssMb: report.router ? report.router.peakRssMb || 0 : 0,
+          gcEvents: report.router ? report.router.gcEvents || 0 : 0,
+          gcPauseMs: report.router ? report.router.gcPauseMs || 0 : 0,
+          piped: report.router ? report.router.piped || 0 : 0,
+          routed: report.router ? report.router.routed || null : null,
         },
+        distributor: {
+          ...(report.distributor || {}),
+          gcEvents: distributorGcEvents,
+          gcPauseMs: distributorGcPauseMs,
+        },
+        routers: report.routers || [],
         workers: report.workers,
       }
     },
@@ -206,7 +221,11 @@ function startLoadgen(index, target, roomQuery, label) {
     onMessage: (m) => { if (m && m.type === 'setup-done') resolveSetup(m) },
     onStdout: (line) => { const m = /^RESULT (.*)$/.exec(line); if (m) resolveResult(JSON.parse(m[1])) },
   })
-  child.proc.once('exit', (code) => resolveResult({ error: 'loadgen-exit-' + code, stderr: child.stderrTail() }))
+  child.proc.once('exit', (code) => {
+    const failure = { error: 'loadgen-exit-' + code, stderr: child.stderrTail() }
+    resolveSetup(failure)
+    resolveResult(failure)
+  })
   return { index, child, setupDone, result }
 }
 
@@ -236,11 +255,18 @@ function aggregateRep(loadgenResults, serverReport, wallMs) {
   const hist = ok.length ? mergeHistograms(ok) : null
   const workerCpuMs = serverReport.workers.reduce((sum, w) => sum + (w.cpuMs || 0), 0)
   const routerCpuMs = serverReport.router ? serverReport.router.cpuMs : 0
-  const serverCpuMs = workerCpuMs + routerCpuMs
+  const distributorCpuMs = serverReport.distributor ? serverReport.distributor.cpuMs || 0 : 0
+  const serverCpuMs = workerCpuMs + routerCpuMs + distributorCpuMs
   const loadCpuMs = ok.reduce((sum, r) => sum + r.saturation.loadCpuMs, 0)
-  const peakRssMb = serverReport.workers.reduce((sum, w) => sum + (w.peakRssMb || 0), 0) + (serverReport.router ? serverReport.router.peakRssMb : 0)
-  const gcEvents = serverReport.workers.reduce((sum, w) => sum + (w.gcEvents || 0), 0) + (serverReport.router ? serverReport.router.gcEvents || 0 : 0)
-  const gcPauseMs = serverReport.workers.reduce((sum, w) => sum + (w.gcPauseMs || 0), 0) + (serverReport.router ? serverReport.router.gcPauseMs || 0 : 0)
+  const peakRssMb = serverReport.workers.reduce((sum, w) => sum + (w.peakRssMb || 0), 0)
+    + (serverReport.router ? serverReport.router.peakRssMb : 0)
+    + (serverReport.distributor ? serverReport.distributor.peakRssMb || 0 : 0)
+  const gcEvents = serverReport.workers.reduce((sum, w) => sum + (w.gcEvents || 0), 0)
+    + (serverReport.router ? serverReport.router.gcEvents || 0 : 0)
+    + (serverReport.distributor ? serverReport.distributor.gcEvents || 0 : 0)
+  const gcPauseMs = serverReport.workers.reduce((sum, w) => sum + (w.gcPauseMs || 0), 0)
+    + (serverReport.router ? serverReport.router.gcPauseMs || 0 : 0)
+    + (serverReport.distributor ? serverReport.distributor.gcPauseMs || 0 : 0)
   return {
     throughput: totalMsgs / (totalWallMs / 1000),
     msgs: totalMsgs,
@@ -249,10 +275,20 @@ function aggregateRep(loadgenResults, serverReport, wallMs) {
       p50: percentileFromHist(hist, 0.5), p90: percentileFromHist(hist, 0.9),
       p99: percentileFromHist(hist, 0.99), p999: percentileFromHist(hist, 0.999),
     } : null,
-    serverCpuMs, workerCpuMs, routerCpuMs,
+    serverCpuMs, workerCpuMs, routerCpuMs, distributorCpuMs,
     cpuPerMsgUs: totalMsgs ? (serverCpuMs / totalMsgs) * 1000 : null,
     workerCpuPerMsgUs: totalMsgs ? (workerCpuMs / totalMsgs) * 1000 : null,
     routerCpuPerMsgUs: totalMsgs ? (routerCpuMs / totalMsgs) * 1000 : null,
+    distributorCpuPerMsgUs: totalMsgs ? (distributorCpuMs / totalMsgs) * 1000 : null,
+    routerCount: serverReport.router ? serverReport.router.count || 0 : 0,
+    transport: serverReport.transport || null,
+    routerRouted: serverReport.router ? serverReport.router.routed || null : null,
+    distributor: serverReport.distributor ? {
+      connections: serverReport.distributor.connections || 0,
+      dispatched: serverReport.distributor.dispatched || 0,
+      dropped: serverReport.distributor.dropped || 0,
+      peakRssMb: serverReport.distributor.peakRssMb || 0,
+    } : null,
     loadCpuMs, loadCpuPerMsgUs: totalMsgs ? (loadCpuMs / totalMsgs) * 1000 : null,
     serverCpuPct: +(serverCpuMs / totalWallMs * 100).toFixed(1),
     loadCpuPct: +(loadCpuMs / totalWallMs * 100).toFixed(1),
@@ -272,7 +308,7 @@ const median = (values) => {
 }
 
 mkdirSync(RESULTS, { recursive: true })
-const scenario = { name: NAME, workers: WORKERS, mode: MODE, bundle: BUNDLE, loadgens: WORKERS, pairs: PAIRS, window: WINDOW, warmupMs: WARMUP_MS, measureMs: MEASURE_MS }
+const scenario = { name: NAME, workers: WORKERS, routers: MODE === 'router' ? ROUTERS : 0, mode: MODE, bundle: BUNDLE, loadgens: WORKERS, pairs: PAIRS, window: WINDOW, warmupMs: WARMUP_MS, measureMs: MEASURE_MS }
 const startedAt = new Date().toISOString()
 const reps = []
 console.log('[run-one] ' + JSON.stringify(scenario))
@@ -285,7 +321,9 @@ for (let rep = 0; rep < REPS; rep++) {
       const target = MODE === 'direct' ? 'ws://127.0.0.1:' + infra.ports[i] : 'ws://127.0.0.1:' + infra.routerPort
       loadgens.push(startLoadgen(i, target, MODE === 'router', NAME + '-rep' + rep + '-lg' + i))
     }
-    await Promise.all(loadgens.map((l) => l.setupDone))
+    const setups = await Promise.all(loadgens.map((l) => l.setupDone))
+    const setupFailure = setups.find((setup) => setup && setup.error)
+    if (setupFailure) throw new Error('loadgen setup failed: ' + JSON.stringify(setupFailure))
     await infra.reset()
     for (const loadgen of loadgens) loadgen.child.send({ type: 'go' })
     await sleep(WARMUP_MS + MEASURE_MS + 800)
@@ -308,6 +346,9 @@ const medianRep = {
   cpuPerMsgUs: median(reps.map((r) => r.cpuPerMsgUs)),
   workerCpuPerMsgUs: median(reps.map((r) => r.workerCpuPerMsgUs)),
   routerCpuPerMsgUs: median(reps.map((r) => r.routerCpuPerMsgUs)),
+  distributorCpuPerMsgUs: median(reps.map((r) => r.distributorCpuPerMsgUs)),
+  routerCount: reps.length ? reps[0].routerCount : 0,
+  transport: reps.length ? reps[0].transport : null,
   loadCpuPerMsgUs: median(reps.map((r) => r.loadCpuPerMsgUs)),
   p50: median(reps.map((r) => r.rtt && r.rtt.p50)),
   p90: median(reps.map((r) => r.rtt && r.rtt.p90)),
