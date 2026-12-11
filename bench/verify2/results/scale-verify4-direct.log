@@ -1,0 +1,3 @@
+[run-one] {"name":"verify4-direct","workers":4,"mode":"direct","bundle":"current","loadgens":4,"pairs":64,"window":8,"warmupMs":2000,"measureMs":8000}
+[run-one] rep 0 throughput=53689 msg/s cpu/msg=18.86us routerCpu/msg=0.00us p99=200ms errors=0 loadavg=11.63,5.56,3.13
+WROTE /Users/kanade/proj/webrtc/bench/scale/results/ws-verify4-direct.json

@@ -1,0 +1,1 @@
+CLUSTER_READY {"pid":8750,"workers":[{"shard":0,"port":49974},{"shard":1,"port":49976},{"shard":2,"port":49975},{"shard":3,"port":49973}],"routerPort":19191}

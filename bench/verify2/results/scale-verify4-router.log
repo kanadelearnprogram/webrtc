@@ -1,0 +1,3 @@
+[run-one] {"name":"verify4-router","workers":4,"mode":"router","bundle":"current","loadgens":4,"pairs":64,"window":8,"warmupMs":2000,"measureMs":8000}
+[run-one] rep 0 throughput=26389 msg/s cpu/msg=34.36us routerCpu/msg=13.48us p99=200ms errors=0 loadavg=11.63,5.56,3.13
+WROTE /Users/kanade/proj/webrtc/bench/scale/results/ws-verify4-router.json
