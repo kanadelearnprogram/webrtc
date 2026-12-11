@@ -56,3 +56,13 @@
 离线交付：~/webrtc-perf-rounds.bundle（git bundle 包含上述全部分支），可在有凭据的机器上：
 
     git clone <bundle> webrtc && cd webrtc && git push origin --all
+
+### 第 3 轮（代码收尾）
+| 分支 | 负责人 | 内容 | 集成分支 |
+| --- | --- | --- | --- |
+| perf/r3/worker-fix | offload | hash-worker 根因修复 + 产品加固 + Chromium e2e + 默认开启 | merged into perf/r3/integration |
+| perf/r3/cluster | scale | 多 router tier（reusePort/distributor）+ failover + 60s soak | merged |
+| perf/r3/push-do | longpoll | Durable Object WebSocket Hibernation 真推送 + long-poll 回退 | merged |
+| perf/r3/verify | verifier2 | 独立验证（独立 harness/差分/审计） | merged（验证后） |
+
+集成 tip：`perf/r3/integration`（基于 perf/r2/integration @ 5649e78）。
