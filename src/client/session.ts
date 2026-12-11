@@ -30,11 +30,21 @@ const INBOX_BYTES = 2 * 1024 * 1024
 const INBOX_FRAMES = 256
 const PROBE_INTERVAL_MS = 250
 const PROBE_TIMEOUT_MS = 2000
+// Worker startup/copy overhead only pays off on large transfers; below this the in-process WASM
+// backend is faster (bench: 8-16 MiB worker pre-hash was ~27% slower in wall time). The worker
+// exists for main-thread responsiveness on big files, not for raw throughput.
+const WORKER_MIN_BYTES = 16 * 1024 * 1024
+
+// EXPERIMENTAL / opt-in: the receive-side worker lifecycle has a reproducible Node bench hang
+// (release-blocking) and desktop-browser e2e has not run yet. Worker offload is therefore OFF by
+// default; the shipped win is the in-process hash-wasm backend (digest-identical, +65-68% MB/s).
+// Set VITE_HASH_WORKER=1 to evaluate the worker path (it is also size-gated).
+const HASH_WORKER_ENABLED = import.meta.env.VITE_HASH_WORKER === '1'
 
 // Feature-detected hashing worker; null keeps everything on the main thread (Node tests, old
-// browsers). Worker startup is lazy: it is only spawned for transfers over 8 MiB.
+// browsers, default config). Worker startup is lazy and size-gated (see WORKER_MIN_BYTES).
 function spawnHashWorker(): HashWorkerHandle | null {
-  if (typeof Worker === 'undefined') return null
+  if (!HASH_WORKER_ENABLED || typeof Worker === 'undefined') return null
   try {
     return new Worker(new URL('./hash-worker.ts', import.meta.url), { type: 'module', name: 'sha256' }) as unknown as HashWorkerHandle
   } catch {
@@ -90,7 +100,8 @@ export class TransferSession {
         const blocks = blockCount(size)
         if (blocks > MAX_BLOCKS) throw new Error('文件超出 IV 索引容量')
         this.events.state('preparing', '正在计算文件 SHA-256')
-        const sha256 = await hashFile(this.file, signal, (bytes) => this.events.progress(bytes, size, 0, Infinity), spawnHashWorker)
+        const sha256 = await hashFile(this.file, signal, (bytes) => this.events.progress(bytes, size, 0, Infinity),
+          size >= WORKER_MIN_BYTES ? spawnHashWorker : undefined)
         this.nonce = crypto.getRandomValues(new Uint8Array(8))
         this.meta = {
           type: 'meta', version: 1, name: name.slice(0, 255) || 'received.bin',
@@ -288,7 +299,8 @@ export class TransferSession {
     } else {
       this.preparing = true
       try {
-        this.hasher = await createReceivedHashFast(this.meta.size, spawnHashWorker)
+        this.hasher = await createReceivedHashFast(this.meta.size,
+          this.meta.size >= WORKER_MIN_BYTES ? spawnHashWorker : undefined)
       } finally {
         this.preparing = false
       }

@@ -28,10 +28,11 @@ Round 2 executes the shortest-path items from `PERF_REPORT.md` §7.1 that are im
 - `src/client/crypto.ts` / `src/client/hash-worker.ts`（新）/ `src/client/session.ts`: >8MiB 增量 SHA-256 改用 `hash-wasm` WASM 流（懒加载，失败回退 @noble/hashes），并可卸载到 Worker（4MiB 在途上限 + credit/buffer 池 + 背压）；无 Worker 环境自动回退；**digest / wire 格式 / 8MiB 原生上限不变**。
 - `package.json`: `hash-wasm ^4.13.0`（MIT）。初始 bundle +4.7KB；懒加载 WASM chunk 18.01KB（gzip 6.87KB）、worker chunk 24.30KB。
 
-| 场景（64MiB，3 reps 中位数） | 基线 | 修复后 | Δ |
+| 场景（64MiB，clean re-run，3 reps 中位数） | 基线 | 修复后（默认 = 进程内 WASM） | Δ |
 | --- | ---: | ---: | ---: |
-| 发送端预哈希 | 212.2 MB/s | **323.5 MB/s**（wasm 主线程）/ 269.0（worker，主线程 CPU 1%） | +52% |
-| 接收管线 | 158.0 MB/s，CPU 5.786 ms/MiB | **210.9 MB/s（+33%）** / **327 MB/s（worker 卸载 +107%）**，主线程 5.32→0.79 ms/MiB | +33%/+107% |
+| 发送端预哈希 | 301.91 MB/s，CPU 3.356 ms/MiB | **497.16 MB/s，CPU 2.058 ms/MiB** | **+64.7%** |
+| 接收管线 | 250.96 MB/s，CPU 3.959 ms/MiB | **422.61 MB/s，CPU 2.452 ms/MiB** | **+68.4%** |
+| 实验性 Worker（≥16MiB，VITE_HASH_WORKER=1） | — | 主线程 CPU −85%~−99%（173/363 MB/s 场景） | 默认关闭：Node bench 可复现 hang + 浏览器 e2e 未跑 |
 
 独立验证：9/64MiB digest 与 `node:crypto` 一致；noble→hash-wasm 1.40–1.46×。
 

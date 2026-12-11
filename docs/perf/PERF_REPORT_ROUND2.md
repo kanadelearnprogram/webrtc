@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | ① Sites HTTP 信令端到端握手延迟 | **已落地并达成一个数量级改善** | 3 reps×8s：握手 P99 **1302.7 → 55.8 ms（−95.7%，23.4×）**、P50 1137.0 → 41.4 ms（27.5×）；独立验证模型 P99 774.4 → 60.3 ms（−92.2%）。代价：等待窗 D1 读放大 16.73→92.33 语句/握手（5.5×）、峰值 RSS 54.6→88.3 MB（见 §1.4） |
 | ②③ 吞吐 10×（本机多核分片） | **结构性可达、同机端到端未达 10×** | 最大实测 2.06×（4 workers，424,469 msg/s）；容量模型：5.33 µs/msg → 12 专用核 ≈ 2.25M msg/s ≈ **9.8× v1 230,915**；单 JS 路由器上限 ~242k msg/s（≈1.9×）是真瓶颈；分片正确性独立验证 PASS |
-| ④ 数据面 SHA-256 加速 | **已落地，接收吞吐 2.07×、主线程 CPU −85%** | hash-wasm 1.40–1.52×；recv 管线 158.0 → 210.9 MB/s（+33%，主线程路径）/ **327 MB/s（+107%，Worker 卸载）**；主线程 CPU 4.006 → 0.042–0.79 ms/MiB；digest 与 node:crypto 全部一致；8 MiB 上限不变 |
+| ④ 数据面 SHA-256 加速 | **已落地（默认）：发送预哈希 +64.7%、接收 +68.4%、CPU/MiB −24%~−38%** | 默认进程内 hash-wasm：sender 301.9→497.2 MB/s、recv 251.0→422.6 MB/s；worker 卸载（实验性 opt-in）主线程 CPU −85%~−99% 但存在可复现 Node bench hang，默认关闭；digest 与 node:crypto 全部一致；8 MiB 上限不变 |
 | ⑤ 内存 −50% | **物理不可达（硬证据）** | 空 Node ps RSS 地板 **57.5 MiB** > WS 目标 45.1 MiB；HTTP 目标 76.2 MiB 而地板占 75.5%；等吞吐最优：WS −2.7%、HTTP −14.7%；激进 flag 可 −33% 但吞吐 −11.5% |
 | 错误率 0 | 可测范围内保持 | 本轮全部压测/差分/soak 0 错误（含 30s 686,845 请求 soak） |
 
@@ -111,27 +111,30 @@
 ### 3.1 实现（commit 50a69f6）
 
 - `hash-wasm` WASM 增量 SHA-256（懒加载动态 import，运行时失败回退 @noble/hashes；digest 不变）。
-- 新增 `src/client/hash-worker.ts` + crypto/session 接线：>8 MiB 的发送端预哈希与接收端流式哈希可卸载到 Worker；4 MiB 在途上限 + credit 归还 + buffer 池复用 + 背压（不 detach 仍需给 sink 写的数据）；无 Worker 环境（Node 单测/旧浏览器）自动回退主线程路径；**8 MiB 原生 subtle 上限与 wire 格式不变**。
+- 新增 `src/client/hash-worker.ts` + crypto/session 接线：>16 MiB 的发送端预哈希与接收端流式哈希**可选**卸载到 Worker（`VITE_HASH_WORKER=1`；4 MiB 在途上限 + credit 归还 + buffer 池复用 + 背压，不 detach 仍需给 sink 写的数据）；无 Worker/未启用时走进程内 hash-wasm，再失败回退 noble；**8 MiB 原生 subtle 上限与 wire 格式不变**。**默认关闭 Worker**：见 §3.3 可复现 hang。
 - 主线程按需加载：懒加载 WASM chunk 18.01 kB（gzip 6.87 kB）、worker chunk 24.30 kB，初始 bundle 仅 +4.7 kB。
 
 ### 3.2 基准（64 MiB，独立子进程，2s warmup + 8s ×3 reps 中位数；CPU 含主线程+worker 总 CPU，main 为主线程）
 
-| 场景 | 基线 | 新版 | Δ |
+| 场景（clean re-run，64 MiB，warmup 2s + 3×8s 中位数） | 基线 | 新版（**默认 = 进程内 WASM**） | Δ |
 | --- | ---: | ---: | ---: |
-| 发送端预哈希 hash-file | 212.2 MB/s，CPU 4.090 ms/MiB，main 98% | **323.5 MB/s（+52%）**，CPU 3.097（−24%），main 97%（wasm 主线程） | +52% |
-| 发送端预哈希（Worker） | — | 269.0 MB/s（+27%），**main 0.035 ms/MiB（1%）** | 主线程 −99% |
-| 接收 recv 管线（主线程 wasm） | 158.0 MB/s，CPU 5.786 ms/MiB，main 92% | **210.9 MB/s（+33%）**，CPU 3.560（−38%），main 89% | +33% |
-| 接收 recv 管线（Worker 卸载） | — | **~327 MB/s（+107%）**，总 CPU 4.52，**main 0.79 ms/MiB（18%）** | +107% |
-| 发送 send 管线（未改热循环） | 1041.5 MB/s | 未变 | — |
+| 发送端预哈希 hash-file | 301.91 MB/s，CPU 3.356 ms/MiB | **497.16 MB/s，CPU 2.058 ms/MiB** | **+64.7%**（CPU −38.7%） |
+| 接收 recv 管线 | 250.96 MB/s，CPU 3.959 ms/MiB，main 93% | **422.61 MB/s，CPU 2.452 ms/MiB**，main 89% | **+68.4%**（CPU −38.1%） |
+| 发送预哈希（实验性 Worker） | — | 363.01 MB/s，**main 0.022 ms/MiB（1%）** | 主线程 −99% |
+| 接收（实验性 Worker，早前 run） | — | ~319.7 MB/s，**main 0.98 ms/MiB（~19%）** | 主线程 −85% |
+| 发送 send 管线（热循环未改） | 2536 MB/s | 未变 | — |
+| ≤8 MiB 三后端 probe | noble 308.8 / native subtle 2488.0 MB/s | **hash-wasm 522.7 MB/s** | 1.69× noble |
 
 - 独立验证（verifier2）：9 MiB 230.3→323.1 MB/s（1.40×）、64 MiB 235.7→345.2 MB/s（1.46×）；复跑作者 harness：hash-file 240.3→464.6 MB/s、recv 159.1→283.7 MB/s（单 rep）、worker main-thread 4.006→0.042 ms/MiB（−99%）。
 - **第二次干净重跑（宿主负载较低，绝对值整体更高；比例一致）**：baseline hash-file **301.9** / recv **251.0** / send **2536.0** MB/s；current hash-file-main **497.2（+65%）**、hash-file-worker 363.0（主线程 CPU **1%**）、recv-main **422.6（+68%）** MB/s。绝对值随宿主负载变化，倍率与主线程占比结论稳定。
 - **Digest 等价性**：8,388,608 / 8,388,609 / 12,595,257 字节及 64 MiB 文件，noble / wasm 主线程 / wasm worker / 接收主线程 / 接收 worker 五种路径 digest 全部等于 `node:crypto` 参考值。
 - 8 MiB 上限未变（代码审计 + 差分）；峰值 RSS/worker 4 MiB 在途上限受控。
 
-### 3.3 残余风险
+### 3.3 残余风险与发布决策
 
-- Worker 卸载用拷贝（transfer 会 detach 仍需落盘的数据）：verifier 代理测量 copy 路径峰值 +78.9 MiB vs transfer +8.2 MiB（约 9.6× 内存代价），实际每传输仅 1 worker + 4 MiB 在途，可接受但需在浏览器实测。
+- **Worker 卸载默认关闭（发布阻断）**：Node 接收 worker 场景存在**可复现 hang**（idle 0% CPU、无结果，单独 60 生命周期 repro 可过——根因未知）；且浏览器 e2e 未跑。因此默认走进程内 hash-wasm（已证明 +64.7%/+68.4%），Worker 仅作为 `VITE_HASH_WORKER=1` 的实验路径，并加 ≥16 MiB 尺寸门限（8–16 MiB worker 比进程内慢 ~27%）。根因修复 + 浏览器实测后可再评估默认开启。
+- Worker 卸载用拷贝（transfer 会 detach 仍需落盘的数据）：verifier 代理测量 copy 路径峰值 +78.9 MiB vs transfer +8.2 MiB（约 9.6× 内存代价），实际每传输仅 1 worker + 4 MiB 在途，仍待浏览器实测。
+- 两份 ~18 kB WASM payload（懒加载 chunk + worker chunk）；hash-wasm 成为构建期必需依赖（运行时失败可回退 noble）。
 - 浏览器 Playwright e2e（Worker 主线程收益、100 MiB 真实传输）未在时间窗内完成——Node 等价测量已覆盖 CPU/吞吐，浏览器侧风险中等。
 
 ## 4. ⑤ 内存：分解、可达优化幅度与 −50% 不可达证明
@@ -156,7 +159,7 @@
 | --- | --- | --- | --- |
 | 端到端握手 P99 | ~1.4 s（700 ms 量化） | **达成一个数量级改善：55.8 ms（作者 3 reps）/60.3 ms（独立验证）** | 23.4× P99 改善；模型 D1 +2 ms P99 −89.7% |
 | 吞吐 ×10 | 未达成（单进程上限） | **结构性可达（9.8× 容量模型），同机实测 2.06×** | 5.33 µs/msg × 12 核 ≈ 2.25M msg/s；单 JS 路由 242k msg/s 上限；需专用核+L4 路由+非共置压测 |
-| CPU −50% | 未达成（哈希受限） | **数据面路径 −22%~−38% CPU/MiB；主线程 −85%~−99%；未达 −50%** | recv 5.786→4.52 ms/MiB（−22%），主线程 5.32→0.79（−85%）/hash-file main −99% |
+| CPU −50% | 未达成（哈希受限） | **默认数据面 −38%~−39% CPU/MiB（sender/recv），未达 −50%**；实验性 worker 主线程 −85%~−99% | 默认：hash-file 3.356→2.058、recv 3.959→2.452 ms/MiB |
 | 内存 −50% | 物理不可达 | **物理不可达（新增硬证据）** | ps 地板 57.5 MiB > WS 目标；等吞吐最优 −2.7%~−14.7% |
 | 错误率 0 | 可测范围内达成 | 保持 | 全部矩阵/差分/30s soak 0 错误（686,845 请求） |
 
