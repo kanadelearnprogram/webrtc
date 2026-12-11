@@ -1,0 +1,60 @@
+{
+ "pass": true,
+ "failures": [],
+ "checks": {
+  "creators routed round-robin": true,
+  "room code prefix maps to shard": true,
+  "all 6 rooms paired through router": true,
+  "no cross-room message leakage (30 msgs / 6 rooms)": true,
+  "creators got no stray frames": true,
+  "room-full via router": true,
+  "receiver disconnect -> peer-disconnected": true,
+  "closed room joined again -> room-not-found (registry cleaned)": true,
+  "creator disconnect -> peer-disconnected": true,
+  "router counters show room routing": true,
+  "all workers alive": true
+ },
+ "received": [
+  5,
+  5,
+  5,
+  5,
+  5,
+  5
+ ],
+ "router": {
+  "cpuMs": 23.175,
+  "peakRssMb": 22.22179412841797,
+  "connections": 14,
+  "toRoom": 8,
+  "roundRobin": 6,
+  "mapMiss": 1,
+  "rejected": 0,
+  "bytesUp": 1766,
+  "bytesDown": 3593,
+  "rooms": 4,
+  "workers": 3
+ },
+ "workerRooms": [
+  {
+   "shard": 0,
+   "rooms": 2,
+   "connections": 5
+  },
+  {
+   "shard": 1,
+   "rooms": 1,
+   "connections": 4
+  },
+  {
+   "shard": 2,
+   "rooms": 1,
+   "connections": 3
+  }
+ ],
+ "shardsSeen": [
+  0,
+  1,
+  2
+ ]
+}

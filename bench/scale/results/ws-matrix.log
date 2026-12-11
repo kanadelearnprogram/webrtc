@@ -1,0 +1,67 @@
+=== 10:31:15 --workers 1 --mode direct --bundle baseline --reps 3 --name single-pristine
+[run-one] {"name":"single-pristine","workers":1,"mode":"direct","bundle":"baseline","loadgens":1,"pairs":64,"window":8,"warmupMs":2000,"measureMs":8000}
+[run-one] rep 0 throughput=203351 msg/s cpu/msg=5.19us routerCpu/msg=0.00us p99=7.2ms errors=0 loadavg=2.88,2.41,1.79
+[run-one] rep 1 throughput=206011 msg/s cpu/msg=5.11us routerCpu/msg=0.00us p99=7.2ms errors=0 loadavg=3.21,2.5,1.82
+[run-one] rep 2 throughput=214442 msg/s cpu/msg=5.18us routerCpu/msg=0.00us p99=6.9ms errors=0 loadavg=3.17,2.51,1.84
+WROTE /Users/kanade/proj/webrtc/bench/scale/results/ws-single-pristine.json
+=== 10:31:50 --workers 1 --mode direct --bundle current --reps 3 --name single-current
+[run-one] {"name":"single-current","workers":1,"mode":"direct","bundle":"current","loadgens":1,"pairs":64,"window":8,"warmupMs":2000,"measureMs":8000}
+[run-one] rep 0 throughput=214388 msg/s cpu/msg=5.34us routerCpu/msg=0.00us p99=6.9ms errors=0 loadavg=3.66,2.65,1.9
+[run-one] rep 1 throughput=214824 msg/s cpu/msg=5.33us routerCpu/msg=0.00us p99=6.8ms errors=0 loadavg=3.64,2.68,1.92
+[run-one] rep 2 throughput=229073 msg/s cpu/msg=5.30us routerCpu/msg=0.00us p99=6.9ms errors=0 loadavg=3.69,2.72,1.94
+WROTE /Users/kanade/proj/webrtc/bench/scale/results/ws-single-current.json
+=== 10:32:24 --workers 2 --mode direct --bundle current --reps 3 --name direct-2
+[run-one] {"name":"direct-2","workers":2,"mode":"direct","bundle":"current","loadgens":2,"pairs":64,"window":8,"warmupMs":2000,"measureMs":8000}
+[run-one] rep 0 throughput=353959 msg/s cpu/msg=6.99us routerCpu/msg=0.00us p99=8.4ms errors=0 loadavg=3.9,2.8,1.98
+[run-one] rep 1 throughput=315761 msg/s cpu/msg=7.67us routerCpu/msg=0.00us p99=12.4ms errors=0 loadavg=4.56,3,2.06
+[run-one] rep 2 throughput=394069 msg/s cpu/msg=6.26us routerCpu/msg=0.00us p99=7.6ms errors=0 loadavg=5.24,3.2,2.14
+WROTE /Users/kanade/proj/webrtc/bench/scale/results/ws-direct-2.json
+=== 10:32:58 --workers 4 --mode direct --bundle current --reps 3 --name direct-4
+[run-one] {"name":"direct-4","workers":4,"mode":"direct","bundle":"current","loadgens":4,"pairs":64,"window":8,"warmupMs":2000,"measureMs":8000}
+[run-one] rep 0 throughput=424469 msg/s cpu/msg=11.51us routerCpu/msg=0.00us p99=12.7ms errors=0 loadavg=5.68,3.35,2.21
+[run-one] rep 1 throughput=426224 msg/s cpu/msg=11.52us routerCpu/msg=0.00us p99=12.3ms errors=0 loadavg=6.07,3.56,2.31
+[run-one] rep 2 throughput=419139 msg/s cpu/msg=11.59us routerCpu/msg=0.00us p99=13.1ms errors=0 loadavg=7.39,3.92,2.45
+WROTE /Users/kanade/proj/webrtc/bench/scale/results/ws-direct-4.json
+=== 10:33:32 --workers 8 --mode direct --bundle current --reps 3 --name direct-8
+[run-one] {"name":"direct-8","workers":8,"mode":"direct","bundle":"current","loadgens":8,"pairs":64,"window":8,"warmupMs":2000,"measureMs":8000}
+[run-one] rep 0 throughput=363570 msg/s cpu/msg=14.14us routerCpu/msg=0.00us p99=154.8ms errors=0 loadavg=8.31,4.24,2.58
+[run-one] rep 1 throughput=367518 msg/s cpu/msg=14.30us routerCpu/msg=0.00us p99=153.6ms errors=0 loadavg=10.64,4.87,2.82
+[run-one] rep 2 throughput=377918 msg/s cpu/msg=14.29us routerCpu/msg=0.00us p99=151.7ms errors=0 loadavg=10.61,5.15,2.96
+WROTE /Users/kanade/proj/webrtc/bench/scale/results/ws-direct-8.json
+=== 10:34:07 --workers 12 --mode direct --bundle current --reps 3 --name direct-12
+[run-one] {"name":"direct-12","workers":12,"mode":"direct","bundle":"current","loadgens":12,"pairs":64,"window":8,"warmupMs":2000,"measureMs":8000}
+[run-one] rep 0 throughput=162944 msg/s cpu/msg=18.52us routerCpu/msg=0.00us p99=200ms errors=0 loadavg=11.63,5.56,3.13
+[run-one] rep 1 throughput=288168 msg/s cpu/msg=16.64us routerCpu/msg=0.00us p99=200ms errors=0 loadavg=12.34,5.92,3.28
+[run-one] rep 2 throughput=299224 msg/s cpu/msg=15.82us routerCpu/msg=0.00us p99=200ms errors=0 loadavg=13.65,6.52,3.54
+WROTE /Users/kanade/proj/webrtc/bench/scale/results/ws-direct-12.json
+=== 10:34:42 --workers 1 --mode router --bundle current --reps 3 --name router-1
+[run-one] {"name":"router-1","workers":1,"mode":"router","bundle":"current","loadgens":1,"pairs":64,"window":8,"warmupMs":2000,"measureMs":8000}
+[run-one] rep 0 throughput=214527 msg/s cpu/msg=11.18us routerCpu/msg=5.37us p99=6ms errors=0 loadavg=13.32,6.69,3.64
+[run-one] rep 1 throughput=206137 msg/s cpu/msg=11.49us routerCpu/msg=5.47us p99=6.8ms errors=0 loadavg=12.11,6.65,3.66
+[run-one] rep 2 throughput=215714 msg/s cpu/msg=11.03us routerCpu/msg=5.29us p99=6.2ms errors=0 loadavg=10.61,6.58,3.69
+WROTE /Users/kanade/proj/webrtc/bench/scale/results/ws-router-1.json
+=== 10:35:18 --workers 2 --mode router --bundle current --reps 3 --name router-2
+[run-one] {"name":"router-2","workers":2,"mode":"router","bundle":"current","loadgens":2,"pairs":64,"window":8,"warmupMs":2000,"measureMs":8000}
+[run-one] rep 0 throughput=329951 msg/s cpu/msg=11.35us routerCpu/msg=3.80us p99=9.6ms errors=0 loadavg=10.29,6.64,3.74
+[run-one] rep 1 throughput=336227 msg/s cpu/msg=11.03us routerCpu/msg=3.69us p99=9.2ms errors=0 loadavg=9.38,6.63,3.79
+[run-one] rep 2 throughput=380325 msg/s cpu/msg=9.86us routerCpu/msg=3.31us p99=7.4ms errors=0 loadavg=9.16,6.67,3.84
+WROTE /Users/kanade/proj/webrtc/bench/scale/results/ws-router-2.json
+=== 10:35:54 --workers 4 --mode router --bundle current --reps 3 --name router-4
+[run-one] {"name":"router-4","workers":4,"mode":"router","bundle":"current","loadgens":4,"pairs":64,"window":8,"warmupMs":2000,"measureMs":8000}
+[run-one] rep 0 throughput=390299 msg/s cpu/msg=14.78us routerCpu/msg=3.41us p99=12.5ms errors=0 loadavg=9.35,6.8,3.91
+[run-one] rep 1 throughput=388770 msg/s cpu/msg=14.66us routerCpu/msg=3.42us p99=12.5ms errors=0 loadavg=9.26,6.92,4.01
+[run-one] rep 2 throughput=387098 msg/s cpu/msg=14.74us routerCpu/msg=3.45us p99=12.6ms errors=0 loadavg=9.96,7.15,4.12
+WROTE /Users/kanade/proj/webrtc/bench/scale/results/ws-router-4.json
+=== 10:36:29 --workers 8 --mode router --bundle current --reps 3 --name router-8
+[run-one] {"name":"router-8","workers":8,"mode":"router","bundle":"current","loadgens":8,"pairs":64,"window":8,"warmupMs":2000,"measureMs":8000}
+[run-one] rep 0 throughput=336727 msg/s cpu/msg=15.29us routerCpu/msg=3.92us p99=27.2ms errors=0 loadavg=9.48,7.19,4.19
+[run-one] rep 1 throughput=335922 msg/s cpu/msg=15.31us routerCpu/msg=3.93us p99=29.4ms errors=0 loadavg=9.71,7.31,4.27
+[run-one] rep 2 throughput=335791 msg/s cpu/msg=15.23us routerCpu/msg=3.93us p99=29.9ms errors=0 loadavg=9.67,7.38,4.33
+WROTE /Users/kanade/proj/webrtc/bench/scale/results/ws-router-8.json
+=== 10:37:06 --workers 12 --mode router --bundle current --reps 3 --name router-12
+[run-one] {"name":"router-12","workers":12,"mode":"router","bundle":"current","loadgens":12,"pairs":64,"window":8,"warmupMs":2000,"measureMs":8000}
+[run-one] rep 0 throughput=311312 msg/s cpu/msg=16.63us routerCpu/msg=4.25us p99=46.3ms errors=0 loadavg=8.44,7.23,4.33
+[run-one] rep 1 throughput=323501 msg/s cpu/msg=15.74us routerCpu/msg=4.10us p99=46.2ms errors=0 loadavg=8.54,7.29,4.38
+[run-one] rep 2 throughput=306505 msg/s cpu/msg=16.51us routerCpu/msg=4.27us p99=48.2ms errors=0 loadavg=8.57,7.37,4.46
+WROTE /Users/kanade/proj/webrtc/bench/scale/results/ws-router-12.json
+WS_MATRIX_DONE

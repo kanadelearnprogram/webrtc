@@ -95,23 +95,23 @@ class WsLoad {
 
 // ---------- HTTP load ----------
 function httpAgent() { return new http.Agent({ keepAlive: true, maxSockets: 64 }) }
-function oneRequest(port, agent, cb) {
+function oneRequest(port, agent, pollPath, token, cb) {
   const started = process.hrtime.bigint()
-  const req = http.request({ host: '127.0.0.1', port, agent, method: 'GET', path: '/api/webrtc/rooms', headers: { 'content-type': 'application/json' } }, (resp) => { resp.resume(); resp.on('end', () => cb(Number(process.hrtime.bigint() - started) / 1e6, resp.statusCode)) })
+  const req = http.request({ host: '127.0.0.1', port, agent, method: 'GET', path: pollPath, headers: { 'x-webrtc-room-token': token } }, (resp) => { resp.resume(); resp.on('end', () => cb(Number(process.hrtime.bigint() - started) / 1e6, resp.statusCode)) })
   req.on('error', () => cb(-1, 0)); req.end()
 }
-async function httpFixed(port, ratePerSec, ms, stats) {
+async function httpFixed(port, ratePerSec, ms, stats, pollPath, token) {
   const agent = httpAgent(); const tick = 10, per = Math.max(1, Math.round(ratePerSec * tick / 1000))
   await new Promise((resolve) => {
     let stopped = false
     const timer = setInterval(() => {
       if (stopped) return
-      for (let i = 0; i < per; i++) oneRequest(port, agent, (lat, st) => { stats.lat.push(lat); stats.status[st] = (stats.status[st] || 0) + 1; if (lat === -1) stats.errors++ })
+      for (let i = 0; i < per; i++) oneRequest(port, agent, pollPath, token, (lat, st) => { stats.lat.push(lat); stats.status[st] = (stats.status[st] || 0) + 1; if (lat === -1) stats.errors++ })
     }, tick)
     setTimeout(() => { stopped = true; clearInterval(timer); setTimeout(() => { agent.destroy(); resolve() }, 300) }, ms)
   })
 }
-async function httpSaturated(port, ms, stats) {
+async function httpSaturated(port, ms, stats, pollPath, token) {
   const agent = httpAgent(); const endAt = Date.now() + ms
   await new Promise((resolve) => {
     let active = 0, done = false
@@ -119,7 +119,7 @@ async function httpSaturated(port, ms, stats) {
       if (done) return
       if (Date.now() >= endAt) { if (active === 0) { done = true; agent.destroy(); resolve() } return }
       active++
-      oneRequest(port, agent, (lat, st) => { stats.lat.push(lat); stats.status[st] = (stats.status[st] || 0) + 1; if (lat === -1) stats.errors++; active--; setImmediate(worker) })
+      oneRequest(port, agent, pollPath, token, (lat, st) => { stats.lat.push(lat); stats.status[st] = (stats.status[st] || 0) + 1; if (lat === -1) stats.errors++; active--; setImmediate(worker) })
     }
     for (let i = 0; i < 64; i++) worker()
   })
@@ -209,11 +209,12 @@ async function httpCreateRoom(port) {
 async function scenarioHttpLoad(flags, ratePerSec, ms, saturated, seedRooms) {
   const s = await launch('http', flags, HTTP_BUNDLE)
   const rooms = []
-  for (let i = 0; i < (seedRooms || 0); i++) rooms.push(await httpCreateRoom(s.port))
+  for (let i = 0; i < Math.max(1, seedRooms || 1); i++) rooms.push(await httpCreateRoom(s.port))
+  const pollPath = '/api/webrtc/rooms/' + rooms[0].code + '/signals?after=0'
   await sleep(500)
   const idleSnap = await s.snap(true)
   const stats = { lat: [], status: {}, errors: 0 }
-  if (saturated) await httpSaturated(s.port, ms, stats); else await httpFixed(s.port, ratePerSec, ms, stats)
+  if (saturated) await httpSaturated(s.port, ms, stats, pollPath, rooms[0].token); else await httpFixed(s.port, ratePerSec, ms, stats, pollPath, rooms[0].token)
   const under = await s.snap(false)
   await sleep(1200)
   const after = await s.snap(true)
