@@ -64,7 +64,7 @@ describe('传输背压', () => {
     await expect(operation).rejects.toThrow('取消')
   })
 
-  it('高 RTT 模拟中相同的 16 块全部发送，峰值下降 75%', async () => {
+  it('高 RTT 模拟带积压时，16 块全部发送，峰值下降 75%', async () => {
     async function simulate(limit: number) {
       const flow = new SendWindow()
       const channel = new MockChannel()
@@ -81,9 +81,9 @@ describe('传输背压', () => {
     }
     let now = 0
     const adaptive = new AdaptiveChunkController(() => now)
-    adaptive.sample(250, 0)
+    adaptive.sample(250, LOW_WATERMARK)
     now += 250
-    adaptive.sample(250, 0)
+    adaptive.sample(250, LOW_WATERMARK)
     const fixed = await simulate(WINDOW_BLOCKS)
     const tuned = await simulate(adaptive.windowBlocks)
     expect(fixed).toEqual({ peak: 524_416, sends: 16 })

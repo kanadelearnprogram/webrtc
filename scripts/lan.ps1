@@ -90,7 +90,7 @@ const app = await preview({
     strictPort: true,
     https: { cert: readFileSync(certFile), key: readFileSync(keyFile) },
     proxy: {
-      '^/signal$': {
+      '^/signal(?:[?]|$)': {
         target: 'ws://localhost:' + upstream,
         ws: true,
         configure(proxy) {

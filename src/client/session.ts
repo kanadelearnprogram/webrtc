@@ -1,5 +1,5 @@
 import {
-  BLOCK_BYTES, LOW_WATERMARK, MAX_BLOCKS, TAG_BYTES, WINDOW_BLOCKS, blockCount, blockLength, parseControl,
+  BLOCK_BYTES, HIGH_WATERMARK, MAX_BLOCKS, MAX_CONTROL_CHARS, TAG_BYTES, WINDOW_BLOCKS, blockCount, blockLength, parseControl,
   type Control, type FileMeta,
 } from '../shared/protocol'
 import { AdaptiveChunkController } from '../shared/math/adaptive'
@@ -325,7 +325,8 @@ export class TransferSession {
       this.events.window(WINDOW_BLOCKS, false)
       return
     }
-    if (this.probe || this.channel?.readyState !== 'open' || this.channel.bufferedAmount > LOW_WATERMARK) return
+    if (this.probe || this.channel?.readyState !== 'open'
+      || this.channel.bufferedAmount + MAX_CONTROL_CHARS > HIGH_WATERMARK) return
     const id = ++this.nextProbeId
     this.probe = { id, sentAt: now }
     try {

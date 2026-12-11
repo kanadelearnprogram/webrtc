@@ -6,6 +6,7 @@ const MIN_SAMPLE_GAP_MS = 200
 export class AdaptiveChunkController {
   private blocks = WINDOW_BLOCKS
   private lastSample = -Infinity
+  private hadBacklog = false
 
   constructor(private readonly clock: () => number) {}
 
@@ -20,11 +21,13 @@ export class AdaptiveChunkController {
       return this.blocks
     }
     this.lastSample = now
-    if (rttMs >= 200 || bufferedAmount >= LOW_WATERMARK) {
+    const hasBacklog = bufferedAmount >= LOW_WATERMARK
+    if (hasBacklog && (rttMs >= 200 || this.hadBacklog)) {
       this.blocks = Math.max(MIN_BLOCKS, Math.floor(this.blocks / 2))
-    } else if (rttMs <= 100 && bufferedAmount <= LOW_WATERMARK / 2) {
+    } else if (bufferedAmount <= LOW_WATERMARK / 2) {
       this.blocks = Math.min(WINDOW_BLOCKS, this.blocks + 1)
     }
+    this.hadBacklog = hasBacklog
     return this.blocks
   }
 }
