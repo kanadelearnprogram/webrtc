@@ -28,6 +28,9 @@ export function describeError(error: unknown): string {
 export function openWebSocketSignaling(code: string | undefined, signal: AbortSignal, events: SignalEvents): Signaling {
   const url = new URL('/signal', location.href)
   url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:'
+  // Sharded deployments route joiners to the worker that owns the room. The parameter is
+  // harmless for single-process servers (they accept '/signal?room=...') and omitted for create.
+  if (code) url.searchParams.set('room', code)
   const socket = new WebSocket(url)
   socket.addEventListener('open', () => {
     socket.send(JSON.stringify(code ? { type: 'join', code } : { type: 'create' }))
