@@ -66,3 +66,5 @@
 | perf/r3/verify | verifier2 | 独立验证（独立 harness/差分/审计） | merged（验证后） |
 
 集成 tip：`perf/r3/integration`（基于 perf/r2/integration @ 5649e78）。
+
+第 3 轮最终集成 tip：perf/r3/integration @ ed488fd（三个 feature 分支 + 独立验证分支全部 --no-ff 合并；独立验证结论 ACCEPT）。
