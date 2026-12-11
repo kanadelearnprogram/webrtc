@@ -302,21 +302,36 @@ function receivedHashFromStream(stream: HashStream): ReceivedHash {
 function receivedHashFromWorker(worker: HashWorker): ReceivedHash {
   let pendingBytes = 0
   let failure: Error | null = null
-  let creditWaiter: (() => void) | null = null
+  let creditWaiter: { resolve: () => void; reject: (error: Error) => void } | null = null
   let digestWaiter: { resolve: (hex: string) => void; reject: (error: Error) => void } | null = null
   let closed = false
   const pooled = new Map<number, ArrayBuffer[]>()
+  const close = () => {
+    if (closed) return
+    closed = true
+    worker.close()
+  }
   const releaseCredit = () => {
     if (pendingBytes > WORKER_INFLIGHT_BYTES || !creditWaiter) return
     const waiter = creditWaiter
     creditWaiter = null
-    waiter()
+    waiter.resolve()
   }
+  // A failed/terminated worker must settle every awaited promise: a leaked backpressure waiter
+  // would otherwise stall the receive loop forever with the transfer neither completing nor failing.
   const fail = (error: Error) => {
     failure ??= error
+    if (creditWaiter) {
+      const waiter = creditWaiter
+      creditWaiter = null
+      waiter.reject(failure)
+    }
+    if (digestWaiter) {
+      const waiter = digestWaiter
+      digestWaiter = null
+      waiter.reject(failure)
+    }
     releaseCredit()
-    digestWaiter?.reject(failure)
-    digestWaiter = null
   }
   worker.onMessage((message) => {
     if (message.t === 'credit') {
@@ -343,30 +358,37 @@ function receivedHashFromWorker(worker: HashWorker): ReceivedHash {
   return {
     update(data) {
       if (failure) throw failure
+      if (closed) throw new Error('SHA-256 已校验完成，状态不可复用')
       const bytes = data.byteLength
       const buffer = takeBuffer(bytes)
       new Uint8Array(buffer).set(new Uint8Array(data))
       pendingBytes += bytes
       worker.postMessage({ t: 'push', buffer, bytes }, [buffer])
       if (pendingBytes > WORKER_INFLIGHT_BYTES) {
-        return new Promise<void>((resolve) => { creditWaiter = resolve })
+        return new Promise<void>((resolve, reject) => { creditWaiter = { resolve, reject } })
       }
     },
     async verify(expected) {
       if (failure) throw failure
-      if (pendingBytes > 0) await new Promise<void>((resolve) => { creditWaiter = resolve })
+      if (closed) throw new Error('SHA-256 已校验完成，状态不可复用')
+      if (pendingBytes > 0) await new Promise<void>((resolve, reject) => { creditWaiter = { resolve, reject } })
       if (failure) throw failure
-      const hex = await new Promise<string>((resolve, reject) => {
-        digestWaiter = { resolve, reject }
-        worker.postMessage({ t: 'finish' })
-      })
+      let hex: string
+      try {
+        hex = await new Promise<string>((resolve, reject) => {
+          digestWaiter = { resolve, reject }
+          worker.postMessage({ t: 'finish' })
+        })
+      } finally {
+        // verify() is terminal for a received hash: release the worker here so a caller that
+        // forgets dispose() cannot leak a thread/MemoryPort per transfer.
+        close()
+      }
       if (hex !== expected) throw new Error('文件 SHA-256 校验失败，未提交文件')
       return hex
     },
     dispose() {
-      if (closed) return
-      closed = true
-      worker.close()
+      close()
     },
   }
 }

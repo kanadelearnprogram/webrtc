@@ -1,0 +1,86 @@
+{
+  "publicPort": 50116,
+  "baseline": {
+    "label": "baseline",
+    "count": 50,
+    "ok": 50,
+    "errors": {},
+    "p50": 0.62,
+    "max": 7.11
+  },
+  "afterRouterKill": {
+    "label": "router-killed",
+    "count": 200,
+    "ok": 200,
+    "errors": {},
+    "p50": 0.27,
+    "max": 1.7
+  },
+  "afterWorkerKill": {
+    "label": "worker-killed",
+    "count": 200,
+    "ok": 200,
+    "errors": {},
+    "p50": 0.26,
+    "max": 1.51
+  },
+  "transport": "distributor",
+  "workerKill": {
+    "shard": 1,
+    "oldPid": 16099,
+    "newPid": 16149,
+    "restarts": 1,
+    "respawned": true
+  },
+  "finalState": {
+    "type": "state",
+    "id": 4,
+    "transport": "distributor",
+    "rooms": 0,
+    "workers": [
+      {
+        "shard": 0,
+        "pid": 16098,
+        "port": 50101,
+        "alive": true,
+        "restarts": 0
+      },
+      {
+        "shard": 1,
+        "pid": 16149,
+        "port": 51385,
+        "alive": true,
+        "restarts": 1
+      },
+      {
+        "shard": 2,
+        "pid": 16100,
+        "port": 50104,
+        "alive": true,
+        "restarts": 0
+      },
+      {
+        "shard": 3,
+        "pid": 16101,
+        "port": 50102,
+        "alive": true,
+        "restarts": 0
+      }
+    ],
+    "routers": [
+      {
+        "index": 0,
+        "pid": 16118,
+        "listening": true,
+        "restarts": 1
+      },
+      {
+        "index": 1,
+        "pid": 16111,
+        "listening": true,
+        "restarts": 0
+      }
+    ]
+  },
+  "pass": true
+}

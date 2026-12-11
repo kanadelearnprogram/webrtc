@@ -68,4 +68,7 @@ export function runWorker(attachSignaling: Attach) {
   })
   process.on('SIGTERM', () => process.exit(0))
   process.on('SIGINT', () => process.exit(0))
+  // Never outlive the supervisor: prevents orphaned workers when the cluster
+  // process is killed (benchmark timeout/crash).
+  process.on('disconnect', () => process.exit(0))
 }

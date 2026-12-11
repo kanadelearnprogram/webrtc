@@ -13,7 +13,7 @@ export default defineConfig({
   webServer: {
     command: 'npm run dev -- --host 127.0.0.1 --port ' + port,
     url: baseURL,
-    env: { VITE_STUN_URL: '' },
-    cwd: '../..',
+    env: { VITE_STUN_URL: '', VITE_HASH_WORKER: '1' },
+    cwd: process.cwd(),
   },
 })

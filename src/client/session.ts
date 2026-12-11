@@ -35,11 +35,12 @@ const PROBE_TIMEOUT_MS = 2000
 // exists for main-thread responsiveness on big files, not for raw throughput.
 const WORKER_MIN_BYTES = 16 * 1024 * 1024
 
-// EXPERIMENTAL / opt-in: the receive-side worker lifecycle has a reproducible Node bench hang
-// (release-blocking) and desktop-browser e2e has not run yet. Worker offload is therefore OFF by
-// default; the shipped win is the in-process hash-wasm backend (digest-identical, +65-68% MB/s).
-// Set VITE_HASH_WORKER=1 to evaluate the worker path (it is also size-gated).
-const HASH_WORKER_ENABLED = import.meta.env.VITE_HASH_WORKER === '1'
+// Worker offload is ON by default since round 3: the round-2 "hang" was a benchmark leak (missing
+// dispose) and product paths were hardened (verify() terminates the worker; dead-worker backpressure
+// rejects instead of stalling). Chromium e2e (100MiB A/B) shows identical bytes/digests with
+// -62%~-89% main-thread time. It stays size-gated (>=16MiB), feature-detected and falls back to
+// in-process WASM; set VITE_HASH_WORKER=0 as a one-release kill switch / opt-out.
+const HASH_WORKER_ENABLED = import.meta.env.VITE_HASH_WORKER !== '0'
 
 // Feature-detected hashing worker; null keeps everything on the main thread (Node tests, old
 // browsers, default config). Worker startup is lazy and size-gated (see WORKER_MIN_BYTES).

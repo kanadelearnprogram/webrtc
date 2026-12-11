@@ -9,5 +9,9 @@
       "database_id": "00000000-0000-0000-0000-000000000001",
       "migrations_dir": "drizzle"
     }
-  ]
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "ROOMS", "class_name": "RoomDurableObject" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RoomDurableObject"] }]
 }

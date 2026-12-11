@@ -1,0 +1,166 @@
+{
+  "label": "merged-fresh-soak",
+  "root": "/Users/kanade/proj/webrtc-r3-verify-merged",
+  "node": "v26.10.0",
+  "workers": 4,
+  "routers": 2,
+  "load": [
+    1.65478515625,
+    3.76513671875,
+    4.70654296875
+  ],
+  "tests": {
+    "boot-distributor-multi-router": {
+      "pass": true,
+      "transport": "distributor",
+      "publicPort": 50152,
+      "workers": 4,
+      "routers": 2
+    },
+    "cross-router-pairing": {
+      "pass": true,
+      "rooms": 6
+    },
+    "no-cross-room-leakage": {
+      "pass": true,
+      "counts": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "multi-router-serving": {
+      "pass": true,
+      "routers": [
+        {
+          "index": 0,
+          "connections": 6,
+          "toRoom": 0,
+          "piped": 6
+        },
+        {
+          "index": 1,
+          "connections": 6,
+          "toRoom": 6,
+          "piped": 6
+        }
+      ]
+    },
+    "soak-churn": {
+      "pass": false,
+      "durationMs": 25000,
+      "lanes": 6,
+      "handshakes": 5658,
+      "unexpectedErrors": 0,
+      "errorSamples": [],
+      "samples": [
+        {
+          "at": 10001,
+          "totalRssMb": 312.8,
+          "rooms": 12,
+          "piped": 20,
+          "workerRestarts": 0
+        },
+        {
+          "at": 20001,
+          "totalRssMb": 361.6,
+          "rooms": 6,
+          "piped": 12,
+          "workerRestarts": 0
+        }
+      ],
+      "workerRestartsAtStart": 0,
+      "workerRestartsAtEnd": 0,
+      "finalRooms": 6,
+      "finalRssMb": 397.6,
+      "newWorkerRestarts": 0,
+      "roomsPlateau": false,
+      "rssPlateau": true
+    }
+  },
+  "pass": false,
+  "failures": [
+    {
+      "name": "soak-churn",
+      "detail": {
+        "durationMs": 25000,
+        "lanes": 6,
+        "handshakes": 5658,
+        "unexpectedErrors": 0,
+        "errorSamples": [],
+        "samples": [
+          {
+            "at": 10001,
+            "totalRssMb": 312.8,
+            "rooms": 12,
+            "piped": 20,
+            "workerRestarts": 0
+          },
+          {
+            "at": 20001,
+            "totalRssMb": 361.6,
+            "rooms": 6,
+            "piped": 12,
+            "workerRestarts": 0
+          }
+        ],
+        "workerRestartsAtStart": 0,
+        "workerRestartsAtEnd": 0,
+        "finalRooms": 6,
+        "finalRssMb": 397.6,
+        "newWorkerRestarts": 0,
+        "roomsPlateau": false,
+        "rssPlateau": true,
+        "pass": false
+      }
+    }
+  ],
+  "ready": {
+    "pid": 16097,
+    "transport": "distributor",
+    "publicPort": 50152,
+    "routerPort": 50152,
+    "routers": [
+      {
+        "index": 0,
+        "pid": 16112
+      },
+      {
+        "index": 1,
+        "pid": 16113
+      }
+    ],
+    "workers": [
+      {
+        "shard": 0,
+        "port": 50106,
+        "pid": 16106
+      },
+      {
+        "shard": 1,
+        "port": 50107,
+        "pid": 16107
+      },
+      {
+        "shard": 2,
+        "port": 50100,
+        "pid": 16108
+      },
+      {
+        "shard": 3,
+        "port": 50105,
+        "pid": 16109
+      }
+    ],
+    "reusePort": false
+  },
+  "loadAfter": [
+    2.13525390625,
+    3.67529296875,
+    4.640625
+  ],
+  "stderrTail": "[cluster] transport=distributor workers=4 routers=2\n[cluster] worker 2 ready pid=16108 port=50100 restarts=0\n[cluster] worker 3 ready pid=16109 port=50105 restarts=0\n[cluster] worker 0 ready pid=16106 port=50106 restarts=0\n[cluster] worker 1 ready pid=16107 port=50107 restarts=0\n[cluster] router 0 exited code=0 restarts=0\n[cluster] router 1 exited code=0 restarts=0\n[cluster] worker 3 exited code=0 roomsDropped=0 restarts=0\n[cluster] worker 0 exited code=0 roomsDropped=0 restarts=0\n[cluster] worker 1 exited code=0 roomsDropped=0 restarts=0\n[cluster] worker 2 exited code=0 roomsDropped=0 restarts=0\n"
+}

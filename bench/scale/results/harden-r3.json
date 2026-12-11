@@ -1,0 +1,191 @@
+{
+  "generatedAt": "2026-12-11T03:22:50.900Z",
+  "conditions": {
+    "node": "v26.10.0",
+    "cpus": 12,
+    "loadavg": [
+      1.75,
+      3.89,
+      4.77
+    ]
+  },
+  "skipFailover": false,
+  "skipSoak": false,
+  "failover": {
+    "test": "failover",
+    "transport": "distributor",
+    "workers": 4,
+    "routers": 2,
+    "assertions": {
+      "pairRelayBeforeKill": true,
+      "clientsObserveDisconnect": true,
+      "workerRestarted": true,
+      "deadRoomGone": true,
+      "newRoomsAfterRestart": true,
+      "unaffectedShardWorks": true,
+      "registryRoomsPostCheck": 2,
+      "routersAlive": true,
+      "registryCleanup": true
+    },
+    "errors": [],
+    "timings": {
+      "clientCloseMs": 1.9,
+      "joinerCloseMs": 1.9,
+      "closeCodes": {
+        "creator": 1006,
+        "joiner": 1006
+      },
+      "restartMs": 210.7,
+      "oldPid": 16044,
+      "newPid": 16050,
+      "deadRoomAnswer": {
+        "type": "error",
+        "code": "room-not-found"
+      }
+    },
+    "cleanup": {
+      "roomsAfterClose": 0,
+      "piped": 0
+    },
+    "ok": true
+  },
+  "soak": {
+    "test": "soak",
+    "transport": "distributor",
+    "workers": 4,
+    "routers": 2,
+    "durationMs": 60000,
+    "errors": [],
+    "samples": [
+      {
+        "atMs": 5032,
+        "totalRssMb": 201.5,
+        "rooms": 16,
+        "piped": 32,
+        "workerRestarts": 0
+      },
+      {
+        "atMs": 10032,
+        "totalRssMb": 211.9,
+        "rooms": 16,
+        "piped": 32,
+        "workerRestarts": 0
+      },
+      {
+        "atMs": 15033,
+        "totalRssMb": 213.9,
+        "rooms": 16,
+        "piped": 32,
+        "workerRestarts": 0
+      },
+      {
+        "atMs": 20033,
+        "totalRssMb": 213.9,
+        "rooms": 16,
+        "piped": 32,
+        "workerRestarts": 0
+      },
+      {
+        "atMs": 25032,
+        "totalRssMb": 210.2,
+        "rooms": 16,
+        "piped": 32,
+        "workerRestarts": 0
+      },
+      {
+        "atMs": 30033,
+        "totalRssMb": 210.4,
+        "rooms": 16,
+        "piped": 32,
+        "workerRestarts": 0
+      },
+      {
+        "atMs": 35033,
+        "totalRssMb": 213.9,
+        "rooms": 16,
+        "piped": 32,
+        "workerRestarts": 0
+      },
+      {
+        "atMs": 40033,
+        "totalRssMb": 214.9,
+        "rooms": 16,
+        "piped": 32,
+        "workerRestarts": 0
+      },
+      {
+        "atMs": 45033,
+        "totalRssMb": 216.1,
+        "rooms": 16,
+        "piped": 32,
+        "workerRestarts": 0
+      },
+      {
+        "atMs": 50035,
+        "totalRssMb": 217.1,
+        "rooms": 16,
+        "piped": 32,
+        "workerRestarts": 0
+      },
+      {
+        "atMs": 55034,
+        "totalRssMb": 218.1,
+        "rooms": 16,
+        "piped": 32,
+        "workerRestarts": 0
+      },
+      {
+        "atMs": 60035,
+        "totalRssMb": 219.5,
+        "rooms": 16,
+        "piped": 32,
+        "workerRestarts": 0
+      },
+      {
+        "atMs": 60000,
+        "totalRssMb": 219.5,
+        "rooms": 16,
+        "piped": 32,
+        "workerRestarts": 0,
+        "final": true
+      }
+    ],
+    "throughput": {
+      "cycles": 167670,
+      "iceRelayed": 2972,
+      "churnCreated": 238,
+      "churnClosed": 238,
+      "cyclesPerSec": 2794.5
+    },
+    "latencyMs": {
+      "count": 167670,
+      "p50": 0.901,
+      "p90": 1.791,
+      "p99": 2.596,
+      "p999": 12.561
+    },
+    "rss": {
+      "firstHalfAvgMb": 210.3,
+      "lastHalfAvgMb": 217,
+      "ratio": 1.032,
+      "peakMb": 219.5,
+      "plateauOk": true
+    },
+    "cleanup": {
+      "roomsAfterClose": 0,
+      "pipedAfterClose": 0,
+      "workerRestarts": 0
+    },
+    "peerDisconnectedNotices": 0,
+    "errorCount": 0,
+    "assertions": {
+      "zeroUnexpectedErrors": true,
+      "zeroWorkerRestarts": true,
+      "rssPlateau": true,
+      "registryCleanup": true,
+      "trafficSustained": true,
+      "p99Under150ms": true
+    },
+    "ok": true
+  }
+}

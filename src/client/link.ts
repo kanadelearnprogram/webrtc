@@ -1,5 +1,5 @@
 import { ROOM_CODE, type SignalResponse } from '../shared/protocol'
-import { describeError, openHttpSignaling, openWebSocketSignaling, SIGNAL_ERRORS } from './signaling'
+import { describeError, openSitesSignaling, openWebSocketSignaling, SIGNAL_ERRORS } from './signaling'
 
 export { describeError } from './signaling'
 
@@ -19,7 +19,9 @@ export function openLink(code: string | undefined, signal: AbortSignal, events: 
   let incoming = Promise.resolve()
   let disconnected: ReturnType<typeof setTimeout> | undefined
 
-  const connectSignaling = import.meta.env.MODE === 'sites' ? openHttpSignaling : openWebSocketSignaling
+  // Sites prefers the Durable Object WebSocket push channel and transparently falls back to the
+  // HTTP long-poll implementation inside openSitesSignaling when the socket cannot be established.
+  const connectSignaling = import.meta.env.MODE === 'sites' ? openSitesSignaling : openWebSocketSignaling
   const signaling = connectSignaling(code, signal, {
     message(message) {
       incoming = incoming.then(() => onSignal(message)).catch((error: unknown) => {
