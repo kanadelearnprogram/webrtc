@@ -74,14 +74,16 @@ function spawnChild(modulePath, args, options = {}) {
   }
 }
 
+// NOTE: V8 --trace-gc writes to stdout (verified on Node 26), not stderr.
+function gcLine(line, counter) {
+  if (!/Scavenge|Mark-Compact|Mark-Sweep/.test(line)) return
+  counter.events++
+  const m = /MB, ([\d.]+) \/ ([\d.]+) ms/.exec(line)
+  if (m) counter.pauseMs += Number(m[1])
+}
 function gcParser(counter) {
   return (chunk) => {
-    for (const line of chunk.split('\n')) {
-      if (!/Scavenge|Mark-Compact|Mark-Sweep/.test(line)) continue
-      counter.events++
-      const m = /MB, ([\d.]+) \/ ([\d.]+) ms/.exec(line)
-      if (m) counter.pauseMs += Number(m[1])
-    }
+    for (const line of chunk.split('\n')) gcLine(line, counter)
   }
 }
 
@@ -102,6 +104,7 @@ async function startInfra() {
         env: { SIGNAL_SHARD: String(shard), SIGNAL_SHARD_COUNT: String(WORKERS) },
         execArgv: ['--trace-gc'],
         onMessage: (m) => { if (m && m.type === 'worker-ready') state.port = m.port },
+        onStdout: (line) => gcLine(line, state.gc),
         onStderr: gcParser(state.gc),
       })
       states.push(state)
@@ -150,6 +153,7 @@ async function startInfra() {
     onStdout: (line) => {
       const m = /^CLUSTER_READY (.*)$/.exec(line)
       if (m) readyInfo = JSON.parse(m[1])
+      else gcLine(line, routerGc)
     },
     onStderr: gcParser(routerGc),
   })

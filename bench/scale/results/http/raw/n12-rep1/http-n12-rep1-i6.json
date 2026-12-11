@@ -1,0 +1,197 @@
+{
+  "label": "http-n12-rep1-i6",
+  "conditions": {
+    "node": "v26.10.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpus": 12,
+    "totalMemGB": 16,
+    "loadavg": [
+      5.5,
+      5.91,
+      4.71
+    ],
+    "concurrency": 32,
+    "warmupSec": 2,
+    "measureSec": 8,
+    "modelLatencyMs": 0,
+    "seedRooms": 240,
+    "label": "http-n12-rep1-i6",
+    "setupMs": 330,
+    "roomsAfterSetup": 263
+  },
+  "measure": {
+    "wallSec": 8.03,
+    "actualSec": 8.03,
+    "warmupActualSec": 2,
+    "warmupOps": 11094
+  },
+  "throughput": {
+    "ops": 56850,
+    "serverRequests": 56850,
+    "rps": 7081.1,
+    "serverRps": 7081.1,
+    "concurrency": 32
+  },
+  "latencyMsOverall": {
+    "count": 67944,
+    "mean": 4.711,
+    "p50": 2.457,
+    "p90": 11.141,
+    "p99": 27.993,
+    "p999": 51.912,
+    "max": 134.245
+  },
+  "perEndpoint": {
+    "create": {
+      "client": {
+        "count": 2133,
+        "mean": 4.697,
+        "p50": 2.583,
+        "p90": 11.772,
+        "p99": 27.697,
+        "p999": 43.235,
+        "max": 48.48
+      },
+      "serverRequests": 1796,
+      "shareOfOps": 3.8
+    },
+    "join": {
+      "client": {
+        "count": 2684,
+        "mean": 4.659,
+        "p50": 2.444,
+        "p90": 11.46,
+        "p99": 26.253,
+        "p999": 52.506,
+        "max": 78.662
+      },
+      "serverRequests": 2262,
+      "shareOfOps": 4.7
+    },
+    "poll": {
+      "client": {
+        "count": 47445,
+        "mean": 4.691,
+        "p50": 2.444,
+        "p90": 11.043,
+        "p99": 27.893,
+        "p999": 51.846,
+        "max": 134.245
+      },
+      "serverRequests": 39733,
+      "shareOfOps": 83.5
+    },
+    "relay": {
+      "client": {
+        "count": 15000,
+        "mean": 4.796,
+        "p50": 2.481,
+        "p90": 11.322,
+        "p99": 28.449,
+        "p999": 76.658,
+        "max": 134.196
+      },
+      "serverRequests": 12493,
+      "shareOfOps": 26.4
+    },
+    "leave": {
+      "client": {
+        "count": 682,
+        "mean": 4.473,
+        "p50": 2.401,
+        "p90": 10.676,
+        "p99": 27.081,
+        "p999": 39.268,
+        "max": 39.268
+      },
+      "serverRequests": 566,
+      "shareOfOps": 1.2
+    }
+  },
+  "server": {
+    "cpuMs": 4532.9,
+    "cpuMsPerRequest": 0.0797,
+    "cpuPctOfOneCore": 56.5,
+    "peakRssMb": 78.15,
+    "endRssMb": 78.16,
+    "handlerErrors": 0
+  },
+  "sql": {
+    "executes": 72204,
+    "roundTrips": 72204,
+    "statementsPerRequest": 1.27,
+    "roundTripsPerRequest": 1.27,
+    "execMsTotal": 890.599,
+    "execMsPerRequest": 0.0157,
+    "execUsPerStatement": 12.3,
+    "roundTripMsTotal": 894.162,
+    "bySql": [
+      {
+        "sql": "SELECT r.receiver_hash, r.closed, s.seq, s.payload FROM webrtc_rooms r LEFT JOIN webrtc_signals s ON",
+        "count": 39733,
+        "execMs": 417.564,
+        "rtMs": 419.195
+      },
+      {
+        "sql": "SELECT id, sender_hash, receiver_hash, closed FROM webrtc_rooms WHERE code = ? AND expires_at > ? AN",
+        "count": 13071,
+        "execMs": 72.709,
+        "rtMs": 73.214
+      },
+      {
+        "sql": "INSERT INTO webrtc_signals (room_id, recipient, payload) SELECT r.id, CASE WHEN r.sender_hash = ? TH",
+        "count": 12493,
+        "execMs": 332.186,
+        "rtMs": 333.183
+      },
+      {
+        "sql": "UPDATE webrtc_rooms SET receiver_hash = ? WHERE code = ? AND receiver_hash IS NULL AND closed = 0 AN",
+        "count": 2262,
+        "execMs": 13.569,
+        "rtMs": 13.663
+      },
+      {
+        "sql": "DELETE FROM webrtc_rooms WHERE id IN ( SELECT id FROM webrtc_rooms WHERE expires_at <= ? LIMIT 50 )",
+        "count": 1796,
+        "execMs": 27.385,
+        "rtMs": 27.496
+      },
+      {
+        "sql": "INSERT INTO webrtc_rooms (id, code, sender_hash, expires_at) VALUES (?, ?, ?, ?) ON CONFLICT(code) D",
+        "count": 1796,
+        "execMs": 21.981,
+        "rtMs": 22.057
+      },
+      {
+        "sql": "UPDATE webrtc_rooms SET closed = 1 WHERE id = ?",
+        "count": 566,
+        "execMs": 3.954,
+        "rtMs": 4.091
+      },
+      {
+        "sql": "SELECT id FROM webrtc_rooms WHERE code = ? AND closed = 0 AND expires_at > ?",
+        "count": 487,
+        "execMs": 1.251,
+        "rtMs": 1.263
+      }
+    ]
+  },
+  "gc": {
+    "events": 473,
+    "scavenge": 473,
+    "markCompact": 0,
+    "totalPauseMs": 727.7,
+    "maxPauseMs": 27.26,
+    "perSec": 58.9,
+    "pauseMsPerSec": 90.64
+  },
+  "errors": {
+    "count": 0,
+    "samples": []
+  },
+  "profileDir": null,
+  "stderrTail": [
+    ""
+  ]
+}

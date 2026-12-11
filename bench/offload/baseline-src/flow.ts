@@ -1,4 +1,4 @@
-import { HIGH_WATERMARK, LOW_WATERMARK, WINDOW_BLOCKS } from '../shared/protocol'
+import { HIGH_WATERMARK, LOW_WATERMARK, WINDOW_BLOCKS } from './protocol'
 
 function waitForEvent(target: EventTarget, name: string, signal: AbortSignal): Promise<void> {
   signal.throwIfAborted()

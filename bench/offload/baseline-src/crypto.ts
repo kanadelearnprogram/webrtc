@@ -1,5 +1,5 @@
 import { sha256 } from '@noble/hashes/sha256'
-import { MAX_BLOCKS, TAG_BYTES } from '../shared/protocol'
+import { MAX_BLOCKS, TAG_BYTES } from './protocol'
 
 const NATIVE_HASH_LIMIT = 8 * 1024 * 1024
 const HASH_READ_BYTES = 1024 * 1024

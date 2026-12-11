@@ -1,0 +1,33 @@
+[
+  {
+    "size": 8388609,
+    "expected": "d9dcde2e0c245c7839c3249bf84f126b23d4430c261771f62d4adb6201fa9e74",
+    "nobleEqual": true,
+    "wasmMainEqual": true,
+    "wasmWorkerEqual": true,
+    "receivedMainEqual": true,
+    "receivedWorkerEqual": true,
+    "allEqual": true
+  },
+  {
+    "size": 12595257,
+    "expected": "eda05bd59a2088b80e5183f8e8ba3dad1ef5f7e05aa86c69e821f76a792c7584",
+    "nobleEqual": true,
+    "wasmMainEqual": true,
+    "wasmWorkerEqual": true,
+    "receivedMainEqual": true,
+    "receivedWorkerEqual": true,
+    "allEqual": true
+  },
+  {
+    "size": 8388608,
+    "expected": "49df924ed24d422b820112b91e32f59b890d2b3733753cd6cf3f71c946f43bf1",
+    "nobleEqual": true,
+    "wasmMainEqual": true,
+    "wasmWorkerEqual": true,
+    "receivedMainEqual": true,
+    "receivedWorkerEqual": true,
+    "allEqual": true
+  }
+]
+DIGEST-EQUALITY OK
