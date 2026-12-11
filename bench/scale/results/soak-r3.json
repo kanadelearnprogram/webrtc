@@ -1,0 +1,139 @@
+{
+  "test": "soak",
+  "transport": "distributor",
+  "workers": 4,
+  "routers": 2,
+  "durationMs": 60000,
+  "errors": [],
+  "samples": [
+    {
+      "atMs": 5033,
+      "totalRssMb": 203.2,
+      "rooms": 16,
+      "piped": 32,
+      "workerRestarts": 0
+    },
+    {
+      "atMs": 10032,
+      "totalRssMb": 212.8,
+      "rooms": 16,
+      "piped": 32,
+      "workerRestarts": 0
+    },
+    {
+      "atMs": 15032,
+      "totalRssMb": 215.4,
+      "rooms": 16,
+      "piped": 32,
+      "workerRestarts": 0
+    },
+    {
+      "atMs": 20033,
+      "totalRssMb": 216.8,
+      "rooms": 16,
+      "piped": 32,
+      "workerRestarts": 0
+    },
+    {
+      "atMs": 25033,
+      "totalRssMb": 216.7,
+      "rooms": 16,
+      "piped": 32,
+      "workerRestarts": 0
+    },
+    {
+      "atMs": 30034,
+      "totalRssMb": 217.5,
+      "rooms": 16,
+      "piped": 32,
+      "workerRestarts": 0
+    },
+    {
+      "atMs": 35035,
+      "totalRssMb": 219.5,
+      "rooms": 16,
+      "piped": 32,
+      "workerRestarts": 0
+    },
+    {
+      "atMs": 40033,
+      "totalRssMb": 220.3,
+      "rooms": 16,
+      "piped": 32,
+      "workerRestarts": 0
+    },
+    {
+      "atMs": 45034,
+      "totalRssMb": 221.6,
+      "rooms": 16,
+      "piped": 32,
+      "workerRestarts": 0
+    },
+    {
+      "atMs": 50035,
+      "totalRssMb": 222.6,
+      "rooms": 16,
+      "piped": 32,
+      "workerRestarts": 0
+    },
+    {
+      "atMs": 55034,
+      "totalRssMb": 224,
+      "rooms": 16,
+      "piped": 32,
+      "workerRestarts": 0
+    },
+    {
+      "atMs": 60034,
+      "totalRssMb": 221.9,
+      "rooms": 16,
+      "piped": 32,
+      "workerRestarts": 0
+    },
+    {
+      "atMs": 60000,
+      "totalRssMb": 221.9,
+      "rooms": 16,
+      "piped": 32,
+      "workerRestarts": 0,
+      "final": true
+    }
+  ],
+  "throughput": {
+    "cycles": 175871,
+    "iceRelayed": 2984,
+    "churnCreated": 238,
+    "churnClosed": 238,
+    "cyclesPerSec": 2931.2
+  },
+  "latencyMs": {
+    "count": 175871,
+    "p50": 0.773,
+    "p90": 1.001,
+    "p99": 1.644,
+    "p999": 2.868
+  },
+  "rss": {
+    "firstHalfAvgMb": 213.7,
+    "lastHalfAvgMb": 221.7,
+    "ratio": 1.037,
+    "peakMb": 224,
+    "plateauOk": true
+  },
+  "cleanup": {
+    "roomsAfterClose": 0,
+    "pipedAfterClose": 0,
+    "workerRestarts": 0
+  },
+  "peerDisconnectedNotices": 0,
+  "errorCount": 0,
+  "assertions": {
+    "zeroUnexpectedErrors": true,
+    "zeroWorkerRestarts": true,
+    "rssPlateau": true,
+    "registryCleanup": true,
+    "trafficSustained": true,
+    "p99Under150ms": true
+  },
+  "ok": true
+}

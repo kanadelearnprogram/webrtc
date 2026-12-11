@@ -1,0 +1,548 @@
+{
+  "scenario": {
+    "name": "r3-router-r1-w8",
+    "workers": 8,
+    "routers": 1,
+    "mode": "router",
+    "bundle": "current",
+    "loadgens": 8,
+    "pairs": 64,
+    "window": 8,
+    "warmupMs": 2000,
+    "measureMs": 8000
+  },
+  "conditions": {
+    "node": "v26.10.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpus": 12,
+    "totalMemGB": 16
+  },
+  "startedAt": "2026-12-11T03:14:02.027Z",
+  "endedAt": "2026-12-11T03:14:38.522Z",
+  "measurements": {
+    "bucketMs": 0.1,
+    "percentileNote": "aggregate percentiles from merged 0.1ms client-side RTT histograms across loadgens; bucket resolution 0.1ms"
+  },
+  "reps": [
+    {
+      "throughput": 312191.06018137425,
+      "msgs": 2497673,
+      "wallMs": 8000.462917,
+      "rtt": {
+        "p50": 26.2,
+        "p90": 28.7,
+        "p99": 31.4,
+        "p999": 32.6
+      },
+      "serverCpuMs": 40407.598,
+      "workerCpuMs": 29735.145,
+      "routerCpuMs": 10546.158,
+      "distributorCpuMs": 126.295,
+      "cpuPerMsgUs": 16.178097773407487,
+      "workerCpuPerMsgUs": 11.90513930366385,
+      "routerCpuPerMsgUs": 4.222393403780238,
+      "distributorCpuPerMsgUs": 0.050565065963398735,
+      "routerCount": 1,
+      "transport": "distributor",
+      "routerRouted": {
+        "connections": 1024,
+        "toRoom": 512,
+        "roundRobin": 512,
+        "downShard": 0,
+        "rejected": 0,
+        "bytesUp": 2907921691,
+        "bytesDown": 2895705879
+      },
+      "distributor": {
+        "connections": 1024,
+        "dispatched": 1024,
+        "dropped": 0,
+        "peakRssMb": 32.628936767578125
+      },
+      "loadCpuMs": 22660.874999999996,
+      "loadCpuPerMsgUs": 9.072794957546483,
+      "serverCpuPct": 505.1,
+      "loadCpuPct": 283.2,
+      "peakRssMb": 657.2,
+      "gcEvents": 2787,
+      "gcPauseMs": 393,
+      "errors": 0,
+      "workers": [
+        {
+          "shard": 0,
+          "alive": true,
+          "pid": 13989,
+          "cpuMs": 3630.312,
+          "rssMb": 60.31769561767578,
+          "peakRssMb": 60.31769561767578,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 318,
+          "gcPauseMs": 39.16
+        },
+        {
+          "shard": 1,
+          "alive": true,
+          "pid": 13990,
+          "cpuMs": 3717.425,
+          "rssMb": 59.286468505859375,
+          "peakRssMb": 59.583343505859375,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 330,
+          "gcPauseMs": 46.08
+        },
+        {
+          "shard": 2,
+          "alive": true,
+          "pid": 13991,
+          "cpuMs": 3756.651,
+          "rssMb": 61.39588928222656,
+          "peakRssMb": 61.39588928222656,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 332,
+          "gcPauseMs": 46.5
+        },
+        {
+          "shard": 3,
+          "alive": true,
+          "pid": 13992,
+          "cpuMs": 3755.715,
+          "rssMb": 59.927024841308594,
+          "peakRssMb": 60.145774841308594,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 327,
+          "gcPauseMs": 43.07
+        },
+        {
+          "shard": 4,
+          "alive": true,
+          "pid": 13993,
+          "cpuMs": 3730.736,
+          "rssMb": 62.677093505859375,
+          "peakRssMb": 62.677093505859375,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 331,
+          "gcPauseMs": 41.07
+        },
+        {
+          "shard": 5,
+          "alive": true,
+          "pid": 13994,
+          "cpuMs": 3723.708,
+          "rssMb": 59.44267272949219,
+          "peakRssMb": 59.44267272949219,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 331,
+          "gcPauseMs": 38.45
+        },
+        {
+          "shard": 6,
+          "alive": true,
+          "pid": 13995,
+          "cpuMs": 3701.912,
+          "rssMb": 59.81774139404297,
+          "peakRssMb": 59.81774139404297,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 330,
+          "gcPauseMs": 41.95
+        },
+        {
+          "shard": 7,
+          "alive": true,
+          "pid": 13996,
+          "cpuMs": 3718.686,
+          "rssMb": 61.192649841308594,
+          "peakRssMb": 61.192649841308594,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 330,
+          "gcPauseMs": 42.15
+        }
+      ],
+      "router": {
+        "count": 1,
+        "cpuMs": 10546.158,
+        "peakRssMb": 140.00601959228516,
+        "gcEvents": 155,
+        "gcPauseMs": 53.78,
+        "piped": 1024,
+        "routed": {
+          "connections": 1024,
+          "toRoom": 512,
+          "roundRobin": 512,
+          "downShard": 0,
+          "rejected": 0,
+          "bytesUp": 2907921691,
+          "bytesDown": 2895705879
+        }
+      },
+      "rep": 0,
+      "loadavgBefore": [
+        9.84,
+        9.01,
+        5.77
+      ],
+      "loadgenErrors": []
+    },
+    {
+      "throughput": 294748.81068539177,
+      "msgs": 2358264,
+      "wallMs": 8000.927958,
+      "rtt": {
+        "p50": 27.3,
+        "p90": 31.2,
+        "p99": 35,
+        "p999": 38.1
+      },
+      "serverCpuMs": 39635.538,
+      "workerCpuMs": 29164.738,
+      "routerCpuMs": 10344.681,
+      "distributorCpuMs": 126.119,
+      "cpuPerMsgUs": 16.80708266758938,
+      "workerCpuPerMsgUs": 12.367036939036511,
+      "routerCpuPerMsgUs": 4.386566135089201,
+      "distributorCpuPerMsgUs": 0.05347959346366649,
+      "routerCount": 1,
+      "transport": "distributor",
+      "routerRouted": {
+        "connections": 1024,
+        "toRoom": 512,
+        "roundRobin": 512,
+        "downShard": 0,
+        "rejected": 0,
+        "bytesUp": 2802072769,
+        "bytesDown": 2790306601
+      },
+      "distributor": {
+        "connections": 1024,
+        "dispatched": 1024,
+        "dropped": 0,
+        "peakRssMb": 32.66014099121094
+      },
+      "loadCpuMs": 21742.463000000003,
+      "loadCpuPerMsgUs": 9.219689992299422,
+      "serverCpuPct": 495.4,
+      "loadCpuPct": 271.7,
+      "peakRssMb": 654.1,
+      "gcEvents": 2732,
+      "gcPauseMs": 371.58,
+      "errors": 0,
+      "workers": [
+        {
+          "shard": 0,
+          "alive": true,
+          "pid": 14153,
+          "cpuMs": 3663.555,
+          "rssMb": 58.36457061767578,
+          "peakRssMb": 58.36457061767578,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 322,
+          "gcPauseMs": 38.51
+        },
+        {
+          "shard": 1,
+          "alive": true,
+          "pid": 14154,
+          "cpuMs": 3679.339,
+          "rssMb": 60.41130828857422,
+          "peakRssMb": 60.41130828857422,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 320,
+          "gcPauseMs": 39.84
+        },
+        {
+          "shard": 2,
+          "alive": true,
+          "pid": 14155,
+          "cpuMs": 3626.214,
+          "rssMb": 59.27068328857422,
+          "peakRssMb": 59.44258117675781,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 318,
+          "gcPauseMs": 38.59
+        },
+        {
+          "shard": 3,
+          "alive": true,
+          "pid": 14156,
+          "cpuMs": 3589.274,
+          "rssMb": 57.78642272949219,
+          "peakRssMb": 57.78642272949219,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 321,
+          "gcPauseMs": 39.36
+        },
+        {
+          "shard": 4,
+          "alive": true,
+          "pid": 14157,
+          "cpuMs": 3578.409,
+          "rssMb": 60.30204772949219,
+          "peakRssMb": 60.30204772949219,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 325,
+          "gcPauseMs": 39.68
+        },
+        {
+          "shard": 5,
+          "alive": true,
+          "pid": 14158,
+          "cpuMs": 3684.524,
+          "rssMb": 55.22383117675781,
+          "peakRssMb": 55.22383117675781,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 322,
+          "gcPauseMs": 41.72
+        },
+        {
+          "shard": 6,
+          "alive": true,
+          "pid": 14159,
+          "cpuMs": 3683.143,
+          "rssMb": 63.81767272949219,
+          "peakRssMb": 63.81767272949219,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 332,
+          "gcPauseMs": 42.65
+        },
+        {
+          "shard": 7,
+          "alive": true,
+          "pid": 14160,
+          "cpuMs": 3660.28,
+          "rssMb": 59.59883117675781,
+          "peakRssMb": 59.59883117675781,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 323,
+          "gcPauseMs": 41.44
+        }
+      ],
+      "router": {
+        "count": 1,
+        "cpuMs": 10344.681,
+        "peakRssMb": 146.53736114501953,
+        "gcEvents": 146,
+        "gcPauseMs": 48.92,
+        "piped": 1024,
+        "routed": {
+          "connections": 1024,
+          "toRoom": 512,
+          "roundRobin": 512,
+          "downShard": 0,
+          "rejected": 0,
+          "bytesUp": 2802072769,
+          "bytesDown": 2790306601
+        }
+      },
+      "rep": 1,
+      "loadavgBefore": [
+        9.46,
+        8.98,
+        5.82
+      ],
+      "loadgenErrors": []
+    },
+    {
+      "throughput": 307256.1291387096,
+      "msgs": 2458280,
+      "wallMs": 8000.751708000001,
+      "rtt": {
+        "p50": 26.1,
+        "p90": 29.8,
+        "p99": 33.3,
+        "p999": 34.4
+      },
+      "serverCpuMs": 39858.507,
+      "workerCpuMs": 29318.689,
+      "routerCpuMs": 10407.555,
+      "distributorCpuMs": 132.263,
+      "cpuPerMsgUs": 16.213981727061196,
+      "workerCpuPerMsgUs": 11.926505117399158,
+      "routerCpuPerMsgUs": 4.233673544104008,
+      "distributorCpuPerMsgUs": 0.053803065558032444,
+      "routerCount": 1,
+      "transport": "distributor",
+      "routerRouted": {
+        "connections": 1024,
+        "toRoom": 512,
+        "roundRobin": 512,
+        "downShard": 0,
+        "rejected": 0,
+        "bytesUp": 2824140127,
+        "bytesDown": 2812280399
+      },
+      "distributor": {
+        "connections": 1024,
+        "dispatched": 1024,
+        "dropped": 0,
+        "peakRssMb": 32.066436767578125
+      },
+      "loadCpuMs": 22500.278,
+      "loadCpuPerMsgUs": 9.15285402801959,
+      "serverCpuPct": 498.2,
+      "loadCpuPct": 281.2,
+      "peakRssMb": 677.6,
+      "gcEvents": 2726,
+      "gcPauseMs": 425.23,
+      "errors": 0,
+      "workers": [
+        {
+          "shard": 0,
+          "alive": true,
+          "pid": 14201,
+          "cpuMs": 3643.798,
+          "rssMb": 64.567626953125,
+          "peakRssMb": 64.567626953125,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 318,
+          "gcPauseMs": 47.32
+        },
+        {
+          "shard": 1,
+          "alive": true,
+          "pid": 14202,
+          "cpuMs": 3690.757,
+          "rssMb": 63.942626953125,
+          "peakRssMb": 63.942626953125,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 322,
+          "gcPauseMs": 49.63
+        },
+        {
+          "shard": 2,
+          "alive": true,
+          "pid": 14203,
+          "cpuMs": 3708.776,
+          "rssMb": 59.020774841308594,
+          "peakRssMb": 59.020774841308594,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 331,
+          "gcPauseMs": 43.62
+        },
+        {
+          "shard": 3,
+          "alive": true,
+          "pid": 14204,
+          "cpuMs": 3655.248,
+          "rssMb": 62.895774841308594,
+          "peakRssMb": 62.880149841308594,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 317,
+          "gcPauseMs": 44.41
+        },
+        {
+          "shard": 4,
+          "alive": true,
+          "pid": 14205,
+          "cpuMs": 3624.578,
+          "rssMb": 61.28623962402344,
+          "peakRssMb": 61.567535400390625,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 323,
+          "gcPauseMs": 45.6
+        },
+        {
+          "shard": 5,
+          "alive": true,
+          "pid": 14206,
+          "cpuMs": 3706.497,
+          "rssMb": 60.17704772949219,
+          "peakRssMb": 60.59892272949219,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 320,
+          "gcPauseMs": 43.48
+        },
+        {
+          "shard": 6,
+          "alive": true,
+          "pid": 14207,
+          "cpuMs": 3628.964,
+          "rssMb": 62.505104064941406,
+          "peakRssMb": 62.505104064941406,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 321,
+          "gcPauseMs": 47.98
+        },
+        {
+          "shard": 7,
+          "alive": true,
+          "pid": 14208,
+          "cpuMs": 3660.071,
+          "rssMb": 61.77086639404297,
+          "peakRssMb": 62.11461639404297,
+          "connections": 128,
+          "rooms": 0,
+          "gcEvents": 322,
+          "gcPauseMs": 51.39
+        }
+      ],
+      "router": {
+        "count": 1,
+        "cpuMs": 10407.555,
+        "peakRssMb": 148.34954071044922,
+        "gcEvents": 149,
+        "gcPauseMs": 50.77,
+        "piped": 1024,
+        "routed": {
+          "connections": 1024,
+          "toRoom": 512,
+          "roundRobin": 512,
+          "downShard": 0,
+          "rejected": 0,
+          "bytesUp": 2824140127,
+          "bytesDown": 2812280399
+        }
+      },
+      "rep": 2,
+      "loadavgBefore": [
+        9.92,
+        9.09,
+        5.9
+      ],
+      "loadgenErrors": []
+    }
+  ],
+  "median": {
+    "throughput": 307256.1291387096,
+    "cpuPerMsgUs": 16.213981727061196,
+    "workerCpuPerMsgUs": 11.926505117399158,
+    "routerCpuPerMsgUs": 4.233673544104008,
+    "distributorCpuPerMsgUs": 0.05347959346366649,
+    "routerCount": 1,
+    "transport": "distributor",
+    "loadCpuPerMsgUs": 9.15285402801959,
+    "p50": 26.2,
+    "p90": 29.8,
+    "p99": 33.3,
+    "p999": 34.4,
+    "serverCpuPct": 498.2,
+    "loadCpuPct": 281.2,
+    "peakRssMb": 657.2,
+    "gcEvents": 2732,
+    "gcPauseMs": 393,
+    "errors": 0,
+    "perWorkerThroughput": 38407.0161423387
+  }
+}

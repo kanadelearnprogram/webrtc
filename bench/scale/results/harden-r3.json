@@ -1,0 +1,52 @@
+{
+  "generatedAt": "2026-12-11T03:17:24.389Z",
+  "conditions": {
+    "node": "v26.10.0",
+    "cpus": 12,
+    "loadavg": [
+      4.37,
+      8.09,
+      6.19
+    ]
+  },
+  "skipFailover": false,
+  "skipSoak": true,
+  "failover": {
+    "test": "failover",
+    "transport": "distributor",
+    "workers": 4,
+    "routers": 2,
+    "assertions": {
+      "pairRelayBeforeKill": true,
+      "clientsObserveDisconnect": true,
+      "workerRestarted": true,
+      "deadRoomGone": true,
+      "newRoomsAfterRestart": true,
+      "unaffectedShardWorks": true,
+      "registryRoomsPostCheck": 2,
+      "routersAlive": true,
+      "registryCleanup": true
+    },
+    "errors": [],
+    "timings": {
+      "clientCloseMs": 2.2,
+      "joinerCloseMs": 2.2,
+      "closeCodes": {
+        "creator": 1006,
+        "joiner": 1006
+      },
+      "restartMs": 206.1,
+      "oldPid": 15111,
+      "newPid": 15129,
+      "deadRoomAnswer": {
+        "type": "error",
+        "code": "room-not-found"
+      }
+    },
+    "cleanup": {
+      "roomsAfterClose": 0,
+      "piped": 0
+    },
+    "ok": true
+  }
+}

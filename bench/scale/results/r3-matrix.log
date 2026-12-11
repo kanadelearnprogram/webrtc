@@ -1,0 +1,19 @@
+=== 11:14:01 routers=1 workers=8
+[run-one] {"name":"r3-router-r1-w8","workers":8,"routers":1,"mode":"router","bundle":"current","loadgens":8,"pairs":64,"window":8,"warmupMs":2000,"measureMs":8000}
+[run-one] rep 0 throughput=312191 msg/s cpu/msg=16.18us routerCpu/msg=4.22us p99=31.4ms errors=0 loadavg=9.84,9.01,5.77
+[run-one] rep 1 throughput=294749 msg/s cpu/msg=16.81us routerCpu/msg=4.39us p99=35ms errors=0 loadavg=9.46,8.98,5.82
+[run-one] rep 2 throughput=307256 msg/s cpu/msg=16.21us routerCpu/msg=4.23us p99=33.3ms errors=0 loadavg=9.92,9.09,5.9
+WROTE /Users/kanade/proj/webrtc-r3-cluster/bench/scale/results/ws-r3-router-r1-w8.json
+=== 11:14:38 routers=2 workers=8
+[run-one] {"name":"r3-router-r2-w8","workers":8,"routers":2,"mode":"router","bundle":"current","loadgens":8,"pairs":64,"window":8,"warmupMs":2000,"measureMs":8000}
+[run-one] rep 0 throughput=297911 msg/s cpu/msg=20.08us routerCpu/msg=5.39us p99=50.1ms errors=0 loadavg=10.75,9.34,6.04
+[run-one] rep 1 throughput=341329 msg/s cpu/msg=18.05us routerCpu/msg=4.56us p99=60.6ms errors=0 loadavg=11.35,9.51,6.14
+[run-one] rep 2 throughput=358888 msg/s cpu/msg=17.94us routerCpu/msg=4.39us p99=54.1ms errors=0 loadavg=11.4,9.61,6.24
+WROTE /Users/kanade/proj/webrtc-r3-cluster/bench/scale/results/ws-r3-router-r2-w8.json
+=== 11:15:15 routers=4 workers=8
+[run-one] {"name":"r3-router-r4-w8","workers":8,"routers":4,"mode":"router","bundle":"current","loadgens":8,"pairs":64,"window":8,"warmupMs":2000,"measureMs":8000}
+[run-one] rep 0 throughput=212795 msg/s cpu/msg=28.79us routerCpu/msg=13.02us p99=168.8ms errors=0 loadavg=13.03,10.02,6.42
+[run-one] rep 1 throughput=224806 msg/s cpu/msg=27.42us routerCpu/msg=11.81us p99=169ms errors=0 loadavg=12.71,10.05,6.47
+[run-one] rep 2 throughput=217668 msg/s cpu/msg=27.81us routerCpu/msg=11.67us p99=168.6ms errors=0 loadavg=12.08,10.05,6.53
+WROTE /Users/kanade/proj/webrtc-r3-cluster/bench/scale/results/ws-r3-router-r4-w8.json
+R3_MATRIX_DONE
