@@ -1,0 +1,31 @@
+{
+  "label": "push-smoke",
+  "mode": "push",
+  "base": "http://127.0.0.1:43179",
+  "concurrency": 4,
+  "warmupSec": 1,
+  "measureSec": 2,
+  "actualSec": 2.02,
+  "startedAt": "2026-12-11T03:11:03.643Z",
+  "loadavg": [
+    12.65,
+    5.83,
+    4.03
+  ],
+  "handshake": {
+    "count": 112,
+    "p50": 20.52,
+    "p90": 43.42,
+    "p99": 168.64,
+    "p999": 198.18,
+    "min": 7.91,
+    "max": 198.18,
+    "mean": 29.27
+  },
+  "requestsPerHandshake": 4,
+  "socketsPerHandshake": 2,
+  "errors": {
+    "count": 0,
+    "samples": []
+  }
+}

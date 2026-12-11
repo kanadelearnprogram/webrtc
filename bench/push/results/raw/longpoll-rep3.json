@@ -1,0 +1,32 @@
+{
+  "label": "longpoll-rep3",
+  "mode": "longpoll",
+  "base": "http://127.0.0.1:43179",
+  "concurrency": 16,
+  "warmupSec": 2,
+  "measureSec": 8,
+  "actualSec": 8.06,
+  "startedAt": "2026-12-11T03:13:11.546Z",
+  "loadavg": [
+    15.81,
+    9.83,
+    5.9
+  ],
+  "handshake": {
+    "count": 1183,
+    "p50": 75.73,
+    "p90": 102.26,
+    "p99": 139.78,
+    "p999": 151.22,
+    "min": 51.08,
+    "max": 156.99,
+    "mean": 80.25
+  },
+  "breakdownMs": null,
+  "requestsPerHandshake": 8,
+  "socketsPerHandshake": 0,
+  "errors": {
+    "count": 0,
+    "samples": []
+  }
+}

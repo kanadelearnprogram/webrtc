@@ -1,0 +1,39 @@
+{
+  "label": "push-rep2",
+  "mode": "push",
+  "base": "http://127.0.0.1:43179",
+  "concurrency": 16,
+  "warmupSec": 2,
+  "measureSec": 8,
+  "actualSec": 8.07,
+  "startedAt": "2026-12-11T03:12:15.720Z",
+  "loadavg": [
+    8.38,
+    6.34,
+    4.41
+  ],
+  "handshake": {
+    "count": 1031,
+    "p50": 50.06,
+    "p90": 75.6,
+    "p99": 118.25,
+    "p999": 213.36,
+    "min": 13.99,
+    "max": 231.33,
+    "mean": 54.2
+  },
+  "breakdownMs": {
+    "joinP50": 18.96,
+    "joinP99": 65.9,
+    "socketP50": 17.85,
+    "socketP99": 44.61,
+    "relayP50": 11.03,
+    "relayP99": 47.75
+  },
+  "requestsPerHandshake": 4,
+  "socketsPerHandshake": 2,
+  "errors": {
+    "count": 0,
+    "samples": []
+  }
+}
