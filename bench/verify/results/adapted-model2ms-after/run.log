@@ -1,0 +1,6 @@
+### verifier-after-model2ms +2ms-modeled-D1-RTT (2026-12-10T16:31:29.430Z)
+- ops=121353 rps=15154.2 err=0 cpuMs/req=0.0541 peakRSS=122.79MB gc=0 (0ms/s)
+- overall p50=4.006 p90=6.092 p99=7.653 p999=8.802
+- per-endpoint: create n=4512 p50=5.772 p99=8.386 | join n=5915 p50=3.952 p99=7.535 | poll n=105935 p50=3.578 p99=5.806 | relay n=33535 p50=5.772 p99=8.259 | leave n=1484 p50=5.823 p99=8.331
+- sql: 154166 execs 1.27/req, exec 0.0062ms/req, rtt 368249.731ms
+WROTE bench/verify/results/adapted-model2ms-after/verifier-after-model2ms-model2ms.json

@@ -1,0 +1,2 @@
+baseline-http-prof rep0 rps=23196 p50=2.50 p90=4.21 p99=7.41 cpu/req=0.044ms rss=145488KB err=0 gc=767/3266001.0ms
+MEDIAN {"rps":23195.571037571535,"p50":2.500375,"p90":4.206917,"p99":7.4065,"p999":9.614792,"cpuMsPerReq":0.044480841637793256,"rssPeakKb":145488,"gcEvents":767,"gcPauseMs":3266001}

@@ -1,0 +1,92 @@
+{
+  "label": "baseline-http-clean",
+  "bundle": "bench/verify/build/http-baseline.mjs",
+  "reps": [
+    {
+      "rep": 0,
+      "n": 266467,
+      "errors": 0,
+      "statuses": {
+        "200": 199849,
+        "201": 66618
+      },
+      "rps": 33101.49068322981,
+      "p50": 1.843792,
+      "p90": 2.701792,
+      "p99": 5.23775,
+      "p999": 6.685083,
+      "mean": 1.9193291934573369,
+      "max": 8.84225,
+      "cpuMs": 8671.461000000001,
+      "cpuMsPerReq": 0.03254234483069199,
+      "rssPeakKb": 143760,
+      "heapUsed": 24814680,
+      "gcEvents": 925,
+      "gcPauseMs": 4043900,
+      "warmCount": 61411,
+      "cpuMeasuredDuringWindow": true,
+      "rssAtEndKb": 107913
+    },
+    {
+      "rep": 1,
+      "n": 220777,
+      "errors": 0,
+      "statuses": {
+        "200": 165582,
+        "201": 55195
+      },
+      "rps": 27412.09336975416,
+      "p50": 2.197042,
+      "p90": 3.405583,
+      "p99": 6.477041,
+      "p999": 8.227458,
+      "mean": 2.316300325033819,
+      "max": 9.851333,
+      "cpuMs": 8801.3,
+      "cpuMsPerReq": 0.03986511276084012,
+      "rssPeakKb": 152320,
+      "heapUsed": 25371752,
+      "gcEvents": 824,
+      "gcPauseMs": 3267443,
+      "warmCount": 64866,
+      "cpuMeasuredDuringWindow": true,
+      "rssAtEndKb": 116473
+    },
+    {
+      "rep": 2,
+      "n": 244021,
+      "errors": 0,
+      "statuses": {
+        "200": 183015,
+        "201": 61006
+      },
+      "rps": 30320.70079522863,
+      "p50": 1.951583,
+      "p90": 3.038917,
+      "p99": 5.741917,
+      "p999": 8.248916,
+      "mean": 2.0959503190872977,
+      "max": 11.653292,
+      "cpuMs": 8802.203,
+      "cpuMsPerReq": 0.036071497944849006,
+      "rssPeakKb": 154304,
+      "heapUsed": 28888720,
+      "gcEvents": 849,
+      "gcPauseMs": 3851144,
+      "warmCount": 50085,
+      "cpuMeasuredDuringWindow": true,
+      "rssAtEndKb": 118201
+    }
+  ],
+  "median": {
+    "rps": 30320.70079522863,
+    "p50": 1.951583,
+    "p90": 3.038917,
+    "p99": 5.741917,
+    "p999": 8.227458,
+    "cpuMsPerReq": 0.036071497944849006,
+    "rssPeakKb": 152320,
+    "gcEvents": 849,
+    "gcPauseMs": 3851144
+  }
+}

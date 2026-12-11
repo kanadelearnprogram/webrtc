@@ -1,0 +1,42 @@
+{
+  "label": "current-final-prof",
+  "bundle": "bench/verify/build/http-current.mjs",
+  "reps": [
+    {
+      "rep": 0,
+      "n": 261367,
+      "errors": 0,
+      "statuses": {
+        "200": 196025,
+        "201": 65342
+      },
+      "rps": 32471.984097403405,
+      "p50": 1.873417,
+      "p90": 2.779709,
+      "p99": 4.907333,
+      "p999": 6.245125,
+      "mean": 1.9572155472075494,
+      "max": 7.257333,
+      "cpuMs": 8646.297,
+      "cpuMsPerReq": 0.03308105843507406,
+      "rssPeakKb": 150384,
+      "heapUsed": 17061256,
+      "gcEvents": 911,
+      "gcPauseMs": 289.3400000000009,
+      "warmCount": 64558,
+      "cpuMeasuredDuringWindow": true,
+      "rssAtEndKb": 112265
+    }
+  ],
+  "median": {
+    "rps": 32471.984097403405,
+    "p50": 1.873417,
+    "p90": 2.779709,
+    "p99": 4.907333,
+    "p999": 6.245125,
+    "cpuMsPerReq": 0.03308105843507406,
+    "rssPeakKb": 150384,
+    "gcEvents": 911,
+    "gcPauseMs": 289.3400000000009
+  }
+}
