@@ -1,0 +1,2336 @@
+{
+  "startedAt": "2026-12-11T02:25:18.130Z",
+  "node": "v26.10.0",
+  "cpus": 12,
+  "loadBefore": [
+    2.837890625,
+    2.04150390625,
+    1.4140625
+  ],
+  "flagsSets": {
+    "default": "",
+    "semi2": "--max-semi-space-size=2",
+    "old128": "--max-old-space-size=128",
+    "ofs": "--optimize-for-size",
+    "combo": "--max-semi-space-size=2 --max-old-space-size=128 --optimize-for-size",
+    "comboAggressive": "--max-semi-space-size=1 --max-old-space-size=96 --optimize-for-size",
+    "semi64": "--max-semi-space-size=64"
+  },
+  "results": {
+    "floor": {
+      "default": {
+        "flags": "",
+        "rss": 24464480,
+        "ps": 60325888,
+        "heapTotal": 11419648,
+        "heapUsed": 7484024,
+        "external": 4470361,
+        "arrayBuffers": 212466,
+        "spaces": {
+          "read_only_space": {
+            "size": 0,
+            "used": 0
+          },
+          "new_space": {
+            "size": 2883584,
+            "used": 14184
+          },
+          "old_space": {
+            "size": 6291456,
+            "used": 5842768
+          },
+          "code_space": {
+            "size": 262144,
+            "used": 113472
+          },
+          "shared_space": {
+            "size": 0,
+            "used": 0
+          },
+          "trusted_space": {
+            "size": 1835008,
+            "used": 1411600
+          },
+          "shared_trusted_space": {
+            "size": 0,
+            "used": 0
+          },
+          "new_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "large_object_space": {
+            "size": 147456,
+            "used": 131088
+          },
+          "code_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "shared_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "shared_trusted_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "trusted_large_object_space": {
+            "size": 0,
+            "used": 0
+          }
+        }
+      },
+      "semi2": {
+        "flags": "--max-semi-space-size=2",
+        "rss": 24218552,
+        "ps": 60325888,
+        "heapTotal": 11157504,
+        "heapUsed": 7484288,
+        "external": 4470361,
+        "arrayBuffers": 212466,
+        "spaces": {
+          "read_only_space": {
+            "size": 0,
+            "used": 0
+          },
+          "new_space": {
+            "size": 2621440,
+            "used": 14184
+          },
+          "old_space": {
+            "size": 6553600,
+            "used": 5843032
+          },
+          "code_space": {
+            "size": 262144,
+            "used": 113472
+          },
+          "shared_space": {
+            "size": 0,
+            "used": 0
+          },
+          "trusted_space": {
+            "size": 1572864,
+            "used": 1411600
+          },
+          "shared_trusted_space": {
+            "size": 0,
+            "used": 0
+          },
+          "new_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "large_object_space": {
+            "size": 147456,
+            "used": 131088
+          },
+          "code_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "shared_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "shared_trusted_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "trusted_large_object_space": {
+            "size": 0,
+            "used": 0
+          }
+        }
+      },
+      "old128": {
+        "flags": "--max-old-space-size=128",
+        "rss": 23939976,
+        "ps": 59932672,
+        "heapTotal": 11157504,
+        "heapUsed": 7484072,
+        "external": 4470361,
+        "arrayBuffers": 212466,
+        "spaces": {
+          "read_only_space": {
+            "size": 0,
+            "used": 0
+          },
+          "new_space": {
+            "size": 2883584,
+            "used": 14184
+          },
+          "old_space": {
+            "size": 6029312,
+            "used": 5842816
+          },
+          "code_space": {
+            "size": 524288,
+            "used": 113472
+          },
+          "shared_space": {
+            "size": 0,
+            "used": 0
+          },
+          "trusted_space": {
+            "size": 1572864,
+            "used": 1411600
+          },
+          "shared_trusted_space": {
+            "size": 0,
+            "used": 0
+          },
+          "new_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "large_object_space": {
+            "size": 147456,
+            "used": 131088
+          },
+          "code_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "shared_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "shared_trusted_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "trusted_large_object_space": {
+            "size": 0,
+            "used": 0
+          }
+        }
+      },
+      "ofs": {
+        "flags": "--optimize-for-size",
+        "rss": 23612272,
+        "ps": 59686912,
+        "heapTotal": 9846784,
+        "heapUsed": 7475712,
+        "external": 4470361,
+        "arrayBuffers": 212466,
+        "spaces": {
+          "read_only_space": {
+            "size": 0,
+            "used": 0
+          },
+          "new_space": {
+            "size": 1835008,
+            "used": 14184
+          },
+          "old_space": {
+            "size": 6029312,
+            "used": 5842896
+          },
+          "code_space": {
+            "size": 262144,
+            "used": 108832
+          },
+          "shared_space": {
+            "size": 0,
+            "used": 0
+          },
+          "trusted_space": {
+            "size": 1572864,
+            "used": 1407800
+          },
+          "shared_trusted_space": {
+            "size": 0,
+            "used": 0
+          },
+          "new_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "large_object_space": {
+            "size": 147456,
+            "used": 131088
+          },
+          "code_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "shared_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "shared_trusted_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "trusted_large_object_space": {
+            "size": 0,
+            "used": 0
+          }
+        }
+      },
+      "combo": {
+        "flags": "--max-semi-space-size=2 --max-old-space-size=128 --optimize-for-size",
+        "rss": 23956480,
+        "ps": 59965440,
+        "heapTotal": 9846784,
+        "heapUsed": 7475808,
+        "external": 4470361,
+        "arrayBuffers": 212466,
+        "spaces": {
+          "read_only_space": {
+            "size": 0,
+            "used": 0
+          },
+          "new_space": {
+            "size": 1835008,
+            "used": 14184
+          },
+          "old_space": {
+            "size": 6029312,
+            "used": 5842992
+          },
+          "code_space": {
+            "size": 262144,
+            "used": 108832
+          },
+          "shared_space": {
+            "size": 0,
+            "used": 0
+          },
+          "trusted_space": {
+            "size": 1572864,
+            "used": 1407800
+          },
+          "shared_trusted_space": {
+            "size": 0,
+            "used": 0
+          },
+          "new_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "large_object_space": {
+            "size": 147456,
+            "used": 131088
+          },
+          "code_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "shared_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "shared_trusted_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "trusted_large_object_space": {
+            "size": 0,
+            "used": 0
+          }
+        }
+      },
+      "comboAggressive": {
+        "flags": "--max-semi-space-size=1 --max-old-space-size=96 --optimize-for-size",
+        "rss": 24054808,
+        "ps": 60096512,
+        "heapTotal": 9846784,
+        "heapUsed": 7484496,
+        "external": 4470361,
+        "arrayBuffers": 212466,
+        "spaces": {
+          "read_only_space": {
+            "size": 0,
+            "used": 0
+          },
+          "new_space": {
+            "size": 1835008,
+            "used": 14184
+          },
+          "old_space": {
+            "size": 6029312,
+            "used": 5843240
+          },
+          "code_space": {
+            "size": 262144,
+            "used": 113472
+          },
+          "shared_space": {
+            "size": 0,
+            "used": 0
+          },
+          "trusted_space": {
+            "size": 1572864,
+            "used": 1411600
+          },
+          "shared_trusted_space": {
+            "size": 0,
+            "used": 0
+          },
+          "new_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "large_object_space": {
+            "size": 147456,
+            "used": 131088
+          },
+          "code_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "shared_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "shared_trusted_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "trusted_large_object_space": {
+            "size": 0,
+            "used": 0
+          }
+        }
+      },
+      "semi64": {
+        "flags": "--max-semi-space-size=64",
+        "rss": 24038448,
+        "ps": 59916288,
+        "heapTotal": 11419648,
+        "heapUsed": 7484144,
+        "external": 4470361,
+        "arrayBuffers": 212466,
+        "spaces": {
+          "read_only_space": {
+            "size": 0,
+            "used": 0
+          },
+          "new_space": {
+            "size": 2621440,
+            "used": 14184
+          },
+          "old_space": {
+            "size": 6553600,
+            "used": 5842888
+          },
+          "code_space": {
+            "size": 262144,
+            "used": 113472
+          },
+          "shared_space": {
+            "size": 0,
+            "used": 0
+          },
+          "trusted_space": {
+            "size": 1835008,
+            "used": 1411600
+          },
+          "shared_trusted_space": {
+            "size": 0,
+            "used": 0
+          },
+          "new_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "large_object_space": {
+            "size": 147456,
+            "used": 131088
+          },
+          "code_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "shared_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "shared_trusted_large_object_space": {
+            "size": 0,
+            "used": 0
+          },
+          "trusted_large_object_space": {
+            "size": 0,
+            "used": 0
+          }
+        }
+      }
+    },
+    "wsIdle": {
+      "rooms50": {
+        "rooms": 50,
+        "conns": 101,
+        "flags": "",
+        "idle": {
+          "rssMed": 64749568,
+          "rssMax": 64749568,
+          "psMed": 64749568,
+          "psMax": 64749568,
+          "heapUsed": 9113344,
+          "heapTotal": 14565376,
+          "external": 4638160,
+          "arrayBuffers": 278066,
+          "activeRes": 103,
+          "spaces": {
+            "read_only_space": {
+              "size": 0,
+              "used": 0
+            },
+            "new_space": {
+              "size": 3932160,
+              "used": 14184
+            },
+            "old_space": {
+              "size": 7602176,
+              "used": 6825272
+            },
+            "code_space": {
+              "size": 786432,
+              "used": 536640
+            },
+            "shared_space": {
+              "size": 0,
+              "used": 0
+            },
+            "trusted_space": {
+              "size": 2097152,
+              "used": 1635344
+            },
+            "shared_trusted_space": {
+              "size": 0,
+              "used": 0
+            },
+            "new_large_object_space": {
+              "size": 0,
+              "used": 0
+            },
+            "large_object_space": {
+              "size": 147456,
+              "used": 131088
+            },
+            "code_large_object_space": {
+              "size": 0,
+              "used": 0
+            },
+            "shared_large_object_space": {
+              "size": 0,
+              "used": 0
+            },
+            "shared_trusted_large_object_space": {
+              "size": 0,
+              "used": 0
+            },
+            "trusted_large_object_space": {
+              "size": 0,
+              "used": 0
+            }
+          },
+          "cpuUserMs": 159.278,
+          "elu": {
+            "idle": 813.248698,
+            "active": 24.349593002213965,
+            "utilization": 0.029070729087900687
+          }
+        },
+        "idleRaw": {
+          "rss": 28216704,
+          "ps": 64749568,
+          "heapTotal": 14565376,
+          "heapUsed": 9113344,
+          "external": 4638160,
+          "arrayBuffers": 278066,
+          "sockets": 100,
+          "wsClients": 100,
+          "active": 103,
+          "spaces": {
+            "read_only_space": {
+              "size": 0,
+              "used": 0
+            },
+            "new_space": {
+              "size": 3932160,
+              "used": 14184
+            },
+            "old_space": {
+              "size": 7602176,
+              "used": 6825272
+            },
+            "code_space": {
+              "size": 786432,
+              "used": 536640
+            },
+            "shared_space": {
+              "size": 0,
+              "used": 0
+            },
+            "trusted_space": {
+              "size": 2097152,
+              "used": 1635344
+            },
+            "shared_trusted_space": {
+              "size": 0,
+              "used": 0
+            },
+            "new_large_object_space": {
+              "size": 0,
+              "used": 0
+            },
+            "large_object_space": {
+              "size": 147456,
+              "used": 131088
+            },
+            "code_large_object_space": {
+              "size": 0,
+              "used": 0
+            },
+            "shared_large_object_space": {
+              "size": 0,
+              "used": 0
+            },
+            "shared_trusted_large_object_space": {
+              "size": 0,
+              "used": 0
+            },
+            "trusted_large_object_space": {
+              "size": 0,
+              "used": 0
+            }
+          }
+        },
+        "afterGc": {
+          "rss": 28265856,
+          "heapTotal": 10633216,
+          "heapUsed": 9129600,
+          "external": 4638216,
+          "arrayBuffers": 278082
+        },
+        "afterCloseRss": 28577152,
+        "afterClosePs": 0
+      },
+      "rooms500": {
+        "rooms": 500,
+        "conns": 1001,
+        "flags": "",
+        "idle": {
+          "rssMed": 84705280,
+          "rssMax": 84705280,
+          "psMed": 84705280,
+          "psMax": 84705280,
+          "heapUsed": 12456176,
+          "heapTotal": 19808256,
+          "external": 4638160,
+          "arrayBuffers": 278066,
+          "activeRes": 1003,
+          "spaces": {
+            "read_only_space": {
+              "size": 0,
+              "used": 0
+            },
+            "new_space": {
+              "size": 6291456,
+              "used": 14184
+            },
+            "old_space": {
+              "size": 9961472,
+              "used": 9855904
+            },
+            "code_space": {
+              "size": 1048576,
+              "used": 689536
+            },
+            "shared_space": {
+              "size": 0,
+              "used": 0
+            },
+            "trusted_space": {
+              "size": 2359296,
+              "used": 1794648
+            },
+            "shared_trusted_space": {
+              "size": 0,
+              "used": 0
+            },
+            "new_large_object_space": {
+              "size": 0,
+              "used": 0
+            },
+            "large_object_space": {
+              "size": 147456,
+              "used": 131088
+            },
+            "code_large_object_space": {
+              "size": 0,
+              "used": 0
+            },
+            "shared_large_object_space": {
+              "size": 0,
+              "used": 0
+            },
+            "shared_trusted_large_object_space": {
+              "size": 0,
+              "used": 0
+            },
+            "trusted_large_object_space": {
+              "size": 0,
+              "used": 0
+            }
+          },
+          "cpuUserMs": 214.675,
+          "elu": {
+            "idle": 837.130033,
+            "active": 100.99488400053212,
+            "utilization": 0.10765611505495791
+          }
+        },
+        "idleRaw": {
+          "rss": 46502376,
+          "ps": 84705280,
+          "heapTotal": 19808256,
+          "heapUsed": 12456176,
+          "external": 4638160,
+          "arrayBuffers": 278066,
+          "sockets": 1000,
+          "wsClients": 1000,
+          "active": 1003,
+          "spaces": {
+            "read_only_space": {
+              "size": 0,
+              "used": 0
+            },
+            "new_space": {
+              "size": 6291456,
+              "used": 14184
+            },
+            "old_space": {
+              "size": 9961472,
+              "used": 9855904
+            },
+            "code_space": {
+              "size": 1048576,
+              "used": 689536
+            },
+            "shared_space": {
+              "size": 0,
+              "used": 0
+            },
+            "trusted_space": {
+              "size": 2359296,
+              "used": 1794648
+            },
+            "shared_trusted_space": {
+              "size": 0,
+              "used": 0
+            },
+            "new_large_object_space": {
+              "size": 0,
+              "used": 0
+            },
+            "large_object_space": {
+              "size": 147456,
+              "used": 131088
+            },
+            "code_large_object_space": {
+              "size": 0,
+              "used": 0
+            },
+            "shared_large_object_space": {
+              "size": 0,
+              "used": 0
+            },
+            "shared_trusted_large_object_space": {
+              "size": 0,
+              "used": 0
+            },
+            "trusted_large_object_space": {
+              "size": 0,
+              "used": 0
+            }
+          }
+        },
+        "afterGc": {
+          "rss": 46518760,
+          "heapTotal": 14565376,
+          "heapUsed": 12440248,
+          "external": 4638216,
+          "arrayBuffers": 278082
+        },
+        "afterCloseRss": 47092200,
+        "afterClosePs": 0
+      }
+    },
+    "wsLoad": {
+      "fixed10k": {
+        "default": {
+          "flags": "",
+          "rooms": 100,
+          "conns": 201,
+          "mode": "fixed",
+          "targetRate": 10000,
+          "durationMs": 6009,
+          "relayed": 55700,
+          "sent": 55600,
+          "errors": 0,
+          "achievedRate": 9269.35328235375,
+          "cpuMsPerMsg": 0.0258613644524237,
+          "loadgenCpuMs": 0,
+          "idle": {
+            "rss": 30330672,
+            "heapTotal": 15351808,
+            "heapUsed": 9519696,
+            "external": 4638160,
+            "sockets": 200,
+            "wsClients": 200
+          },
+          "underLoad": {
+            "rss": 35590344,
+            "ps": 0,
+            "heapTotal": 18759680,
+            "heapUsed": 12292864,
+            "external": 5197349,
+            "arrayBuffers": 837215,
+            "spaces": {
+              "read_only_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_space": {
+                "size": 7340032,
+                "used": 2335880
+              },
+              "old_space": {
+                "size": 7864320,
+                "used": 7271064
+              },
+              "code_space": {
+                "size": 1048576,
+                "used": 710496
+              },
+              "shared_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_space": {
+                "size": 2359296,
+                "used": 1845944
+              },
+              "shared_trusted_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "large_object_space": {
+                "size": 147456,
+                "used": 131088
+              },
+              "code_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              }
+            },
+            "active": 203
+          },
+          "afterGc": {
+            "rss": 35590344,
+            "heapTotal": 18759680,
+            "heapUsed": 9709024,
+            "external": 4703816,
+            "arrayBuffers": 343682,
+            "spaces": {
+              "read_only_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_space": {
+                "size": 7340032,
+                "used": 12848
+              },
+              "old_space": {
+                "size": 7864320,
+                "used": 7188776
+              },
+              "code_space": {
+                "size": 1048576,
+                "used": 634816
+              },
+              "shared_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_space": {
+                "size": 2359296,
+                "used": 1766096
+              },
+              "shared_trusted_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "large_object_space": {
+                "size": 147456,
+                "used": 131088
+              },
+              "code_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              }
+            }
+          },
+          "afterCloseRss": 35737800
+        },
+        "semi2": {
+          "flags": "--max-semi-space-size=2",
+          "rooms": 100,
+          "conns": 201,
+          "mode": "fixed",
+          "targetRate": 10000,
+          "durationMs": 6009,
+          "relayed": 55800,
+          "sent": 55700,
+          "errors": 0,
+          "achievedRate": 9286.325305592185,
+          "cpuMsPerMsg": 0.02361089605734767,
+          "loadgenCpuMs": 0,
+          "idle": {
+            "rss": 28740944,
+            "heapTotal": 14303232,
+            "heapUsed": 9519960,
+            "external": 4638160,
+            "sockets": 200,
+            "wsClients": 200
+          },
+          "underLoad": {
+            "rss": 42521088,
+            "ps": 0,
+            "heapTotal": 19546112,
+            "heapUsed": 12197624,
+            "external": 5402117,
+            "arrayBuffers": 1041983,
+            "spaces": {
+              "read_only_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_space": {
+                "size": 4194304,
+                "used": 520056
+              },
+              "old_space": {
+                "size": 12058624,
+                "used": 9152504
+              },
+              "code_space": {
+                "size": 1048576,
+                "used": 645120
+              },
+              "shared_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_space": {
+                "size": 2097152,
+                "used": 1776152
+              },
+              "shared_trusted_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "large_object_space": {
+                "size": 147456,
+                "used": 131088
+              },
+              "code_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              }
+            },
+            "active": 203
+          },
+          "afterGc": {
+            "rss": 42521088,
+            "heapTotal": 12206080,
+            "heapUsed": 9711376,
+            "external": 4703816,
+            "arrayBuffers": 343682,
+            "spaces": {
+              "read_only_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_space": {
+                "size": 1310720,
+                "used": 12848
+              },
+              "old_space": {
+                "size": 7864320,
+                "used": 7190600
+              },
+              "code_space": {
+                "size": 1048576,
+                "used": 635232
+              },
+              "shared_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_space": {
+                "size": 2097152,
+                "used": 1766208
+              },
+              "shared_trusted_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "large_object_space": {
+                "size": 147456,
+                "used": 131088
+              },
+              "code_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              }
+            }
+          },
+          "afterCloseRss": 42635776
+        },
+        "old128": {
+          "flags": "--max-old-space-size=128",
+          "rooms": 100,
+          "conns": 201,
+          "mode": "fixed",
+          "targetRate": 10000,
+          "durationMs": 6004,
+          "relayed": 55900,
+          "sent": 55800,
+          "errors": 0,
+          "achievedRate": 9309.82329950881,
+          "cpuMsPerMsg": 0.022818443649373882,
+          "loadgenCpuMs": 0,
+          "idle": {
+            "rss": 30330624,
+            "heapTotal": 15613952,
+            "heapUsed": 9519744,
+            "external": 4638160,
+            "sockets": 200,
+            "wsClients": 200
+          },
+          "underLoad": {
+            "rss": 35164144,
+            "ps": 0,
+            "heapTotal": 18497536,
+            "heapUsed": 13119928,
+            "external": 5230649,
+            "arrayBuffers": 870515,
+            "spaces": {
+              "read_only_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_space": {
+                "size": 7340032,
+                "used": 3163112
+              },
+              "old_space": {
+                "size": 7864320,
+                "used": 7270896
+              },
+              "code_space": {
+                "size": 1048576,
+                "used": 710496
+              },
+              "shared_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_space": {
+                "size": 2097152,
+                "used": 1845944
+              },
+              "shared_trusted_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "large_object_space": {
+                "size": 147456,
+                "used": 131088
+              },
+              "code_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              }
+            },
+            "active": 203
+          },
+          "afterGc": {
+            "rss": 35180528,
+            "heapTotal": 18497536,
+            "heapUsed": 9709000,
+            "external": 4703816,
+            "arrayBuffers": 343682,
+            "spaces": {
+              "read_only_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_space": {
+                "size": 7340032,
+                "used": 12848
+              },
+              "old_space": {
+                "size": 7864320,
+                "used": 7188752
+              },
+              "code_space": {
+                "size": 1048576,
+                "used": 634816
+              },
+              "shared_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_space": {
+                "size": 2097152,
+                "used": 1766096
+              },
+              "shared_trusted_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "large_object_space": {
+                "size": 147456,
+                "used": 131088
+              },
+              "code_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              }
+            }
+          },
+          "afterCloseRss": 35295216
+        },
+        "ofs": {
+          "flags": "--optimize-for-size",
+          "rooms": 100,
+          "conns": 201,
+          "mode": "fixed",
+          "targetRate": 10000,
+          "durationMs": 6007,
+          "relayed": 55800,
+          "sent": 55700,
+          "errors": 0,
+          "achievedRate": 9288.74526548097,
+          "cpuMsPerMsg": 0.01977421146953405,
+          "loadgenCpuMs": 0,
+          "idle": {
+            "rss": 25513128,
+            "heapTotal": 11157504,
+            "heapUsed": 9511648,
+            "external": 4638160,
+            "sockets": 200,
+            "wsClients": 200
+          },
+          "underLoad": {
+            "rss": 34984904,
+            "ps": 0,
+            "heapTotal": 17186816,
+            "heapUsed": 11350544,
+            "external": 5180117,
+            "arrayBuffers": 819983,
+            "spaces": {
+              "read_only_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_space": {
+                "size": 2097152,
+                "used": 306040
+              },
+              "old_space": {
+                "size": 12058624,
+                "used": 8501640
+              },
+              "code_space": {
+                "size": 786432,
+                "used": 651872
+              },
+              "shared_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_space": {
+                "size": 2097152,
+                "used": 1787200
+              },
+              "shared_trusted_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "large_object_space": {
+                "size": 147456,
+                "used": 131088
+              },
+              "code_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              }
+            },
+            "active": 203
+          },
+          "afterGc": {
+            "rss": 34902984,
+            "heapTotal": 10895360,
+            "heapUsed": 9696112,
+            "external": 4703816,
+            "arrayBuffers": 343682,
+            "spaces": {
+              "read_only_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_space": {
+                "size": 786432,
+                "used": 12848
+              },
+              "old_space": {
+                "size": 7602176,
+                "used": 7191792
+              },
+              "code_space": {
+                "size": 786432,
+                "used": 628064
+              },
+              "shared_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_space": {
+                "size": 1835008,
+                "used": 1756920
+              },
+              "shared_trusted_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "large_object_space": {
+                "size": 147456,
+                "used": 131088
+              },
+              "code_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              }
+            }
+          },
+          "afterCloseRss": 35034104
+        },
+        "combo": {
+          "flags": "--max-semi-space-size=2 --max-old-space-size=128 --optimize-for-size",
+          "rooms": 100,
+          "conns": 201,
+          "mode": "fixed",
+          "targetRate": 10000,
+          "durationMs": 6006,
+          "relayed": 55800,
+          "sent": 55700,
+          "errors": 0,
+          "achievedRate": 9291.004888840855,
+          "cpuMsPerMsg": 0.02333768817204301,
+          "loadgenCpuMs": 0,
+          "idle": {
+            "rss": 26119504,
+            "heapTotal": 12206080,
+            "heapUsed": 9520896,
+            "external": 4638160,
+            "sockets": 200,
+            "wsClients": 200
+          },
+          "underLoad": {
+            "rss": 34575136,
+            "ps": 0,
+            "heapTotal": 16662528,
+            "heapUsed": 11768520,
+            "external": 5180117,
+            "arrayBuffers": 819983,
+            "spaces": {
+              "read_only_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_space": {
+                "size": 2097152,
+                "used": 763352
+              },
+              "old_space": {
+                "size": 11796480,
+                "used": 8442504
+              },
+              "code_space": {
+                "size": 786432,
+                "used": 661280
+              },
+              "shared_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_space": {
+                "size": 1835008,
+                "used": 1797592
+              },
+              "shared_trusted_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "large_object_space": {
+                "size": 147456,
+                "used": 131088
+              },
+              "code_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              }
+            },
+            "active": 203
+          },
+          "afterGc": {
+            "rss": 34624336,
+            "heapTotal": 10633216,
+            "heapUsed": 9709896,
+            "external": 4703816,
+            "arrayBuffers": 343682,
+            "spaces": {
+              "read_only_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_space": {
+                "size": 786432,
+                "used": 12848
+              },
+              "old_space": {
+                "size": 7340032,
+                "used": 7192912
+              },
+              "code_space": {
+                "size": 786432,
+                "used": 634656
+              },
+              "shared_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_space": {
+                "size": 1835008,
+                "used": 1762992
+              },
+              "shared_trusted_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "large_object_space": {
+                "size": 147456,
+                "used": 131088
+              },
+              "code_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              }
+            }
+          },
+          "afterCloseRss": 34755408
+        },
+        "comboAggressive": {
+          "flags": "--max-semi-space-size=1 --max-old-space-size=96 --optimize-for-size",
+          "rooms": 100,
+          "conns": 201,
+          "mode": "fixed",
+          "targetRate": 10000,
+          "durationMs": 6002,
+          "relayed": 56000,
+          "sent": 55900,
+          "errors": 0,
+          "achievedRate": 9329.841120932668,
+          "cpuMsPerMsg": 0.024973214285714286,
+          "loadgenCpuMs": 0,
+          "idle": {
+            "rss": 26611024,
+            "heapTotal": 12206080,
+            "heapUsed": 9521208,
+            "external": 4638160,
+            "sockets": 200,
+            "wsClients": 200
+          },
+          "underLoad": {
+            "rss": 34558632,
+            "ps": 0,
+            "heapTotal": 16924672,
+            "heapUsed": 11630512,
+            "external": 5213417,
+            "arrayBuffers": 853283,
+            "spaces": {
+              "read_only_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_space": {
+                "size": 2097152,
+                "used": 470424
+              },
+              "old_space": {
+                "size": 12058624,
+                "used": 8597424
+              },
+              "code_space": {
+                "size": 786432,
+                "used": 661280
+              },
+              "shared_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_space": {
+                "size": 1835008,
+                "used": 1797592
+              },
+              "shared_trusted_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "large_object_space": {
+                "size": 147456,
+                "used": 131088
+              },
+              "code_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              }
+            },
+            "active": 203
+          },
+          "afterGc": {
+            "rss": 34558632,
+            "heapTotal": 10633216,
+            "heapUsed": 9710192,
+            "external": 4703816,
+            "arrayBuffers": 343682,
+            "spaces": {
+              "read_only_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_space": {
+                "size": 786432,
+                "used": 12848
+              },
+              "old_space": {
+                "size": 7340032,
+                "used": 7193208
+              },
+              "code_space": {
+                "size": 786432,
+                "used": 634656
+              },
+              "shared_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_space": {
+                "size": 1835008,
+                "used": 1762992
+              },
+              "shared_trusted_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "large_object_space": {
+                "size": 147456,
+                "used": 131088
+              },
+              "code_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              }
+            }
+          },
+          "afterCloseRss": 34656936
+        }
+      },
+      "saturated": {
+        "default": {
+          "flags": "",
+          "rooms": 100,
+          "conns": 201,
+          "mode": "saturated",
+          "targetRate": 0,
+          "durationMs": 6000,
+          "relayed": 2202260,
+          "sent": 2202160,
+          "errors": 0,
+          "achievedRate": 367066.69816869404,
+          "cpuMsPerMsg": 0.0024819440029787585,
+          "loadgenCpuMs": 0,
+          "idle": {
+            "rss": 30265064,
+            "heapTotal": 15351808,
+            "heapUsed": 9519696,
+            "external": 4638160,
+            "sockets": 200,
+            "wsClients": 200
+          },
+          "underLoad": {
+            "rss": 811306072,
+            "ps": 0,
+            "heapTotal": 676806656,
+            "heapUsed": 620932328,
+            "external": 19868441,
+            "arrayBuffers": 15550676,
+            "spaces": {
+              "read_only_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_space": {
+                "size": 67108864,
+                "used": 15414336
+              },
+              "old_space": {
+                "size": 559677440,
+                "used": 558823448
+              },
+              "code_space": {
+                "size": 1048576,
+                "used": 635520
+              },
+              "shared_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_space": {
+                "size": 1310720,
+                "used": 773368
+              },
+              "shared_trusted_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "large_object_space": {
+                "size": 47661056,
+                "used": 45314288
+              },
+              "code_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              }
+            },
+            "active": 303
+          },
+          "afterGc": {
+            "rss": 956137896,
+            "heapTotal": 77479936,
+            "heapUsed": 8179176,
+            "external": 4692947,
+            "arrayBuffers": 343682,
+            "spaces": {
+              "read_only_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_space": {
+                "size": 67108864,
+                "used": 12848
+              },
+              "old_space": {
+                "size": 7864320,
+                "used": 6659392
+              },
+              "code_space": {
+                "size": 1048576,
+                "used": 630880
+              },
+              "shared_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_space": {
+                "size": 1310720,
+                "used": 769568
+              },
+              "shared_trusted_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "large_object_space": {
+                "size": 147456,
+                "used": 131088
+              },
+              "code_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              }
+            }
+          },
+          "afterCloseRss": 956187048
+        },
+        "combo": {
+          "flags": "--max-semi-space-size=2 --max-old-space-size=128 --optimize-for-size",
+          "rooms": 100,
+          "conns": 201,
+          "mode": "saturated",
+          "targetRate": 0,
+          "durationMs": 29935,
+          "relayed": 555794,
+          "sent": 555694,
+          "errors": 0,
+          "achievedRate": 18566.9720634708,
+          "cpuMsPerMsg": 0.004110191905634102,
+          "loadgenCpuMs": 0,
+          "idle": {
+            "rss": 26561944,
+            "heapTotal": 12206080,
+            "heapUsed": 9520632,
+            "external": 4638160,
+            "sockets": 200,
+            "wsClients": 200
+          },
+          "underLoad": {
+            "rss": 46525672,
+            "ps": 0,
+            "heapTotal": 20070400,
+            "heapUsed": 16203832,
+            "external": 6860546,
+            "arrayBuffers": 2520101,
+            "spaces": {
+              "read_only_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_space": {
+                "size": 2097152,
+                "used": 1032024
+              },
+              "old_space": {
+                "size": 15204352,
+                "used": 13584808
+              },
+              "code_space": {
+                "size": 1310720,
+                "used": 675232
+              },
+              "shared_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_space": {
+                "size": 1310720,
+                "used": 809312
+              },
+              "shared_trusted_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "large_object_space": {
+                "size": 147456,
+                "used": 131088
+              },
+              "code_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              }
+            },
+            "active": 231
+          },
+          "afterGc": {
+            "rss": 46689512,
+            "heapTotal": 10895360,
+            "heapUsed": 8183872,
+            "external": 4692947,
+            "arrayBuffers": 343682,
+            "spaces": {
+              "read_only_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_space": {
+                "size": 786432,
+                "used": 12848
+              },
+              "old_space": {
+                "size": 7602176,
+                "used": 6666640
+              },
+              "code_space": {
+                "size": 1310720,
+                "used": 638432
+              },
+              "shared_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_space": {
+                "size": 1310720,
+                "used": 759464
+              },
+              "shared_trusted_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "large_object_space": {
+                "size": 147456,
+                "used": 131088
+              },
+              "code_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              }
+            }
+          },
+          "afterCloseRss": 46755048
+        }
+      }
+    },
+    "httpLoad": {
+      "fixed5k": {
+        "default": {
+          "flags": "",
+          "mode": "fixed",
+          "targetRate": 5000,
+          "seededRooms": 8,
+          "durationMs": 6000,
+          "requests": 28350,
+          "errors": 0,
+          "status": {
+            "200": 28350
+          },
+          "achievedRate": 4725,
+          "cpuMsPerReq": 0,
+          "p50": 3.092375,
+          "p90": 4.925167,
+          "p99": 6.917458,
+          "idle": {
+            "rss": 25840904,
+            "heapTotal": 11943936,
+            "heapUsed": 8199072,
+            "external": 4556523,
+            "active": 4
+          },
+          "underLoad": {
+            "rss": 71309360,
+            "ps": 0,
+            "heapTotal": 29507584,
+            "heapUsed": 15156200,
+            "external": 4915364,
+            "arrayBuffers": 566403,
+            "spaces": {
+              "read_only_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_space": {
+                "size": 15728640,
+                "used": 4583696
+              },
+              "old_space": {
+                "size": 9175040,
+                "used": 6990424
+              },
+              "code_space": {
+                "size": 1835008,
+                "used": 1203552
+              },
+              "shared_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_space": {
+                "size": 2621440,
+                "used": 2274672
+              },
+              "shared_trusted_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "large_object_space": {
+                "size": 147456,
+                "used": 131088
+              },
+              "code_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              }
+            },
+            "active": 77
+          },
+          "afterGc": {
+            "rss": 71030832,
+            "heapTotal": 26624000,
+            "heapUsed": 9181520,
+            "external": 4622179,
+            "arrayBuffers": 278082
+          }
+        },
+        "combo": {
+          "flags": "--max-semi-space-size=2 --max-old-space-size=128 --optimize-for-size",
+          "mode": "fixed",
+          "targetRate": 5000,
+          "seededRooms": 8,
+          "durationMs": 6000,
+          "requests": 28300,
+          "errors": 0,
+          "status": {
+            "200": 28300
+          },
+          "achievedRate": 4716.666666666667,
+          "cpuMsPerReq": 0,
+          "p50": 2.923375,
+          "p90": 4.836208,
+          "p99": 6.576125,
+          "idle": {
+            "rss": 23399232,
+            "heapTotal": 9846784,
+            "heapUsed": 8189720,
+            "external": 4556523,
+            "active": 4
+          },
+          "underLoad": {
+            "rss": 60805680,
+            "ps": 0,
+            "heapTotal": 19283968,
+            "heapUsed": 16384384,
+            "external": 5889319,
+            "arrayBuffers": 1539846,
+            "spaces": {
+              "read_only_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_space": {
+                "size": 2097152,
+                "used": 356832
+              },
+              "old_space": {
+                "size": 12058624,
+                "used": 11705024
+              },
+              "code_space": {
+                "size": 1835008,
+                "used": 1574464
+              },
+              "shared_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_space": {
+                "size": 3145728,
+                "used": 2644208
+              },
+              "shared_trusted_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "large_object_space": {
+                "size": 147456,
+                "used": 131088
+              },
+              "code_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              }
+            },
+            "active": 65
+          },
+          "afterGc": {
+            "rss": 59462120,
+            "heapTotal": 11157504,
+            "heapUsed": 9174296,
+            "external": 4622179,
+            "arrayBuffers": 278082
+          }
+        }
+      },
+      "saturated": {
+        "default": {
+          "flags": "",
+          "mode": "saturated",
+          "targetRate": 0,
+          "seededRooms": 8,
+          "durationMs": 6000,
+          "requests": 211672,
+          "errors": 0,
+          "status": {
+            "200": 211672
+          },
+          "achievedRate": 35278.666666666664,
+          "cpuMsPerReq": 0,
+          "p50": 1.745958,
+          "p90": 2.550459,
+          "p99": 3.62625,
+          "idle": {
+            "rss": 25890008,
+            "heapTotal": 12206080,
+            "heapUsed": 8198024,
+            "external": 4556523,
+            "active": 4
+          },
+          "underLoad": {
+            "rss": 100426800,
+            "ps": 0,
+            "heapTotal": 47333376,
+            "heapUsed": 25940344,
+            "external": 6616305,
+            "arrayBuffers": 2257712,
+            "spaces": {
+              "read_only_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_space": {
+                "size": 30408704,
+                "used": 11862024
+              },
+              "old_space": {
+                "size": 12582912,
+                "used": 10422792
+              },
+              "code_space": {
+                "size": 1572864,
+                "used": 1224896
+              },
+              "shared_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_space": {
+                "size": 2621440,
+                "used": 2326776
+              },
+              "shared_trusted_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "large_object_space": {
+                "size": 147456,
+                "used": 131088
+              },
+              "code_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              }
+            },
+            "active": 117
+          },
+          "afterGc": {
+            "rss": 100426800,
+            "heapTotal": 41566208,
+            "heapUsed": 9194440,
+            "external": 4622179,
+            "arrayBuffers": 278082
+          }
+        },
+        "combo": {
+          "flags": "--max-semi-space-size=2 --max-old-space-size=128 --optimize-for-size",
+          "mode": "saturated",
+          "targetRate": 0,
+          "seededRooms": 8,
+          "durationMs": 6000,
+          "requests": 187418,
+          "errors": 0,
+          "status": {
+            "200": 187418
+          },
+          "achievedRate": 31236.333333333332,
+          "cpuMsPerReq": 0,
+          "p50": 1.973791,
+          "p90": 2.898416,
+          "p99": 4.171542,
+          "idle": {
+            "rss": 23399232,
+            "heapTotal": 9584640,
+            "heapUsed": 8189720,
+            "external": 4556523,
+            "active": 4
+          },
+          "underLoad": {
+            "rss": 66981568,
+            "ps": 0,
+            "heapTotal": 19546112,
+            "heapUsed": 12249784,
+            "external": 4629823,
+            "arrayBuffers": 292627,
+            "spaces": {
+              "read_only_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_space": {
+                "size": 2097152,
+                "used": 225264
+              },
+              "old_space": {
+                "size": 14155776,
+                "used": 9518544
+              },
+              "code_space": {
+                "size": 1310720,
+                "used": 1158816
+              },
+              "shared_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_space": {
+                "size": 1835008,
+                "used": 1244712
+              },
+              "shared_trusted_space": {
+                "size": 0,
+                "used": 0
+              },
+              "new_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "large_object_space": {
+                "size": 147456,
+                "used": 131088
+              },
+              "code_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "shared_trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              },
+              "trusted_large_object_space": {
+                "size": 0,
+                "used": 0
+              }
+            },
+            "active": 125
+          },
+          "afterGc": {
+            "rss": 66997952,
+            "heapTotal": 10108928,
+            "heapUsed": 7610488,
+            "external": 4611310,
+            "arrayBuffers": 278082
+          }
+        }
+      }
+    }
+  },
+  "loadAfter": [
+    2.45556640625,
+    2.169921875,
+    1.55517578125
+  ],
+  "finishedAt": "2026-12-11T02:27:35.804Z"
+}

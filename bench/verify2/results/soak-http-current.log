@@ -1,0 +1,30 @@
+{
+ "label": "soak-http-r2",
+ "durationMs": 30000,
+ "totalRequests": 686845,
+ "errors": 0,
+ "statuses": {
+  "200": 515133,
+  "201": 171712
+ },
+ "p50": 2.758375,
+ "p90": 4.591542,
+ "p99": 7.456958,
+ "p999": 11.530417,
+ "windowMs": 5000,
+ "p99FirstWindow": 4.799167,
+ "p99LastWindow": 7.125333,
+ "firstWindowCount": 132516,
+ "lastWindowCount": 104975,
+ "rssStartKb": 60784,
+ "rssEndKb": 212576,
+ "rssPeakKb": 212576,
+ "rssGrowthKb": 151792,
+ "cpuUserMs": 25877,
+ "cpuSystemMs": 6297,
+ "heapUsed": 31771560,
+ "rssAtEndKb": 179550,
+ "gcEvents": 1394,
+ "gcPauseMs": 1192.6999999999991,
+ "crashed": false
+}

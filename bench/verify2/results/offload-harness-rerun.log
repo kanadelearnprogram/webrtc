@@ -1,0 +1,6 @@
+baseline hash-file-64m        median    240.3 MB/s cpu 4.102 ms/MiB main 4.006 ms/MiB (98%) rss 285MiB gc 21
+baseline recv-64m             median    159.1 MB/s cpu 5.031 ms/MiB main 4.634 ms/MiB (92%) rss 464MiB gc 26
+baseline send-64m             median    966.8 MB/s cpu 0.988 ms/MiB main 0.443 ms/MiB (45%) rss 239MiB gc 193
+current  hash-file-main-64m   median    464.6 MB/s cpu 2.207 ms/MiB main 2.140 ms/MiB (97%) rss 276MiB gc 30
+current  hash-file-worker-64m median    273.0 MB/s cpu 3.930 ms/MiB main 0.042 ms/MiB (1%) rss 280MiB gc 66
+current  recv-main-64m        median    283.7 MB/s cpu 3.511 ms/MiB main 3.111 ms/MiB (89%) rss 535MiB gc 33

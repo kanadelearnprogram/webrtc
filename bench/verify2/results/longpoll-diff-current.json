@@ -1,0 +1,471 @@
+{
+ "label": "longpoll-wait-differential",
+ "baseline": "baseline",
+ "current": "current",
+ "noWaitUnchanged": true,
+ "invalidWaitCompatDiffs": [],
+ "currentTests": {
+  "noWaitEmpty": {
+   "ms": 0.6119999960064888,
+   "status": 200,
+   "json": {
+    "closed": false,
+    "messages": [],
+    "paired": true
+   }
+  },
+  "waitTimeout": {
+   "ms": 300.93100000172853,
+   "status": 200,
+   "json": {
+    "closed": false,
+    "messages": [],
+    "paired": true
+   }
+  },
+  "wakeMessage": {
+   "ms": 184.67000000178814,
+   "status": 200,
+   "json": {
+    "closed": false,
+    "messages": [
+     {
+      "seq": 1,
+      "signal": {
+       "sdp": "wake-sdp",
+       "type": "offer"
+      }
+     }
+    ],
+    "paired": true
+   },
+   "afterNoWait": {
+    "closed": false,
+    "messages": [
+     {
+      "seq": 1,
+      "signal": {
+       "sdp": "wake-sdp",
+       "type": "offer"
+      }
+     }
+    ],
+    "paired": true
+   }
+  },
+  "wakePaired": {
+   "ms": 183.26200000196695,
+   "status": 200,
+   "json": {
+    "closed": false,
+    "messages": [],
+    "paired": true
+   },
+   "afterNoWait": {
+    "closed": false,
+    "messages": [],
+    "paired": true
+   }
+  },
+  "wakeClosed": {
+   "ms": 208.91200000047684,
+   "status": 200,
+   "json": {
+    "closed": true,
+    "messages": [],
+    "paired": true
+   },
+   "afterNoWait": {
+    "closed": true,
+    "messages": [],
+    "paired": true
+   }
+  },
+  "unreadImmediate": {
+   "ms": 0.7679999992251396,
+   "status": 200,
+   "hasSignal": true
+  },
+  "abort": {
+   "ms": 0.15699999779462814,
+   "status": 200
+  },
+  "abortCleanup": {
+   "settled": true,
+   "ms": 0.1639999970793724,
+   "error": ""
+  },
+  "concurrency": {
+   "createMs": 0.81700000166893,
+   "heldCount": 50
+  },
+  "heldResults": {
+   "count": 50,
+   "statuses": [
+    200
+   ],
+   "errors": 0
+  }
+ },
+ "baselineTests": {
+  "noWaitEmpty": {
+   "ms": 0.19600000232458115,
+   "status": 200,
+   "json": {
+    "closed": false,
+    "messages": [],
+    "paired": true
+   }
+  },
+  "waitTimeout": {
+   "ms": 0.16100000590085983,
+   "status": 200,
+   "json": {
+    "closed": false,
+    "messages": [],
+    "paired": true
+   }
+  },
+  "wakeMessage": {
+   "ms": 0.1469999998807907,
+   "status": 200,
+   "json": {
+    "closed": false,
+    "messages": [],
+    "paired": true
+   },
+   "afterNoWait": {
+    "closed": false,
+    "messages": [
+     {
+      "seq": 1,
+      "signal": {
+       "sdp": "wake-sdp",
+       "type": "offer"
+      }
+     }
+    ],
+    "paired": true
+   }
+  },
+  "wakePaired": {
+   "ms": 0.22100000083446503,
+   "status": 200,
+   "json": {
+    "closed": false,
+    "messages": [],
+    "paired": false
+   },
+   "afterNoWait": {
+    "closed": false,
+    "messages": [],
+    "paired": true
+   }
+  },
+  "wakeClosed": {
+   "ms": 0.5319999977946281,
+   "status": 200,
+   "json": {
+    "closed": false,
+    "messages": [],
+    "paired": true
+   },
+   "afterNoWait": {
+    "closed": true,
+    "messages": [],
+    "paired": true
+   }
+  },
+  "unreadImmediate": {
+   "ms": 0.39400000125169754,
+   "status": 200,
+   "hasSignal": true
+  },
+  "abort": {
+   "ms": 0.8379999995231628,
+   "status": 200
+  },
+  "abortCleanup": {
+   "settled": true,
+   "ms": 0.8580000028014183,
+   "error": ""
+  },
+  "concurrency": {
+   "createMs": 0.39899999648332596,
+   "heldCount": 50
+  },
+  "heldResults": {
+   "count": 50,
+   "statuses": [
+    200
+   ],
+   "errors": 0
+  }
+ },
+ "failures": [],
+ "checks": [
+  {
+   "name": "no-wait empty returns immediately",
+   "pass": true,
+   "detail": {
+    "ms": 0.6119999960064888
+   }
+  },
+  {
+   "name": "invalid wait=abc not held",
+   "pass": true,
+   "detail": {
+    "ms": 0.3499999940395355
+   }
+  },
+  {
+   "name": "invalid wait=abc shape unchanged",
+   "pass": true,
+   "detail": {
+    "status": 200,
+    "json": {
+     "closed": false,
+     "messages": [],
+     "paired": true
+    }
+   }
+  },
+  {
+   "name": "invalid wait=-1 not held",
+   "pass": true,
+   "detail": {
+    "ms": 0.47599999606609344
+   }
+  },
+  {
+   "name": "invalid wait=-1 shape unchanged",
+   "pass": true,
+   "detail": {
+    "status": 200,
+    "json": {
+     "closed": false,
+     "messages": [],
+     "paired": true
+    }
+   }
+  },
+  {
+   "name": "invalid wait=1.5 not held",
+   "pass": true,
+   "detail": {
+    "ms": 0.44199999421834946
+   }
+  },
+  {
+   "name": "invalid wait=1.5 shape unchanged",
+   "pass": true,
+   "detail": {
+    "status": 200,
+    "json": {
+     "closed": false,
+     "messages": [],
+     "paired": true
+    }
+   }
+  },
+  {
+   "name": "invalid wait= not held",
+   "pass": true,
+   "detail": {
+    "ms": 0.33899999409914017
+   }
+  },
+  {
+   "name": "invalid wait= shape unchanged",
+   "pass": true,
+   "detail": {
+    "status": 200,
+    "json": {
+     "closed": false,
+     "messages": [],
+     "paired": true
+    }
+   }
+  },
+  {
+   "name": "invalid wait=0 not held",
+   "pass": true,
+   "detail": {
+    "ms": 0.30900000035762787
+   }
+  },
+  {
+   "name": "invalid wait=0 shape unchanged",
+   "pass": true,
+   "detail": {
+    "status": 200,
+    "json": {
+     "closed": false,
+     "messages": [],
+     "paired": true
+    }
+   }
+  },
+  {
+   "name": "wait timeout duration",
+   "pass": true,
+   "detail": {
+    "ms": 300.93100000172853
+   }
+  },
+  {
+   "name": "wait timeout body==no-wait",
+   "pass": true,
+   "detail": {
+    "closed": false,
+    "messages": [],
+    "paired": true
+   }
+  },
+  {
+   "name": "wake on message early",
+   "pass": true,
+   "detail": {
+    "ms": 184.67000000178814
+   }
+  },
+  {
+   "name": "wake on message body==no-wait",
+   "pass": true,
+   "detail": {
+    "wm": {
+     "closed": false,
+     "messages": [
+      {
+       "seq": 1,
+       "signal": {
+        "sdp": "wake-sdp",
+        "type": "offer"
+       }
+      }
+     ],
+     "paired": true
+    },
+    "now": {
+     "closed": false,
+     "messages": [
+      {
+       "seq": 1,
+       "signal": {
+        "sdp": "wake-sdp",
+        "type": "offer"
+       }
+      }
+     ],
+     "paired": true
+    }
+   }
+  },
+  {
+   "name": "wake on message posts promptly",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "name": "wake on paired early",
+   "pass": true,
+   "detail": {
+    "ms": 183.26200000196695
+   }
+  },
+  {
+   "name": "wake on paired body==no-wait",
+   "pass": true,
+   "detail": {
+    "wp": {
+     "closed": false,
+     "messages": [],
+     "paired": true
+    },
+    "now": {
+     "closed": false,
+     "messages": [],
+     "paired": true
+    }
+   }
+  },
+  {
+   "name": "wake on closed early",
+   "pass": true,
+   "detail": {
+    "ms": 208.91200000047684
+   }
+  },
+  {
+   "name": "wake on closed body==no-wait",
+   "pass": true,
+   "detail": {
+    "wc": {
+     "closed": true,
+     "messages": [],
+     "paired": true
+    },
+    "now": {
+     "closed": true,
+     "messages": [],
+     "paired": true
+    }
+   }
+  },
+  {
+   "name": "unread messages not held",
+   "pass": true,
+   "detail": {
+    "ms": 0.7679999992251396,
+    "json": {
+     "closed": false,
+     "messages": [
+      {
+       "seq": 2,
+       "signal": {
+        "sdp": "unread",
+        "type": "offer"
+       }
+      }
+     ],
+     "paired": true
+    }
+   }
+  },
+  {
+   "name": "abort settles",
+   "pass": true,
+   "detail": {
+    "ms": 0.16999999433755875,
+    "error": ""
+   }
+  },
+  {
+   "name": "50 held waits do not block create",
+   "pass": true,
+   "detail": {
+    "ms": 0.81700000166893
+   }
+  },
+  {
+   "name": "held waits all settle",
+   "pass": true,
+   "detail": {
+    "sample": {
+     "closed": false,
+     "messages": [
+      {
+       "seq": 2,
+       "signal": {
+        "sdp": "unread",
+        "type": "offer"
+       }
+      }
+     ],
+     "paired": true
+    }
+   }
+  }
+ ],
+ "pass": true
+}

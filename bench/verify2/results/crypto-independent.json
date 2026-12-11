@@ -1,0 +1,37 @@
+{
+  "node": "v26.10.0",
+  "load": [
+    11.541015625,
+    6.61865234375,
+    3.66552734375
+  ],
+  "sizes": {
+    "9MiB": {
+      "digestMatchesReference": true,
+      "baselineNobleMBps": 230.3,
+      "currentWasmMBps": 323.1,
+      "speedup": 1.4,
+      "baselineMs": 39.1,
+      "currentMs": 27.9
+    },
+    "64MiB": {
+      "digestMatchesReference": true,
+      "baselineNobleMBps": 235.7,
+      "currentWasmMBps": 345.2,
+      "speedup": 1.46,
+      "baselineMs": 271.5,
+      "currentMs": 185.4
+    }
+  },
+  "cap": {
+    "small8MiBArrayBuffersDelta": 16777216,
+    "big9MiBArrayBuffersDelta": 18874376,
+    "smallDigestOk": true,
+    "bigDigestOk": true
+  },
+  "receive": {
+    "baselineMBps": 313597.9,
+    "currentWasmMBps": 651678.1,
+    "digestEqual": true
+  }
+}
