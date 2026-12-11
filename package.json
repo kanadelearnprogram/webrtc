@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
@@ -15,6 +17,7 @@
   },
   "dependencies": {
     "@noble/hashes": "^1.8.0",
+    "hash-wasm": "^4.13.0",
     "ws": "^8.23.0"
   },
   "devDependencies": {
