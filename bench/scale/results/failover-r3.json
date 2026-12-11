@@ -16,15 +16,15 @@
   },
   "errors": [],
   "timings": {
-    "clientCloseMs": 2.2,
-    "joinerCloseMs": 2.2,
+    "clientCloseMs": 1.9,
+    "joinerCloseMs": 1.9,
     "closeCodes": {
       "creator": 1006,
       "joiner": 1006
     },
-    "restartMs": 206.1,
-    "oldPid": 15111,
-    "newPid": 15129,
+    "restartMs": 210.7,
+    "oldPid": 16044,
+    "newPid": 16050,
     "deadRoomAnswer": {
       "type": "error",
       "code": "room-not-found"

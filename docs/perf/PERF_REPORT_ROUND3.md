@@ -84,3 +84,14 @@ npx --yes --package=wrangler@4.166.0 -- wrangler dev --local --config wrangler.s
 node bench/push/harness.mjs --mode push --label push-rep1 && node bench/push/harness.mjs --mode longpoll --label longpoll-rep1
 npx playwright test --config playwright.sites.config.ts
 ```
+
+## 7. 独立验证（verifier2，分支 perf/r3/verify，独立 harness，merged e5f6efc 只读）
+
+- 合并树门禁（独立重跑）：typecheck PASS；vitest 6 文件 / 27 测试 PASS；vite build PASS；build:sites PASS。
+- R3-A worker 生命周期（独立 harness，前后对照）：merged 7/7 PASS；pre-fix base 2 项 FAIL（verify 无 dispose 8 轮泄漏 6 个 worker；worker 在背压中死亡 → update 悬挂超时，复现 hang 根因）。merged 通过：双路径 digest 等价、verify 自释放（created=8/terminated=8/leaked=0）、失败 rejection、abort 及时结算、spawn 失败主线程回退、8×9MiB 重复 8/8。根因描述准确、修复有效。
+- R3-B cluster（独立重跑 + Lead 分类）：boot distributor 4w/2r PASS；跨 router 配对 6/6；6 房间×5 消息零跨房泄漏/零杂帧；双 router 均服务；worker failover 客户端 1.9ms 断开、652ms 恢复、dead room→404、同 shard 新房 OK、他 shard 正常；router failover 205ms 重启、服务持续。
+- soak 假失败已归因（Lead 关注）：全新实例 baseline 50/50 连接；SIGKILL router 后 200/200 连接成功（0 错误 p50 0.27ms）；SIGKILL worker 后 200/200 成功（p50 0.26ms）→ 公共监听器从未关闭。早前 5,604 条 EADDRNOTAVAIL(local 0.0.0.0:0) 是压测端 ephemeral 端口/TIME_WAIT 耗尽（无 pacing churn ~2.6k sockets/s），非产品 bug；20ms pacing 后同序列 0 errors。
+- 60s soak 独立复跑（verifier2 在 merged 工作树重建被 gitignore 的 bundle 后跑作者 harness）：166,444 cycles、p50/p99 0.866/2.626ms、0 errors、0 worker restarts、churn 238/238、RSS 208.4→217.5MB（ratio 1.044 平台）、结束 rooms/piped 0。
+- DO push（独立本地 wrangler/workerd 重跑）：push 405 握手/4s 0 errors、4 HTTP req + 2 WS/握手；longpoll 399 握手 0 errors、8 req；P50 62.10→35.30ms（−43.2%）、P90 75.88→42.79（−43.6%）、P99 86.68→53.74（−38.0%）；push 分解 P50：join 12.65 / WS upgrade 12.55 / relay 6.74ms。语义审计：帧形状/SignalResponse 一致；/ws 鉴权 401/404；非文本/超限→invalid-message；offer sender-only、answer receiver-only、MAX_SIGNALS 256；leave→waitUntil notify→peer-disconnected；预配对失败回退 long-poll 复用 member；配对后 socket 错误直接 failed()。
+- src diff 审计（5649e78..e5f6efc）：crypto 仅生命周期修复；session 默认开启 + 16MiB 门限 + kill switch；link.ts sites 分支；signaling.ts +184（push 客户端 + 长轮询抽取，无删除校验/超时/游标语义）；room-do.ts 新（规则与 HTTP relay 一致、D1 token 鉴权在 Worker）；worker.ts 仅 /ws 路由 + leave notify；http-signaling.ts 与 WS/dev signaling.ts 未改。未发现 bench 门控产品语义 / 删除校验 / 线上协议变更。
+- 独立结论：round-3 候选 ACCEPT。残余风险：DO MAX_SIGNALS 计数在休眠驱逐后重置（relay 正确性不受影响）、同角色重复 socket 广播可能重复事件、push 数字为本地 workerd 非生产、Chromium e2e 为作者实跑未被独立重跑、reusePort Linux 路径不可在本机验证（distributor 已验证；共享数据路径经审计）、>60s soak/heap snapshot 未做。
