@@ -1,0 +1,5 @@
+### smoke (2026-12-10T16:22:12.723Z)
+- ops=47380 rps=31052.7 err=0 cpuMs/req=0.0369 peakRSS=72.21MB gc=0 (0ms/s)
+- overall p50=1.023 p90=1.448 p99=1.895 p999=2.401
+- per-endpoint: create n=1938 p50=1.036 p99=2.04 | join n=2368 p50=1.027 p99=1.893 | poll n=42538 p50=1.02 p99=1.891 | relay n=13564 p50=1.031 p99=1.9 | leave n=589 p50=1.013 p99=1.871
+- sql: 93290 execs 1.969/req, exec 0.0037ms/req, rtt 176.944ms

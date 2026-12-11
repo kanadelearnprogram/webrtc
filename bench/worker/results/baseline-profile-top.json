@@ -1,0 +1,347 @@
+{
+  "source": "bench/worker/profiles/baseline/server.cpuprofile",
+  "totalSamples": 5250,
+  "topFunctions": [
+    {
+      "function": "prepare",
+      "url": "file:///Users/kanade/proj/webrtc/bench/worker/db.mjs",
+      "line": 30,
+      "selfSamples": 1302,
+      "selfPct": 24.8
+    },
+    {
+      "function": "(idle)",
+      "url": "(native/vm)",
+      "line": 0,
+      "selfSamples": 477,
+      "selfPct": 9.09
+    },
+    {
+      "function": "writev",
+      "url": "(native/vm)",
+      "line": 0,
+      "selfSamples": 430,
+      "selfPct": 8.19
+    },
+    {
+      "function": "(anonymous)",
+      "url": "file:///Users/kanade/proj/webrtc/bench/worker/db.mjs",
+      "line": 36,
+      "selfSamples": 264,
+      "selfPct": 5.03
+    },
+    {
+      "function": "(program)",
+      "url": "(native/vm)",
+      "line": 0,
+      "selfSamples": 244,
+      "selfPct": 4.65
+    },
+    {
+      "function": "(anonymous)",
+      "url": "file:///Users/kanade/proj/webrtc/bench/worker/db.mjs",
+      "line": 34,
+      "selfSamples": 224,
+      "selfPct": 4.27
+    },
+    {
+      "function": "(garbage collector)",
+      "url": "(native/vm)",
+      "line": 0,
+      "selfSamples": 176,
+      "selfPct": 3.35
+    },
+    {
+      "function": "jobPromise",
+      "url": "node:internal/crypto/util",
+      "line": 873,
+      "selfSamples": 140,
+      "selfPct": 2.67
+    },
+    {
+      "function": "tokenHash",
+      "url": "file:///Users/kanade/proj/webrtc/.bench-build/baseline-http-signaling.mjs",
+      "line": 57,
+      "selfSamples": 104,
+      "selfPct": 1.98
+    },
+    {
+      "function": "(anonymous)",
+      "url": "file:///Users/kanade/proj/webrtc/bench/worker/db.mjs",
+      "line": 35,
+      "selfSamples": 95,
+      "selfPct": 1.81
+    },
+    {
+      "function": "Server.address",
+      "url": "node:net",
+      "line": 2743,
+      "selfSamples": 80,
+      "selfPct": 1.52
+    },
+    {
+      "function": "handleHttpSignal",
+      "url": "file:///Users/kanade/proj/webrtc/.bench-build/baseline-http-signaling.mjs",
+      "line": 87,
+      "selfSamples": 65,
+      "selfPct": 1.24
+    }
+  ],
+  "byScript": [
+    {
+      "url": "db.mjs",
+      "selfSamples": 2084,
+      "selfPct": 39.7
+    },
+    {
+      "url": "(native/vm)",
+      "selfSamples": 1603,
+      "selfPct": 30.53
+    },
+    {
+      "url": "undici",
+      "selfSamples": 414,
+      "selfPct": 7.89
+    },
+    {
+      "url": "baseline-http-signaling.mjs",
+      "selfSamples": 267,
+      "selfPct": 5.09
+    },
+    {
+      "url": "util",
+      "selfSamples": 180,
+      "selfPct": 3.43
+    },
+    {
+      "url": "node:net",
+      "selfSamples": 86,
+      "selfPct": 1.64
+    },
+    {
+      "url": "server.mjs",
+      "selfSamples": 65,
+      "selfPct": 1.24
+    },
+    {
+      "url": "hash",
+      "selfSamples": 61,
+      "selfPct": 1.16
+    },
+    {
+      "url": "readable",
+      "selfSamples": 56,
+      "selfPct": 1.07
+    },
+    {
+      "url": "node:_http_outgoing",
+      "selfSamples": 45,
+      "selfPct": 0.86
+    },
+    {
+      "url": "encoding",
+      "selfSamples": 37,
+      "selfPct": 0.7
+    },
+    {
+      "url": "readablestream",
+      "selfSamples": 33,
+      "selfPct": 0.63
+    },
+    {
+      "url": "url",
+      "selfSamples": 29,
+      "selfPct": 0.55
+    },
+    {
+      "url": "stream_base_commons",
+      "selfSamples": 28,
+      "selfPct": 0.53
+    },
+    {
+      "url": "task_queues",
+      "selfSamples": 24,
+      "selfPct": 0.46
+    },
+    {
+      "url": "writable",
+      "selfSamples": 24,
+      "selfPct": 0.46
+    },
+    {
+      "url": "node:events",
+      "selfSamples": 22,
+      "selfPct": 0.42
+    },
+    {
+      "url": "node:_http_server",
+      "selfSamples": 21,
+      "selfPct": 0.4
+    },
+    {
+      "url": "realm",
+      "selfSamples": 17,
+      "selfPct": 0.32
+    },
+    {
+      "url": "node:_http_incoming",
+      "selfSamples": 16,
+      "selfPct": 0.3
+    },
+    {
+      "url": "random",
+      "selfSamples": 14,
+      "selfPct": 0.27
+    },
+    {
+      "url": "webidl",
+      "selfSamples": 13,
+      "selfPct": 0.25
+    },
+    {
+      "url": "node:_http_common",
+      "selfSamples": 12,
+      "selfPct": 0.23
+    },
+    {
+      "url": "js_transferable",
+      "selfSamples": 10,
+      "selfPct": 0.19
+    },
+    {
+      "url": "webcrypto",
+      "selfSamples": 9,
+      "selfPct": 0.17
+    },
+    {
+      "url": "async_hooks",
+      "selfSamples": 8,
+      "selfPct": 0.15
+    },
+    {
+      "url": "validators",
+      "selfSamples": 8,
+      "selfPct": 0.15
+    },
+    {
+      "url": "utils",
+      "selfSamples": 8,
+      "selfPct": 0.15
+    },
+    {
+      "url": "buffer",
+      "selfSamples": 7,
+      "selfPct": 0.13
+    },
+    {
+      "url": "node:buffer",
+      "selfSamples": 7,
+      "selfPct": 0.13
+    },
+    {
+      "url": "timers",
+      "selfSamples": 6,
+      "selfPct": 0.11
+    },
+    {
+      "url": "io",
+      "selfSamples": 5,
+      "selfPct": 0.1
+    },
+    {
+      "url": "node",
+      "selfSamples": 4,
+      "selfPct": 0.08
+    },
+    {
+      "url": "end-of-stream",
+      "selfSamples": 3,
+      "selfPct": 0.06
+    },
+    {
+      "url": "types",
+      "selfSamples": 3,
+      "selfPct": 0.06
+    },
+    {
+      "url": "errors",
+      "selfSamples": 3,
+      "selfPct": 0.06
+    },
+    {
+      "url": "abort_controller",
+      "selfSamples": 2,
+      "selfPct": 0.04
+    },
+    {
+      "url": "hashnames",
+      "selfSamples": 2,
+      "selfPct": 0.04
+    },
+    {
+      "url": "http",
+      "selfSamples": 2,
+      "selfPct": 0.04
+    },
+    {
+      "url": "node:zlib",
+      "selfSamples": 1,
+      "selfPct": 0.02
+    },
+    {
+      "url": "node:assert",
+      "selfSamples": 1,
+      "selfPct": 0.02
+    },
+    {
+      "url": "net",
+      "selfSamples": 1,
+      "selfPct": 0.02
+    },
+    {
+      "url": "fixed_queue",
+      "selfSamples": 1,
+      "selfPct": 0.02
+    },
+    {
+      "url": "trace_events",
+      "selfSamples": 1,
+      "selfPct": 0.02
+    },
+    {
+      "url": "performance",
+      "selfSamples": 1,
+      "selfPct": 0.02
+    },
+    {
+      "url": "linkedlist",
+      "selfSamples": 1,
+      "selfPct": 0.02
+    },
+    {
+      "url": "state",
+      "selfSamples": 1,
+      "selfPct": 0.02
+    },
+    {
+      "url": "destroy",
+      "selfSamples": 1,
+      "selfPct": 0.02
+    },
+    {
+      "url": "priority_queue",
+      "selfSamples": 1,
+      "selfPct": 0.02
+    },
+    {
+      "url": "async_context_frame",
+      "selfSamples": 1,
+      "selfPct": 0.02
+    },
+    {
+      "url": "debuglog",
+      "selfSamples": 1,
+      "selfPct": 0.02
+    }
+  ]
+}
