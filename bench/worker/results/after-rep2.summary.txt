@@ -1,0 +1,5 @@
+### after-rep2 (2026-12-10T16:29:59.172Z)
+- ops=182879 rps=22845.1 err=0 cpuMs/req=0.0452 peakRSS=102.32MB gc=792 (38ms/s)
+- overall p50=2.706 p90=4.156 p99=5.509 p999=6.659
+- per-endpoint: create n=6850 p50=2.727 p99=5.441 | join n=8928 p50=2.699 p99=5.46 | poll n=158643 p50=2.702 p99=5.525 | relay n=50035 p50=2.72 p99=5.475 | leave n=2326 p50=2.64 p99=5.53
+- sql: 232244 execs 1.27/req, exec 0.0051ms/req, rtt 945.134ms

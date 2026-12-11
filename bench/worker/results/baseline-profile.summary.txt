@@ -1,0 +1,5 @@
+### baseline-profile (2026-12-10T16:27:23.538Z)
+- ops=187156 rps=31055.4 err=0 cpuMs/req=0.0347 peakRSS=112.52MB gc=0 (0ms/s)
+- overall p50=2.032 p90=2.978 p99=4.048 p999=5.604
+- per-endpoint: create n=6369 p50=2.05 p99=4.032 | join n=8429 p50=2.024 p99=4.03 | poll n=149232 p50=2.029 p99=4.055 | relay n=47329 p50=2.039 p99=4.03 | leave n=2158 p50=2.047 p99=3.983
+- sql: 368778 execs 1.97/req, exec 0.0039ms/req, rtt 742.342ms
