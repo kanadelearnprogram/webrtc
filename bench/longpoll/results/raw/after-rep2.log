@@ -1,0 +1,44 @@
+{
+ "label": "after-rep2",
+ "handshake": {
+  "count": 192,
+  "mean": 40.08,
+  "p50": 40.09,
+  "p90": 50.17,
+  "p99": 53.11,
+  "p999": 54.75,
+  "min": 27.23,
+  "max": 54.75,
+  "perSec": 24
+ },
+ "client": {
+  "pollsMedian": 5,
+  "pollsP99": 5,
+  "postsMedian": 2,
+  "requestsMedian": 7
+ },
+ "server": {
+  "requestsPerHandshake": 10.03,
+  "statementsPerHandshake": 92.33,
+  "pollsPerHandshake": 6.02,
+  "waitsPerHandshake": 6.01,
+  "heldPeak": 64,
+  "heldAvg": 57.84,
+  "cpuMsPerRequest": 0.2928,
+  "cpuMsPerHandshake": 2.9352,
+  "cpuPct": 7,
+  "peakRssMb": 88.28,
+  "waitRequests": 1154,
+  "abortedRequests": 390
+ },
+ "errors": 0,
+ "gc": {
+  "events": 38,
+  "scavenge": 38,
+  "markCompact": 0,
+  "totalPauseMs": 33.7,
+  "maxPauseMs": 1.85,
+  "perSec": 4.7
+ }
+}
+WROTE bench/longpoll/results/raw/after-rep2.json

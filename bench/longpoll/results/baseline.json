@@ -1,0 +1,111 @@
+{
+  "count": 3,
+  "labels": [
+    "baseline-rep1",
+    "baseline-rep2",
+    "baseline-rep3"
+  ],
+  "handshake.p50": 1136.99,
+  "handshake.p90": 1273.48,
+  "handshake.p99": 1302.69,
+  "handshake.p999": 1302.69,
+  "handshake.mean": 1149.33,
+  "handshake.perSec": 12.01,
+  "client.pollsMedian": 5,
+  "client.requestsMedian": 7,
+  "server.requestsPerHandshake": 13.4,
+  "server.statementsPerHandshake": 16.73,
+  "server.waitsPerHandshake": 0,
+  "server.pollsPerHandshake": 8.81,
+  "server.heldPeak": 0,
+  "server.heldAvg": 0,
+  "server.cpuMsPerRequest": 0.27,
+  "server.cpuMsPerHandshake": 3.58,
+  "server.cpuPctOfOneCore": 4.31,
+  "server.peakRssMb": 54.6,
+  "server.abortedRequests": 0,
+  "gc.perSec": 3.3,
+  "errors": 0,
+  "handshakesTotal": 288,
+  "loadavg": [
+    4.03,
+    6.2,
+    4.33
+  ],
+  "perRep": [
+    {
+      "label": "baseline-rep1",
+      "p50": 1136.99,
+      "p90": 1270.46,
+      "p99": 1294.46,
+      "p999": 1294.46,
+      "n": 96,
+      "reqPerHs": 13.45,
+      "stmtPerHs": 16.78,
+      "cpuMsPerHs": 3.5842,
+      "err": 0
+    },
+    {
+      "label": "baseline-rep2",
+      "p50": 1136.29,
+      "p90": 1285.25,
+      "p99": 1315.79,
+      "p999": 1315.79,
+      "n": 96,
+      "reqPerHs": 13.4,
+      "stmtPerHs": 16.73,
+      "cpuMsPerHs": 6.6313,
+      "err": 0
+    },
+    {
+      "label": "baseline-rep3",
+      "p50": 1165.65,
+      "p90": 1273.48,
+      "p99": 1302.69,
+      "p999": 1302.69,
+      "n": 96,
+      "reqPerHs": 13.38,
+      "stmtPerHs": 16.71,
+      "cpuMsPerHs": 1.6408,
+      "err": 0
+    }
+  ],
+  "rawReps": [
+    {
+      "label": "baseline-rep1",
+      "p50": 1136.99,
+      "p90": 1270.46,
+      "p99": 1294.46,
+      "p999": 1294.46,
+      "n": 96,
+      "reqPerHs": 13.45,
+      "stmtPerHs": 16.78,
+      "cpuMsPerHs": 3.5842,
+      "err": 0
+    },
+    {
+      "label": "baseline-rep2",
+      "p50": 1136.29,
+      "p90": 1285.25,
+      "p99": 1315.79,
+      "p999": 1315.79,
+      "n": 96,
+      "reqPerHs": 13.4,
+      "stmtPerHs": 16.73,
+      "cpuMsPerHs": 6.6313,
+      "err": 0
+    },
+    {
+      "label": "baseline-rep3",
+      "p50": 1165.65,
+      "p90": 1273.48,
+      "p99": 1302.69,
+      "p999": 1302.69,
+      "n": 96,
+      "reqPerHs": 13.38,
+      "stmtPerHs": 16.71,
+      "cpuMsPerHs": 1.6408,
+      "err": 0
+    }
+  ]
+}
